@@ -1,0 +1,95 @@
+name: Pandoc with native Windows ARM64 GHC
+on:
+  push:
+    branches: [feature/pandoc-win-native-ghc]
+    paths: ['ports/pandoc-win-native/**', '.github/workflows/pandoc-win-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-11-arm
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore native GHC package store
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\store
+          key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+          restore-keys: win-ghc-02693d8b17-pandoc314-
+      - name: Restore packages built in the project
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\src\dist-newstyle
+          key: inplace-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+          restore-keys: inplace-ghc-02693d8b17-pandoc314-
+      - name: Build Pandoc with static Haskell libraries and embedded data
+        shell: pwsh
+        run: |
+          python -u ports/pandoc-win-native/build.py C:\p output 2>&1 | Tee-Object -FilePath native-build.log
+          exit $LASTEXITCODE
+      - name: Test Markdown, DOCX, Lua and JSON filters
+        run: python ports/pandoc-win-native/check.py output/pandoc.exe C:\p\ghc\mingw\bin\clang.exe
+      - name: Save compiled dependencies for subsequent builds
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\store
+          key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+      - name: Cache packages built in the project
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\src\dist-newstyle
+          key: inplace-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+      - name: Upload build plan and failure logs
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-diagnostics
+          path: |
+            native-build.log
+            output/build-plan.json
+      - name: Upload tested native executable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-pandoc-windows-arm64
+          path: |
+            output
+            native-build.log
+      - name: Check out pinned Windows release packager
+        if: ${{ !cancelled() && hashFiles('output/build-plan.json') != '' }}
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f17302656b12f878b26a4c4a6bc08067261c77d1
+          path: package-tools
+          persist-credentials: false
+      - name: Capture actual patched sources and build evidence
+        if: ${{ !cancelled() && hashFiles('output/build-plan.json') != '' }}
+        run: python -u package-tools/ports/pandoc/capture-native.py capture C:\p output ports/pandoc-win-native evidence --log native-build.log
+      - name: Archive and upload recoverable native build inputs
+        if: ${{ !cancelled() && hashFiles('evidence/source/materials.json') != '' }}
+        shell: pwsh
+        run: tar -czf native-build-inputs.tar.gz -C evidence .
+      - name: Save recoverable native build inputs
+        if: ${{ !cancelled() && hashFiles('native-build-inputs.tar.gz') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-build-inputs
+          path: native-build-inputs.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+      - name: Collect verified release sources and licenses
+        run: python -u package-tools/ports/pandoc/capture-native.py complete C:\p evidence
+      - name: Package and exercise the extracted Windows ARM64 distribution
+        run: python -u package-tools/ports/pandoc/package-native.py pack evidence pandoc-3.14-windows-arm64.zip
+      - name: Save verified release ZIP
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-pandoc-verified-zip
+          path: pandoc-3.14-windows-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
