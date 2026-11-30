@@ -17,6 +17,10 @@ To build from the recipe in PowerShell on Windows on Arm, run the following comm
 
 Keep the launcher, runtime and precompiled module together. Start the launcher in the folder containing your documents and use relative paths. A native GHC-generated Windows ARM64 executable remains a separate port. macOS users can use Pandoc’s upstream Apple Silicon package. [Pandoc 3.14 source and binaries](https://github.com/jgm/pandoc/releases/tag/3.14) · [Wasmtime 51.0.0 source and binaries](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0) · [Windows ARM64 checks](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-arm64.yml)
 
+### GHC cross-compiler status
+
+The GHC 9.14 stage-1 cross-compiler produced a Windows ARM64 PE from an ordinary Haskell program on an ARM64 Linux runner. It could not execute a Template Haskell splice. Pandoc uses splices to embed document data. The tested compiler archive omits the target interpreter executable. The optional `ghc-probe` workflow input builds both examples independently of the WASI release. [Compiler probe](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46445329557) · [Pandoc’s embedded data](https://github.com/jgm/pandoc/blob/3dde36a9ddd68b8677397d9c59c891d9b8763b89/src/Text/Pandoc/Data/BakedIn.hs) · [GHC external interpreter documentation](https://downloads.haskell.org/~ghc/9.14-latest/docs/users_guide/ghci.html#running-the-interpreter-in-a-separate-process)
+
 ## 日本語
 
 Pandoc公式のWASIモジュールをWindows ARM64向けに事前コンパイルします。ランチャーはWasmtime 51.0.0のARM64版で生成した機械語を実行します。文書の入出力には実行時の作業フォルダーを使います。外部フィルターやLaTeXなど、別プロセスを起動する機能はこのWASI版の対象外です。
@@ -33,3 +37,8 @@ Pandoc公式のWASIモジュールをWindows ARM64向けに事前コンパイル
 ```
 
 ランチャー・ランタイム・コンパイル済みモジュールは同じフォルダーに置きます。変換対象のフォルダーを作業フォルダーとし、ファイルは相対パスで指定します。Windows ARM64用のGHCネイティブ版は別途移植が必要です。Macでは公式のApple Silicon版を使えます。[Pandoc 3.14のソースと配布物](https://github.com/jgm/pandoc/releases/tag/3.14) · [Wasmtime 51.0.0のソースと配布物](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0) · [Windows ARM64の検証履歴](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-arm64.yml)
+
+
+### GHCクロスコンパイラーでの検証
+
+Linux ARM64上のGHC 9.14 stage 1で通常のHaskellプログラムをWindows ARM64用PEにリンクできました。文書データの埋め込みでPandocが使うTemplate Haskellのスプライスは、ターゲット用インタプリターを検出できず失敗しました。検証したコンパイラー配布物にはターゲット側のインタプリター実行ファイルが同梱されていません。ワークフローで `ghc-probe` を選ぶと、この2例を再検証できます。[検証ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46445329557) · [Pandocのデータ埋め込み処理](https://github.com/jgm/pandoc/blob/3dde36a9ddd68b8677397d9c59c891d9b8763b89/src/Text/Pandoc/Data/BakedIn.hs) · [GHCの外部インタプリター仕様](https://downloads.haskell.org/~ghc/9.14-latest/docs/users_guide/ghci.html#running-the-interpreter-in-a-separate-process)

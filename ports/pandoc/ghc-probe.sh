@@ -38,5 +38,7 @@ module Main where
 main :: IO ()
 main = putStrLn $( [| "ARM64" |] )
 HASKELL
-"$ghc" "${linker_flags[@]}" -fforce-recomp Splice.hs -o splice.exe
+if ! "$ghc" "${linker_flags[@]}" -fforce-recomp Splice.hs -o splice.exe; then
+  "$ghc" "${linker_flags[@]}" -fexternal-interpreter -fforce-recomp Splice.hs -o splice.exe
+fi
 file splice.exe
