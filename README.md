@@ -4,7 +4,7 @@
 
 Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The table links to the 12 projects and their ARM64 results. The build guides describe the exact operations tested and any runtime dependencies.
 
-[ARM64 downloads](https://github.com/hiraba/arm64-oss-catalog/releases) · [Build and test the ports](ports/) · [Next three candidates and acceptance tests](next/)
+[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-wasi-3.14-arm64.1) · [Build and test the ports](ports/) · [Next three candidates and acceptance tests](next/)
 
 | Category | Project | Use | ARM64 status |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The catalog index and category notes use the MIT license. Each project retains i
 
 Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています。全12件の対応状況を下表にまとめました。ビルドガイドには検証した操作と実行時の依存関係を記載しています。
 
-[ARM64版のダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases) · [ビルドと動作試験](ports/#日本語) · [次の候補3件と受け入れテスト](next/#日本語)
+[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-wasi-3.14-arm64.1) · [ビルドと動作試験](ports/#日本語) · [次の候補3件と受け入れテスト](next/#日本語)
 
 | 用途 | OSS | できること | ARM64の対応状況 |
 | --- | --- | --- | --- |
