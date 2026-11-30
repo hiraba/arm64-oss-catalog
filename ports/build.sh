@@ -78,8 +78,13 @@ case "$name" in
     cp "$raylib/LICENSE" "$out/RAYLIB-LICENSE"
     ;;
   vgmstream)
-    configure -DBUILD_V123=OFF -DBUILD_AUDACIOUS=OFF -DBUILD_WINAMP=OFF -DBUILD_XMPLAY=OFF \
-      -DUSE_G719=OFF -DUSE_CELT=OFF -DUSE_MPEG=OFF -DUSE_VORBIS=OFF -DUSE_FFMPEG=OFF -DUSE_SPEEX=OFF
+    options=()
+    if [[ ${VGM_CODECS:-core} == full ]]; then
+      source "$root/ports/vgmstream/codecs.sh"
+      options+=("-DCELT_ROOT=$celt_root")
+    fi
+    configure "${options[@]}" -DBUILD_V123=OFF -DBUILD_AUDACIOUS=OFF -DBUILD_WINAMP=OFF -DBUILD_XMPLAY=OFF \
+      -DUSE_G719=ON -DUSE_CELT=OFF -DUSE_MPEG=OFF -DUSE_VORBIS=OFF -DUSE_FFMPEG=OFF -DUSE_SPEEX=OFF
     cmake --build "$build" --target vgmstream_cli
     cp "$build/cli/vgmstream-cli$suffix" "$out/"
     ;;
