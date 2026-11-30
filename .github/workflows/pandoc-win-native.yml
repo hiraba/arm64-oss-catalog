@@ -1,0 +1,45 @@
+name: Pandoc with native Windows ARM64 GHC
+on:
+  push:
+    branches: [feature/pandoc-win-native-ghc]
+    paths: ['ports/pandoc-win-native/**', '.github/workflows/pandoc-win-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-11-arm
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Restore native GHC package store
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\store
+          key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+          restore-keys: win-ghc-02693d8b17-pandoc314-
+      - name: Build Pandoc with static Haskell libraries and embedded data
+        run: python -u ports/pandoc-win-native/build.py C:\p output
+      - name: Test Markdown, DOCX, Lua and JSON filters
+        run: python ports/pandoc-win-native/check.py output/pandoc.exe C:\p\ghc\mingw\bin\clang.exe
+      - name: Save compiled dependencies for subsequent builds
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\store
+          key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+      - name: Upload build plan and failure logs
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-diagnostics
+          path: |
+            C:\p\src\dist-newstyle\cache\plan.json
+            C:\p\store\logs\**
+      - name: Upload tested native executable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-pandoc-windows-arm64
+          path: output
