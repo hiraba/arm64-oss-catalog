@@ -32,7 +32,7 @@ jobs:
         with:
           msystem: CLANGARM64
           update: true
-          install: git
+          install: git patch
           pacboy: clang:p cmake:p ninja:p pkgconf:p libpng:p libuv:p libdeflate:p lz4:p libzip:p expat:p sdl2-compat:p
       - if: matrix.project != 'data/xsv'
         shell: msys2 {0}
@@ -44,10 +44,7 @@ jobs:
           ports/build.sh "$PROJECT" package
       - if: matrix.project != 'data/xsv'
         shell: msys2 {0}
-        run: |
-          for binary in $(find package -name '*.exe'); do
-            ldd "$binary" | awk '/=> \/clangarm64\// {print $3}' | while read -r dll; do cp -n "$dll" "$(dirname "$binary")/"; done
-          done
+        run: ports/windows-runtime.sh package
       - name: Exercise built programs in a clean Windows shell
         shell: pwsh
         run: |
