@@ -2,6 +2,8 @@
 
 [日本語](#日本語)
 
+For current catalog builds and verified operations, see the [ARM64 results](../README.md). The upstream release survey follows.
+
 ## imgdataopt
 
 **Optimize opaque PNG and PNM images** — Tested on both ARM64 platforms.
@@ -15,6 +17,8 @@ The upstream pdfsizeopt packages include an x86-64 Mac binary and an x86 Windows
 Apache-2.0. The release ships x86-64 for Mac and x86/x86-64 for Windows. Homebrew lists Apple Silicon bottles. A Windows ARM64 port can be checked by encoding a test image and decoding the resulting JPEG with a separate decoder. [Release v1.0.1](https://github.com/google/guetzli/releases/tag/v1.0.1) · [Pinned source](https://github.com/google/guetzli/tree/a0f47a297f802630f937a3091964838eaf3b87d8) · [Homebrew bottles](https://formulae.brew.sh/formula/guetzli)
 
 ## 日本語
+
+カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
 
 画像最適化
 

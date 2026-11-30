@@ -99,15 +99,16 @@ def check():
         assert b"160 144" in data[:30] and len(data) >= 160 * 144 * 3
         assert data == Path("debug.ppm").read_bytes()
     elif name in ("xsv", "xlsxio"):
-        Path("cities.csv").write_text("city,count\nTokyo,2\nOsaka,3\n", encoding="utf8")
+        Path("cities.csv").write_text('city,count\n東京,2\n"Osaka, JP",3\n', encoding="utf8")
         if name == "xsv":
-            assert run(name, "select", "city", "cities.csv").decode().splitlines() == ["city", "Tokyo", "Osaka"]
+            selected = run(name, "select", "city", "cities.csv").decode("utf8").splitlines()
+            assert list(csv.reader(selected)) == [["city"], ["東京"], ["Osaka, JP"]]
             assert run(name, "count", "cities.csv").strip() == b"2"
         else:
             run("xlsxio_csv2xlsx", "-s", ",", "cities.csv")
             run("xlsxio_xlsx2csv", "-s", ",", "cities.csv.xlsx")
             output = next(Path(".").glob("cities.csv.xlsx.*.csv"))
-            assert list(csv.reader(output.read_text(encoding="utf-8-sig").splitlines())) == [["city", "count"], ["Tokyo", "2"], ["Osaka", "3"]]
+            assert list(csv.reader(output.read_text(encoding="utf-8-sig").splitlines())) == [["city", "count"], ["東京", "2"], ["Osaka, JP", "3"]]
     elif name == "wabt":
         Path("add.wat").write_text('(module (func (export "answer") (result i32) i32.const 42))')
         run("wat2wasm", "add.wat", "-o", "add.wasm")

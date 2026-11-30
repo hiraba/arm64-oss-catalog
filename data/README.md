@@ -2,6 +2,8 @@
 
 [日本語](#日本語)
 
+For current catalog builds and verified operations, see the [ARM64 results](../README.md). The upstream release survey follows.
+
 ## xsv
 
 **Select, join and summarize CSV data** — Windows candidate, historical Mac ARM64 bottles.
@@ -15,6 +17,8 @@ MIT or Unlicense. Upstream is archived. Its release lists x86-64 Mac and x86/x86
 MIT license. Both conversion tools in the upstream win32 and win64 ZIPs are x86 and x86-64 respectively. Homebrew ships Apple Silicon bottles. For Windows ARM64, round-trip a table through CSV and XLSX and compare cell values, including Unicode text. [Release 0.2.37](https://github.com/brechtsanders/xlsxio/releases/tag/0.2.37) · [Pinned source](https://github.com/brechtsanders/xlsxio/tree/a8b74053127033fcd4788c1a3e651e47c79aa21d) · [Homebrew bottles](https://formulae.brew.sh/formula/xlsxio)
 
 ## 日本語
+
+カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
 
 表データ処理
 

@@ -2,6 +2,8 @@
 
 [日本語](#日本語)
 
+For current catalog builds and verified operations, see the [ARM64 results](../README.md). The upstream release survey follows.
+
 ## SLADE
 
 **Edit Doom maps and game resources** — Windows candidate, Mac arm64 ships.
@@ -15,6 +17,8 @@ The repository includes the GNU GPL v2 license text. Upstream offers arm64 and x
 MIT license. In the official archives the desktop emulator, debugger and test runners are x86-64 Mach-O on Mac and x86-64 PE on Windows. Run the same freely distributable test ROM with the headless tester on each ARM64 build and compare frame output at a fixed frame count. [Release v0.1.11](https://github.com/binji/binjgb/releases/tag/v0.1.11) · [Pinned source](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde)
 
 ## 日本語
+
+カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
 
 ゲーム開発
 

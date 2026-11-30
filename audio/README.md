@@ -2,6 +2,8 @@
 
 [日本語](#日本語)
 
+For current catalog builds and verified operations, see the [ARM64 results](../README.md). The upstream release survey follows.
+
 ## ww2ogg
 
 **Convert Wwise Vorbis to Ogg Vorbis** — Mac and Windows candidates.
@@ -21,6 +23,8 @@ The CLI executable in the Mac ZIP is arm64. The two Windows ZIPs contain x86 and
 zlib license. The Mac app contains x86-64 and arm64 slices. The Windows executable is x86-64. Render a saved .rfx preset on both platforms and compare WAV channels, sample rate and duration. Also exercise playback in the GUI. [Release 5.0](https://github.com/raysan5/rfxgen/releases/tag/5.0) · [Pinned source](https://github.com/raysan5/rfxgen/tree/6e939f05e22206711c06fc9c069d3d3a0c444d7d)
 
 ## 日本語
+
+カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
 
 ゲーム音声
 

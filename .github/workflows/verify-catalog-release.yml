@@ -1,0 +1,31 @@
+name: Verify published ARM64 archives
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Catalog release tag
+        required: true
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-11-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - if: runner.os == 'macOS'
+        run: brew install libpng libuv lz4 libdeflate libzip sdl2 openssl@3
+      - name: Download published archives
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then pattern='*-windows-arm64.zip'; else pattern='*-macos-arm64.tar.gz'; fi
+          gh release download "$TAG" --dir downloads --pattern "$pattern" --pattern SHA256SUMS
+      - name: Check digests, extract and test the public binaries
+        shell: bash
+        run: python ports/check-release.py downloads
