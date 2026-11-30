@@ -10,3 +10,24 @@
 [submodule "SLADE"]
 	path = game-development/SLADE
 	url = https://github.com/sirjuddington/SLADE.git
+[submodule "binjgb"]
+	url = https://github.com/binji/binjgb.git
+	path = game-development/binjgb
+[submodule "vgmstream"]
+	url = https://github.com/vgmstream/vgmstream.git
+	path = audio/vgmstream
+[submodule "rfxgen"]
+	url = https://github.com/raysan5/rfxgen.git
+	path = audio/rfxgen
+[submodule "xsv"]
+	url = https://github.com/BurntSushi/xsv.git
+	path = data/xsv
+[submodule "xlsxio"]
+	url = https://github.com/brechtsanders/xlsxio.git
+	path = data/xlsxio
+[submodule "pandoc"]
+	url = https://github.com/jgm/pandoc.git
+	path = documents/pandoc
+[submodule "wabt"]
+	url = https://github.com/WebAssembly/wabt.git
+	path = development/wabt

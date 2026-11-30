@@ -1,7 +1,31 @@
-# ゲーム制作・マップ編集
+# Game development
+
+[日本語](#日本語)
 
 ## SLADE
 
-Doom向けのマップや素材アーカイブを編集するGUIアプリ。公式リポジトリにはGNU GPL v2のライセンス本文が付属する。3.3.2では作者がmacOS arm64・x64用のDMGを配布しており、Windowsの配布物はx64版の7zとインストーラー。[公式リリース](https://github.com/sirjuddington/SLADE/releases/tag/3.3.2) · [ライセンス](https://github.com/sirjuddington/SLADE/blob/3.3.2/LICENSE)
+**Edit Doom maps and game resources** — Windows candidate, Mac arm64 ships.
 
-移植候補はWindows ARM64版。GUIと依存ライブラリを含めてビルドし、起動、マップ表示、編集、保存、再読み込みまで確認する必要がある。
+The repository includes the GNU GPL v2 license text. Upstream offers arm64 and x64 DMGs for Mac and an x64 archive and installer for Windows. Test a Windows ARM64 build by opening, editing, saving and reopening a test map. [Release 3.3.2](https://github.com/sirjuddington/SLADE/releases/tag/3.3.2) · [Pinned source](https://github.com/sirjuddington/SLADE/tree/e08b4a7a0b6c08fd23f7559d2b8cea7a521e32cf) · [License](https://github.com/sirjuddington/SLADE/blob/3.3.2/LICENSE)
+
+## binjgb
+
+**Emulate and test Game Boy programs** — Mac and Windows candidates.
+
+MIT license. In the official archives the desktop emulator, debugger and test runners are x86-64 Mach-O on Mac and x86-64 PE on Windows. Run the same freely distributable test ROM with the headless tester on each ARM64 build and compare frame output at a fixed frame count. [Release v0.1.11](https://github.com/binji/binjgb/releases/tag/v0.1.11) · [Pinned source](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde)
+
+## 日本語
+
+ゲーム開発
+
+### SLADE
+
+**Doomのマップや素材を編集** — Windows候補。Macは公式ARM64版あり。
+
+公式リポジトリにGNU GPL v2の本文が付属する。Macはarm64・x64用DMG、Windowsはx64用アーカイブとインストーラーが配布されている。Windows ARM64版では、テストマップを開いて編集・保存し、再度読み込めることを確かめる。 [公式リリース 3.3.2](https://github.com/sirjuddington/SLADE/releases/tag/3.3.2) · [固定したソース](https://github.com/sirjuddington/SLADE/tree/e08b4a7a0b6c08fd23f7559d2b8cea7a521e32cf) · [ライセンス](https://github.com/sirjuddington/SLADE/blob/3.3.2/LICENSE)
+
+### binjgb
+
+**Game Boyプログラムを実行・検証** — Mac・Windows候補。
+
+MITライセンス。公式アーカイブ内のエミュレーター、デバッガー、テストランナーはいずれもMacがx86-64 Mach-O、Windowsがx86-64 PE。再配布可能な同じテストROMを各ARM64版で一定フレーム数だけ実行し、フレーム出力を比較する。 [公式リリース v0.1.11](https://github.com/binji/binjgb/releases/tag/v0.1.11) · [固定したソース](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde)
