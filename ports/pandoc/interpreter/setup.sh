@@ -37,5 +37,7 @@ find "$tables" -name '*.c' -print0 | xargs -0 -P 4 -n 1 sh -c '"$CC" -O0 -I"$rts
 options=("$stage/test/page-fix.obj" "$tables"/*.obj "-optl-Wl,--whole-archive")
 for archive in "${static[@]}"; do options+=("-optl$archive"); done
 options+=("-optl-Wl,--no-whole-archive")
-"$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \
+# GHC's utils/iserv/cbits/iservmain.c sets RtsConfig.keep_cafs because
+# objects loaded later may refer to any statically linked Haskell CAF.
+"$ghc" "${flags[@]}" -fkeep-cafs -rtsopts -with-rtsopts=--io-manager=win32-legacy -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \
   "${options[@]}" "$src/Main.hs" -outputdir iserv-build -o iserv.exe

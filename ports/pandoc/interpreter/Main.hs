@@ -3,11 +3,8 @@ module Main (main) where
 
 import Control.Exception (uninterruptibleMask)
 import Control.Monad (forM_, unless)
-import Data.Word (Word32)
-import Foreign.C.Error (resetErrno)
 import Foreign.C.Types (CInt(..))
 import qualified Data.Map.Strict as Map
-import qualified Data.ByteString as Bytes
 import GHCi.ObjLink (ShouldRetainCAFs(RetainCAFs), initObjLinker, loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
@@ -39,7 +36,6 @@ mapPath _ _ (Msg msg) = pure $ Msg $ case msg of
   FindSystemLibrary p -> FindSystemLibrary (targetPath p)
   other -> other
 
-foreign import ccall unsafe "SetLastError" setLastError :: Word32 -> IO ()
 foreign import ccall unsafe "register_arm64_symbols" registerSymbols :: IO CInt
 
 main :: IO ()
@@ -51,23 +47,8 @@ main = do
   registered <- registerSymbols
   unless (registered /= 0) (fail "Could not register prelinked symbols")
   manifest <- getEnv "PANDOC_ISERV_ARCHIVES"
-  let packageManifest = targetPath manifest
-      verifyBinaryIO = do
-        contents <- Bytes.readFile packageManifest
-        unless (Bytes.length contents > 0) (fail "Empty prelinked package manifest")
-  verifyBinaryIO
-  linked <- Set.fromList . lines <$> readFile packageManifest
+  linked <- Set.fromList . lines <$> readFile (targetPath manifest)
   imports <- lines <$> readFile (targetPath (manifest ++ ".imports"))
   let modules = Map.fromListWith (++) [(p, [dll]) | row <- imports, let (p, rest) = break (== '\t') row, '\t':dll <- [rest]]
   pipe <- mkPipeFromHandles stdin stdout
-  let hook msg = do
-        case msg of
-          Msg (RunTH _ _ _ _) -> do
-            verifyBinaryIO
-            -- Wine returns ERROR_INVALID_PARAMETER for the RTS extended path
-            -- passed to AddDllDirectory. Start each TH action with clean errors.
-            resetErrno
-            setLastError 0
-          _ -> pure ()
-        mapPath modules linked msg
-  uninterruptibleMask $ \restore -> serv False hook pipe restore
+  uninterruptibleMask $ \restore -> serv False (mapPath modules linked) pipe restore
