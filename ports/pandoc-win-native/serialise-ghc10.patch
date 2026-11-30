@@ -1,0 +1,107 @@
+--- a/src/Codec/Serialise/Class.hs
++++ b/src/Codec/Serialise/Class.hs
+@@ -1,5 +1,7 @@
+ {-# LANGUAGE BangPatterns        #-}
+ {-# LANGUAGE CPP                 #-}
++{-# LANGUAGE DataKinds #-}
++{-# LANGUAGE TypeApplications #-}
+ {-# LANGUAGE DefaultSignatures   #-}
+ {-# LANGUAGE FlexibleContexts    #-}
+ {-# LANGUAGE PolyKinds           #-}
+@@ -104,6 +106,9 @@
+ import qualified Prelude
+ #if MIN_VERSION_base(4,16,0)
+ import           GHC.Exts (Levity(..))
++#if MIN_VERSION_base(4,23,0)
++import           GHC.Exts (TYPE)
++#endif
+ #endif
+ #if MIN_VERSION_base(4,10,0)
+ import           Type.Reflection
+@@ -1269,7 +1274,12 @@
+       KindRepVar bndr       -> encodeListLen 2 <> encodeWord 1 <> encode bndr
+       KindRepApp a b        -> encodeListLen 3 <> encodeWord 2 <> encode a <> encode b
+       KindRepFun a b        -> encodeListLen 3 <> encodeWord 3 <> encode a <> encode b
++#if MIN_VERSION_base(4,23,0)
++      KindRepType           -> encodeListLen 2 <> encodeWord 4 <> encode (BoxedRep Lifted)
++      KindRepConstraint     -> encodeListLen 1 <> encodeWord 6
++#else
+       KindRepTYPE r         -> encodeListLen 2 <> encodeWord 4 <> encode r
++#endif
+       KindRepTypeLit sort r -> encodeListLen 3 <> encodeWord 5 <> encode sort <> encode r
+ 
+   decode = do
+@@ -1280,9 +1290,73 @@
+       1 | len == 2 -> KindRepVar <$> decode
+       2 | len == 3 -> KindRepApp <$> decode <*> decode
+       3 | len == 3 -> KindRepFun <$> decode <*> decode
++#if MIN_VERSION_base(4,23,0)
++      4 | len == 2 -> legacyKindTYPE <$> decode
++      6 | len == 1 -> pure KindRepConstraint
++#else
+       4 | len == 2 -> KindRepTYPE <$> decode
++#endif
+       5 | len == 3 -> KindRepTypeLit <$> decode <*> decode
+       _            -> fail "Data.Serialise.Binary.CBOR.getKindRep: invalid tag"
++
++#if MIN_VERSION_base(4,23,0)
++-- GHC 10 represents TYPE r as an ordinary application except for lifted Type.
++-- Convert the old tag-4 payload using the actual TyCons from this compiler.
++legacyKindTYPE :: RuntimeRep -> KindRep
++legacyKindTYPE (BoxedRep Lifted) = KindRepType
++legacyKindTYPE rep = kindApplication (typeRep @TYPE) [runtimeRepKind rep]
++
++kindApplication :: TypeRep a -> [KindRep] -> KindRep
++kindApplication rep = KindRepTyConApp (typeRepTyCon rep)
++
++runtimeRepKind :: RuntimeRep -> KindRep
++runtimeRepKind rep = case rep of
++  VecRep n e -> kindApplication (typeRep @'VecRep) [vecCountKind n, vecElemKind e]
++  SumRep rs -> kindApplication (typeRep @'SumRep) [runtimeRepList rs]
++  TupleRep rs -> kindApplication (typeRep @'TupleRep) [runtimeRepList rs]
++  BoxedRep Lifted -> kindApplication (typeRep @'BoxedRep) [kindApplication (typeRep @'Lifted) []]
++  BoxedRep Unlifted -> kindApplication (typeRep @'BoxedRep) [kindApplication (typeRep @'Unlifted) []]
++  IntRep -> kindApplication (typeRep @'IntRep) []
++  Int8Rep -> kindApplication (typeRep @'Int8Rep) []
++  Int16Rep -> kindApplication (typeRep @'Int16Rep) []
++  Int32Rep -> kindApplication (typeRep @'Int32Rep) []
++  Int64Rep -> kindApplication (typeRep @'Int64Rep) []
++  WordRep -> kindApplication (typeRep @'WordRep) []
++  Word8Rep -> kindApplication (typeRep @'Word8Rep) []
++  Word16Rep -> kindApplication (typeRep @'Word16Rep) []
++  Word32Rep -> kindApplication (typeRep @'Word32Rep) []
++  Word64Rep -> kindApplication (typeRep @'Word64Rep) []
++  AddrRep -> kindApplication (typeRep @'AddrRep) []
++  FloatRep -> kindApplication (typeRep @'FloatRep) []
++  DoubleRep -> kindApplication (typeRep @'DoubleRep) []
++
++runtimeRepList :: [RuntimeRep] -> KindRep
++runtimeRepList [] = kindApplication (typeRep @('[] :: [RuntimeRep])) [kindApplication (typeRep @RuntimeRep) []]
++runtimeRepList (r:rs) = kindApplication (typeRep @'[ 'IntRep ])
++  [kindApplication (typeRep @RuntimeRep) [], runtimeRepKind r, runtimeRepList rs]
++
++vecCountKind :: VecCount -> KindRep
++vecCountKind n = case n of
++  Vec2 -> kindApplication (typeRep @'Vec2) []
++  Vec4 -> kindApplication (typeRep @'Vec4) []
++  Vec8 -> kindApplication (typeRep @'Vec8) []
++  Vec16 -> kindApplication (typeRep @'Vec16) []
++  Vec32 -> kindApplication (typeRep @'Vec32) []
++  Vec64 -> kindApplication (typeRep @'Vec64) []
++
++vecElemKind :: VecElem -> KindRep
++vecElemKind e = case e of
++  Int8ElemRep -> kindApplication (typeRep @'Int8ElemRep) []
++  Int16ElemRep -> kindApplication (typeRep @'Int16ElemRep) []
++  Int32ElemRep -> kindApplication (typeRep @'Int32ElemRep) []
++  Int64ElemRep -> kindApplication (typeRep @'Int64ElemRep) []
++  Word8ElemRep -> kindApplication (typeRep @'Word8ElemRep) []
++  Word16ElemRep -> kindApplication (typeRep @'Word16ElemRep) []
++  Word32ElemRep -> kindApplication (typeRep @'Word32ElemRep) []
++  Word64ElemRep -> kindApplication (typeRep @'Word64ElemRep) []
++  FloatElemRep -> kindApplication (typeRep @'FloatElemRep) []
++  DoubleElemRep -> kindApplication (typeRep @'DoubleElemRep) []
++#endif
+ 
+ -- | @since 0.2.0.0
+ instance Serialise TypeLitSort where

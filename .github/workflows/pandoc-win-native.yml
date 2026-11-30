@@ -20,6 +20,12 @@ jobs:
           path: C:\p\store
           key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
           restore-keys: win-ghc-02693d8b17-pandoc314-
+      - name: Restore packages built in the project
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\src\dist-newstyle
+          key: inplace-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+          restore-keys: inplace-ghc-02693d8b17-pandoc314-
       - name: Build Pandoc with static Haskell libraries and embedded data
         shell: pwsh
         run: |
@@ -33,6 +39,12 @@ jobs:
         with:
           path: C:\p\store
           key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
+      - name: Cache packages built in the project
+        if: always()
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: C:\p\src\dist-newstyle
+          key: inplace-ghc-02693d8b17-pandoc314-${{ github.run_id }}
       - name: Upload build plan and failure logs
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -40,10 +52,11 @@ jobs:
           name: native-diagnostics
           path: |
             native-build.log
-            C:\p\src\dist-newstyle\cache\plan.json
-            C:\p\store\logs\**
+            output/build-plan.json
       - name: Upload tested native executable
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-pandoc-windows-arm64
-          path: output
+          path: |
+            output
+            native-build.log

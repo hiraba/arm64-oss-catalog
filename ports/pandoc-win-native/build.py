@@ -43,7 +43,8 @@ def unpack(work, name, destination, strip=0):
             digest.update(data)
     if digest.hexdigest() != expected:
         raise RuntimeError(f"Bad SHA-256 for {name}")
-    destination.mkdir(parents=True)
+    # CI may restore Cabal's existing dist-newstyle inside the source directory.
+    destination.mkdir(parents=True, exist_ok=True)
     run("tar", "-xf", archive, f"--strip-components={strip}", "-C", destination)
 
 
@@ -80,6 +81,22 @@ def main():
     for package in patched:
         run(cabal, "get", package, cwd=work)
         run("git", "apply", "--whitespace=nowarn", work / "meop/scripts/patches" / (package + ".patch"), cwd=work / package)
+    # Win64 uses the default calling convention and pointer-sized handles on AArch64.
+    for package, file, condition in [
+        ("Glob-0.10.2", "System/FilePath/Glob/Utils.hs", "#elif defined(x86_64_HOST_ARCH)"),
+        ("crypton-2.2.7", "Crypto/Random/Entropy/Windows.hs", "#elif defined(ARCH_X86_64)"),
+    ]:
+        run(cabal, "get", package, cwd=work)
+        source_file = work / package / file
+        original = source_file.read_text(encoding="utf-8")
+        if original.count(condition) != 1:
+            raise ValueError(f"Unexpected {package} Windows FFI source")
+        source_file.write_text(original.replace(condition, condition + " || defined(aarch64_HOST_ARCH)"), encoding="utf-8")
+        patched.append(package)
+    serialise = "serialise-0.2.6.1"
+    run(cabal, "get", serialise, cwd=work)
+    run("git", "apply", "--whitespace=nowarn", HERE / "serialise-ghc10.patch", cwd=work / serialise)
+    patched.append(serialise)
     project = """index-state: 2026-11-29T00:00:00Z
 packages: ../hsc2hs {packages}
 allow-newer: base, ghc-prim, ghc-bignum, template-haskell, containers, time, deepseq, bytestring, text, directory, filepath, process, Win32, array, os-string, file-io, stm, mtl, transformers, parsec, exceptions, binary, semaphore-compat
@@ -91,23 +108,27 @@ package pandoc
   flags: +embed_data_files
 package pandoc-cli
   flags: +lua +server
+  ghc-options: "-optl-Wl,-Map,{link_map}" -optl-Wl,--verbose
 package lua
   flags: +cross-compile
 package digest
   flags: -pkg-config
-""".format(packages=" ".join("../" + x for x in patched))
+""".format(packages=" ".join("../" + x for x in patched), link_map=(work / "pandoc-link.map").as_posix())
     (source / "cabal.project.local").write_text(project, encoding="ascii")
     flags = ["--with-compiler=" + str(ghc), "--disable-optimization", "-j4"]
     target = "pandoc-cli:exe:pandoc"
     run(cabal, "build", "--dry-run", *flags, target, cwd=source)
+    output.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source / "dist-newstyle/cache/plan.json", output / "build-plan.json")
+    run(cabal, "build", "--keep-going", *flags, "Glob:lib:Glob", "crypton:lib:crypton",
+        "serialise:lib:serialise", cwd=source)
     run(cabal, "build", "--keep-going", *flags, target, cwd=source)
     exe = Path(subprocess.check_output([cabal, "list-bin", *flags, target], cwd=source, text=True).strip())
     pe_arm(exe)
-    output.mkdir(parents=True, exist_ok=True)
     shutil.copy2(exe, output / "pandoc.exe")
     shutil.copy2(source / "COPYING.md", output)
     shutil.copy2(source / "COPYRIGHT", output)
-    shutil.copy2(source / "dist-newstyle/cache/plan.json", output / "build-plan.json")
+    shutil.copy2(work / "pandoc-link.map", output)
     run(exe, "--version")
 
 
