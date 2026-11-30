@@ -1,0 +1,41 @@
+name: SLADE on Windows ARM64
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-11-vs2026-arm
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch pinned editor source
+        run: git submodule update --init --depth 1 game-development/SLADE
+      - name: Configure ARM64 editor and dependencies
+        working-directory: game-development/SLADE
+        shell: pwsh
+        run: |
+          $root = $env:VCPKG_INSTALLATION_ROOT
+          if (!(Test-Path "$root/scripts/buildsystems/vcpkg.cmake")) { throw 'Missing vcpkg' }
+          git -C $root fetch origin 23b8a8e7409c2d6346114a88e834165bde79a51c
+          cmake -S . -B build -G "Visual Studio 18 2026" -A ARM64 "-DCMAKE_TOOLCHAIN_FILE=$root/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=arm64-windows-static -DBUILD_WX=ON -DGIT_DESCRIPTION=3.3.2
+      - name: Compile
+        working-directory: game-development/SLADE
+        run: cmake --build build --config Release --parallel 4
+      - name: Check executable and resource archive
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem game-development/SLADE/dist -Filter SLADE.exe -Recurse | Select-Object -First 1
+          $pk3 = Get-ChildItem game-development/SLADE -Filter slade.pk3 -Recurse | Select-Object -First 1
+          if (!$exe -or !$pk3) { throw 'Incomplete editor build' }
+          $pe = [IO.File]::ReadAllBytes($exe.FullName)
+          if ([BitConverter]::ToUInt16($pe, [BitConverter]::ToInt32($pe, 60) + 4) -ne 0xaa64) { throw 'Expected ARM64' }
+          New-Item -ItemType Directory -Path package
+          Copy-Item $exe.FullName, $pk3.FullName, game-development/SLADE/LICENSE -Destination package
+          $p = Start-Process package/SLADE.exe -WorkingDirectory package -PassThru
+          Start-Sleep 10
+          if ($p.HasExited) { throw "Editor exited during startup ($($p.ExitCode))" }
+          Stop-Process -Id $p.Id
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SLADE-3.3.2-windows-arm64
+          path: package/
