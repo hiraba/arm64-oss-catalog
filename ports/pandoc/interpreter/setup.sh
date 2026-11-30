@@ -30,7 +30,8 @@ for runtime in mingw32 mingwex msvcrt ucrt; do
   test -f "$archive" && printf '%s\n' "$archive" >> "$PANDOC_ISERV_ARCHIVES"
 done
 python3 "$src/export-closures.py" "$NM" "$stage/test/iserv.def" "${static[@]}"
-options=("-optl$stage/test/iserv.def" "-optl-Wl,--whole-archive")
+source "$src/build-linker.sh"
+options=("$stage/test/page-fix.obj" "-optl$stage/test/iserv.def" "-optl-Wl,--whole-archive")
 for archive in "${static[@]}"; do options+=("-optl$archive"); done
 options+=("-optl-Wl,--no-whole-archive")
 "$ghc" "${flags[@]}" -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \

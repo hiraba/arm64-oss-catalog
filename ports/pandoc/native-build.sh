@@ -15,6 +15,9 @@ tar -xf "$cabal_pkg" -C "$stage" cabal
 mkdir pandoc
 tar -xf pandoc.tar.gz --strip-components=1 -C pandoc
 cd pandoc
+python3 "$repo/hackage-arm64.py"
+sudo apt-get update -qq
+sudo apt-get install -y --no-install-recommends alex happy
 evidence="$GITHUB_WORKSPACE/native-evidence"
 mkdir -p "$evidence/resources"
 python3 "$repo/embed-native.py" . "$evidence/resources/resources.json"
@@ -24,6 +27,7 @@ linker_flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
 file "$evidence/resources/resources.exe"
 # Keep Cabal's signed Hackage repository metadata and pin solver input time.
 cat > cabal.project.local <<CABAL
+packages: arm64-packages/Glob-0.10.2 arm64-packages/hsc2hs-0.68.10
 index-state: 2026-11-29T00:00:00Z
 constraints: time installed, text installed
 allow-newer: *:time, cborg:containers, cborg:base, serialise:base, serialise:containers
@@ -49,6 +53,8 @@ export PATH="$stage/cabal-bin:$PATH"
 ghc-pkg --version
 "$stage/cabal" update
 flags=(--with-compiler="$(command -v $ghc)" --with-hc-pkg="$(command -v ghc-pkg)" 
+       --with-alex="$(command -v alex)" --with-happy="$(command -v happy)"
+       --extra-lib-dirs="$stage/toolchain/aarch64-w64-mingw32/lib"
        --with-hsc2hs="$stage/install/bin/aarch64-unknown-mingw32-hsc2hs" --with-gcc="$CC" --with-ar="$AR")
 "$stage/cabal" build --dry-run --disable-optimization -v2 "${flags[@]}" pandoc-cli:exe:pandoc
 cp dist-newstyle/cache/plan.json "$evidence/plan.json"
