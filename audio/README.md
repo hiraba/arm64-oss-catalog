@@ -1,4 +1,4 @@
-# Game audio
+# Audio tools
 
 [日本語](#日本語)
 
@@ -21,6 +21,10 @@ The CLI executable in the Mac ZIP is arm64. The two Windows ZIPs contain x86 and
 **Synthesize game sound effects** — Windows candidate, Mac Universal ships.
 
 zlib license. The Mac app contains x86-64 and arm64 slices. The Windows executable is x86-64. Render a saved .rfx preset on both platforms and compare WAV channels, sample rate and duration. Also exercise playback in the GUI. [Release 5.0](https://github.com/raysan5/rfxgen/releases/tag/5.0) · [Pinned source](https://github.com/raysan5/rfxgen/tree/6e939f05e22206711c06fc9c069d3d3a0c444d7d)
+
+## Lossless audio
+
+FLAC and WavPack compress and restore PCM audio. Both include metadata tools. [Build and usage guide](../expansion/codecs/) · [Downloads](../expansion/)
 
 ## 日本語
 
@@ -45,3 +49,7 @@ Mac版ZIPのCLI本体はarm64、Windows版の2種類のZIPはx86とx86-64。対�
 **ゲーム用効果音を合成** — Windows候補。Macは公式Universal版あり。
 
 zlibライセンス。Macアプリはx86-64・arm64のUniversalバイナリ、Windowsの実行ファイルはx86-64。保存済みの.rfxプリセットからWAVを生成してチャンネル数・サンプルレート・長さを比較し、GUIでの再生も確かめる。 [公式リリース 5.0](https://github.com/raysan5/rfxgen/releases/tag/5.0) · [固定したソース](https://github.com/raysan5/rfxgen/tree/6e939f05e22206711c06fc9c069d3d3a0c444d7d)
+
+### 可逆音声圧縮
+
+FLACとWavPackはPCM音声の可逆圧縮・復元とタグ編集に対応しています。 [ビルドと使い方](../expansion/codecs/#日本語) · [ダウンロード](../expansion/#日本語)

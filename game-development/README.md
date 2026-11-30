@@ -16,6 +16,10 @@ The repository includes the GNU GPL v2 license text. Upstream offers arm64 and x
 
 MIT license. In the official archives the desktop emulator, debugger and test runners are x86-64 Mach-O on Mac and x86-64 PE on Windows. Run the same freely distributable test ROM with the headless tester on each ARM64 build and compare frame output at a fixed frame count. [Release v0.1.11](https://github.com/binji/binjgb/releases/tag/v0.1.11) · [Pinned source](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde)
 
+## Retro assemblers
+
+RGBDS builds Game Boy ROMs and graphics. WLA-DX targets multiple CPU families. SjASMPlus supports Z80 assembly and Lua scripting. [Build and usage guide](../expansion/development/) · [Downloads](../expansion/)
+
 ## 日本語
 
 カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
@@ -33,3 +37,7 @@ MIT license. In the official archives the desktop emulator, debugger and test ru
 **Game Boyプログラムを実行・検証** — Mac・Windows候補。
 
 MITライセンス。公式アーカイブ内のエミュレーター、デバッガー、テストランナーはいずれもMacがx86-64 Mach-O、Windowsがx86-64 PE。再配布可能な同じテストROMを各ARM64版で一定フレーム数だけ実行し、フレーム出力を比較する。 [公式リリース v0.1.11](https://github.com/binji/binjgb/releases/tag/v0.1.11) · [固定したソース](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde)
+
+### レトロゲーム用アセンブラ
+
+RGBDSはゲームボーイのROMとタイル画像、WLA-DXは複数のCPU、SjASMPlusはLuaを組み込んだZ80アセンブリに対応しています。 [ビルドと使い方](../expansion/development/#日本語) · [ダウンロード](../expansion/#日本語)

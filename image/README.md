@@ -16,6 +16,10 @@ The upstream pdfsizeopt packages include an x86-64 Mac binary and an x86 Windows
 
 Apache-2.0. The release ships x86-64 for Mac and x86/x86-64 for Windows. Homebrew lists Apple Silicon bottles. A Windows ARM64 port can be checked by encoding a test image and decoding the resulting JPEG with a separate decoder. [Release v1.0.1](https://github.com/google/guetzli/releases/tag/v1.0.1) · [Pinned source](https://github.com/google/guetzli/tree/a0f47a297f802630f937a3091964838eaf3b87d8) · [Homebrew bottles](https://formulae.brew.sh/formula/guetzli)
 
+## More image tools
+
+WebP includes encoders, decoders and animation tools. OptiPNG and JPEGoptim optimize PNG and JPEG files. [Build and usage guide](../expansion/media/) · [Downloads](../expansion/)
+
 ## 日本語
 
 カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
@@ -33,3 +37,7 @@ Apache-2.0. The release ships x86-64 for Mac and x86/x86-64 for Windows. Homebre
 **画質を考慮してJPEGを圧縮** — Windows候補。MacはHomebrew版あり。
 
 Apache-2.0。公式配布はMac x86-64、Windows x86・x86-64。HomebrewにはApple Silicon版がある。Windows ARM64版は、画像をJPEGに変換し、別のデコーダーで読み込んで検証できる。 [公式リリース v1.0.1](https://github.com/google/guetzli/releases/tag/v1.0.1) · [固定したソース](https://github.com/google/guetzli/tree/a0f47a297f802630f937a3091964838eaf3b87d8) · [Homebrewの配布状況](https://formulae.brew.sh/formula/guetzli)
+
+### 画像変換・最適化ツール
+
+WebPの符号化・復号・アニメーション作成、OptiPNGによるPNG最適化、JPEGoptimによるJPEG最適化を収録しています。 [ビルドと使い方](../expansion/media/#日本語) · [ダウンロード](../expansion/#日本語)
