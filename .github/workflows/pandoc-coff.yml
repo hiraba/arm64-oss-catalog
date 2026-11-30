@@ -1,0 +1,23 @@
+name: GHC Windows ARM64 resource relocations
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: bash ports/pandoc/coff/build.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ghc-resource-check
+          path: coff-result/
+          if-no-files-found: error
+  read-resources:
+    needs: compile
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ghc-resource-check
+      - run: ./check.exe

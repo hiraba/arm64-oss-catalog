@@ -1,0 +1,52 @@
+--- a/rts/linker/PEi386.c
++++ b/rts/linker/PEi386.c
+@@ -2347,17 +2347,39 @@
+                    break;
+                }
+ #elif defined(aarch64_HOST_ARCH)
+-            case 1: // IMAGE_REL_ARM64_ADDR32, see https://llvm.org/doxygen/namespacellvm_1_1COFF.html, https://learn.microsoft.com/en-us/windows/win32/debug/pe-format#arm64-processors
++            case 4: /* IMAGE_REL_ARM64_PAGEBASE_REL21, ADRP */
+                {
+-                    // We have to put this stub due of errors like:
+-                    // warning: variable 'A' set but not used.
+-                    uint64_t v;
+-                    v = S + A;
+-
+-                    debugBelch("%" PATH_FMT ": Catch ARM64 PEi386 relocation type %d, %llx\n",
+-                        oc->fileName, reloc->Type, v);
+-                    releaseOcInfo (oc);
+-                    return false;
++                   uint32_t word = (uint32_t) A;
++                   uint32_t encoded = ((word >> 29) & 3) | ((word >> 3) & 0x1ffffc);
++                   int32_t addend = (int32_t)(encoded ^ 0x100000) - 0x100000;
++                   int64_t pages = (int64_t)((S + addend) >> 12) - (int64_t)((uintptr_t)pP >> 12);
++                   if (pages < -0x100000 || pages > 0xfffff) {
++                       errorBelch("ARM64 ADRP target outside the signed 21-bit page range");
++                       return false;
++                   }
++                   uint32_t offset = (uint32_t)pages;
++                   *(uint32_t*)pP = (word & 0x9f00001f) | ((offset & 3) << 29)
++                                   | ((offset & 0x1ffffc) << 3);
++                   break;
++               }
++            case 6: /* IMAGE_REL_ARM64_PAGEOFFSET_12A, ADD immediate */
++            case 7: /* IMAGE_REL_ARM64_PAGEOFFSET_12L, unsigned scaled load/store */
++               {
++                   uint32_t word = (uint32_t) A;
++                   unsigned scale = 0;
++                   if (reloc->Type == 7) {
++                       scale = word >> 30;
++                       /* SIMD Q loads/stores scale their immediate by 16. */
++                       if ((word & 0x04800000) == 0x04800000) scale = 4;
++                   }
++                   uint32_t addend = ((word >> 10) & 0xfff) << scale;
++                   uint32_t low = (S + addend) & 0xfff;
++                   if ((low & ((1u << scale) - 1)) != 0) {
++                       errorBelch("ARM64 page-offset target has incompatible alignment");
++                       return false;
++                   }
++                   *(uint32_t*)pP = (word & ~(0xfffu << 10)) | ((low >> scale) << 10);
++                   break;
+                }
+ #endif
+             default:
