@@ -16,7 +16,14 @@ while IFS= read -r -d '' exe; do
         cp "$path" "$dest"
       fi
     done < <(pacman -Qlq "$owner" | grep '/share/licenses/' || :)
-  done < <(ldd "$exe" | awk '/=> \/clangarm64\// {print $3}')
+  done < <(
+    ldd "$exe" | awk '/=> \/clangarm64\// {print $3}'
+    if [[ $(basename "$exe") == binjgb.exe ]]; then
+      # sdl2-compat loads this DLL at run time, so it is absent from the PE import table.
+      echo "$MINGW_PREFIX/bin/SDL3.dll"
+      ldd "$MINGW_PREFIX/bin/SDL3.dll" | awk '/=> \/clangarm64\// {print $3}'
+    fi
+  )
 done < <(find "$out" -name '*.exe' -print0)
 if [[ -f "$out/licenses/msys2/packages.txt" ]]; then
   sort -u "$out/licenses/msys2/packages.txt" -o "$out/licenses/msys2/packages.txt"

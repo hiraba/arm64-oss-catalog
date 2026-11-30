@@ -86,6 +86,13 @@ def check():
         Path("loop.gb").write_bytes(rom)
         for prog in ("binjgb", "binjgb-debugger"):
             tool(prog)
+        if windows:
+            import ctypes
+            directory = Path(tool("binjgb")).parent
+            with os.add_dll_directory(str(directory)):
+                sdl = ctypes.CDLL(str(directory / "SDL2.dll"))
+                assert sdl.SDL_GetNumVideoDrivers() > 0
+                assert ctypes.windll.kernel32.GetModuleHandleW("SDL3.dll")
         run("binjgb-tester", "-f", "2", "-o", "frame.ppm", "loop.gb")
         run("binjgb-tester-debug", "-f", "2", "-o", "debug.ppm", "loop.gb")
         data = Path("frame.ppm").read_bytes()
