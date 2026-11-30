@@ -45,7 +45,8 @@ def run(action, project, dist, checkout, tag, system):
             else:
                 subprocess.run([sys.executable, HERE / "package-tools.py", project, checkout, package], check=True)
             if win:
-                with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+                # Cargo ships some source notices with Unix epoch mtimes. ZIP starts in 1980.
+                with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, strict_timestamps=False) as z:
                     for file in sorted(package.rglob("*")):
                         if file.is_file():
                             z.write(file, file.relative_to(tmp).as_posix())
