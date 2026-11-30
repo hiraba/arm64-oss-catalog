@@ -34,5 +34,5 @@ source "$src/build-linker.sh"
 options=("$stage/test/page-fix.obj" "-optl$stage/test/iserv.def" "-optl-Wl,--whole-archive")
 for archive in "${static[@]}"; do options+=("-optl$archive"); done
 options+=("-optl-Wl,--no-whole-archive")
-"$ghc" "${flags[@]}" -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \
+"$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \
   "${options[@]}" "$src/Main.hs" -outputdir iserv-build -o iserv.exe

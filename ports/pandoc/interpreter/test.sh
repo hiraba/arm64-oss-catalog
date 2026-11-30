@@ -27,7 +27,7 @@ import qualified Data.ByteString as B
 main :: IO ()
 main = B.readFile "binary-resource.bin" >>= B.writeFile "ordinary-read.bin"
 HS
-"$ghc" "${flags[@]}" ReadBytes.hs -o read-bytes.exe
+"$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy ReadBytes.hs -o read-bytes.exe
 "$PANDOC_WINE" read-bytes.exe
 cmp binary-resource.bin ordinary-read.bin
 cat > Embed.hs <<'HS'
@@ -41,6 +41,6 @@ HS
 "$ghc" "${flags[@]}" -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
   -fobject-code -ifile-embed-0.0.16.0 \
   -package template-haskell -package directory -package bytestring -package filepath \
-  Embed.hs -o embed.exe
+  -rtsopts -with-rtsopts=--io-manager=win32-legacy Embed.hs -o embed.exe
 "$PANDOC_WINE" embed.exe
 cmp binary-resource.bin recovered.bin
