@@ -29,6 +29,8 @@ package *
   ghc-options: ${linker_flags[*]}
 package pandoc
   flags: +embed_data_files
+package lua
+  flags: +cross-compile
 package digest
   flags: -pkg-config
 CABAL

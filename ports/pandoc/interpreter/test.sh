@@ -17,6 +17,8 @@ flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
 # The manifest lets the server acknowledge archives already present in that image.
 export PANDOC_ISERV_ARCHIVES="$stage/test/prelinked.txt"
 : > "$PANDOC_ISERV_ARCHIVES"
+python3 "$src/import-libraries.py" "$stage/toolchain/aarch64-w64-mingw32/lib" "$PANDOC_ISERV_ARCHIVES.imports"
+cp "$stage"/toolchain/aarch64-w64-mingw32/bin/*.dll "$stage/test/"
 static=()
 for package in template-haskell ghc-boot-th ghc-internal ghc-prim ghc-bignum base; do
   archive=$(find "$stage/install" -type f -name "libHS${package}-[0-9]*.a" | grep -Ev '(_p|_debug|_thr)\.a$' | head -1)

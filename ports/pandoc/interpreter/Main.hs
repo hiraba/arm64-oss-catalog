@@ -2,6 +2,9 @@
 module Main (main) where
 
 import Control.Exception (uninterruptibleMask)
+import Control.Monad (forM_)
+import qualified Data.Map.Strict as Map
+import GHCi.ObjLink (loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
 import GHCi.Signals (installSignalHandlers)
@@ -17,9 +20,13 @@ targetPath name@('/':_) = "Z:" ++ map slash name
         slash c   = c
 targetPath name = name
 
-mapPath :: Set.Set FilePath -> Msg -> IO Msg
-mapPath linked (Msg (LoadArchive p)) | Set.member p linked = pure (Msg (FreeHValueRefs []))
-mapPath _ (Msg msg) = pure $ Msg $ case msg of
+mapPath :: Map.Map FilePath [String] -> Set.Set FilePath -> Msg -> IO Msg
+mapPath modules linked (Msg (LoadArchive p))
+  | Set.member p linked = pure (Msg (FreeHValueRefs []))
+  | Just dlls <- Map.lookup p modules = do
+      forM_ dlls $ \dll -> loadDLL dll >>= either fail (const (pure ()))
+      pure (Msg (FreeHValueRefs []))
+mapPath _ _ (Msg msg) = pure $ Msg $ case msg of
   LoadDLL p -> LoadDLL (targetPath p)
   LoadArchive p -> LoadArchive (targetPath p)
   LoadObj p -> LoadObj (targetPath p)
@@ -35,5 +42,7 @@ main = do
   installSignalHandlers
   manifest <- getEnv "PANDOC_ISERV_ARCHIVES"
   linked <- Set.fromList . lines <$> readFile (targetPath manifest)
+  imports <- lines <$> readFile (targetPath (manifest ++ ".imports"))
+  let modules = Map.fromListWith (++) [(p, [dll]) | row <- imports, let (p, rest) = break (== '\t') row, '\t':dll <- [rest]]
   pipe <- mkPipeFromHandles stdin stdout
-  uninterruptibleMask $ \restore -> serv False (mapPath linked) pipe restore
+  uninterruptibleMask $ \restore -> serv False (mapPath modules linked) pipe restore
