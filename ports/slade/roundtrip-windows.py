@@ -1,5 +1,6 @@
 """Exercise SLADE's real Windows GUI on a disposable copy using its Lua console."""
 import ctypes
+from contextlib import closing
 from ctypes import wintypes as win
 from pathlib import Path
 import shutil
@@ -87,8 +88,9 @@ def roundtrip(package):
         finally:
             proc.kill()
             proc.wait()
-        with sqlite3.connect(directory / "config/slade.sqlite") as db:
+        with closing(sqlite3.connect(directory / "config/slade.sqlite")) as db:
             db.execute("UPDATE ui_state SET value=1 WHERE name='SetupWizardRun' AND archive_id IS NULL")
+            db.commit()
         (directory / "config/slade3.log").unlink()
         proc = start(editor, directory)
         try:

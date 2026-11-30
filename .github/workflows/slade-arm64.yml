@@ -6,11 +6,15 @@ on:
         description: Existing Windows build run for the editor round-trip test
         required: false
         type: string
+      verify_tag:
+        description: Published release tag for the editor round-trip test
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   build:
-    if: inputs.verify_run == ''
+    if: inputs.verify_run == '' && inputs.verify_tag == ''
     runs-on: windows-11-vs2026-arm
     timeout-minutes: 300
     steps:
@@ -66,17 +70,37 @@ jobs:
           path: package/
           if-no-files-found: error
   roundtrip:
-    if: inputs.verify_run != ''
+    if: inputs.verify_run != '' || inputs.verify_tag != ''
     runs-on: windows-11-arm
     permissions:
       contents: read
       actions: read
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - if: inputs.verify_tag == ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.verify_run }}
           name: SLADE-3.3.2-windows-arm64
           path: editor
-      - run: python ports/slade/roundtrip-windows.py editor
+      - if: inputs.verify_tag != ''
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.verify_tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = "SLADE-3.3.2-windows-arm64.zip"
+          gh release download $env:TAG --pattern $zip --pattern SHA256SUMS
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $line = @(Get-Content SHA256SUMS | Where-Object { $_.EndsWith("  $zip") })
+          if ($line.Count -ne 1 -or (Get-FileHash $zip).Hash -ne ($line[0] -split '  ')[0]) { throw "Wrong ZIP hash" }
+          Expand-Archive $zip editor
+      - name: Check ARM64 PE and run edit, save and reopen
+        shell: pwsh
+        run: |
+          if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'Arm64') { throw 'Expected ARM64 OS' }
+          $exe = Get-ChildItem editor -Filter SLADE.exe -Recurse -File
+          $pe = [IO.File]::ReadAllBytes($exe.FullName)
+          if ([BitConverter]::ToUInt16($pe, [BitConverter]::ToInt32($pe, 60) + 4) -ne 0xaa64) { throw 'Expected ARM64 PE' }
+          python ports/slade/roundtrip-windows.py $exe.DirectoryName
