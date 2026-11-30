@@ -76,8 +76,34 @@ def plan_at(root):
     return path, plan
 
 
+def link_units(plan):
+    """Follow library dependency edges from the executable, excluding tool and setup edges."""
+    units = {u["id"]: u for u in plan["install-plan"]}
+    target = [u["id"] for u in units.values() if u.get("component-name") == "exe:pandoc"
+              and u["pkg-name"] == "pandoc-cli" and u["pkg-version"] == "3.14"]
+    require(len(target) == 1, "Expected a single pandoc-cli-3.14:exe:pandoc target")
+    seen, queue = set(), target.copy()
+    while queue:
+        uid = queue.pop()
+        if uid in seen:
+            continue
+        require(uid in units, f"Cabal dependency missing from build plan: {uid}")
+        unit = units[uid]
+        edges = unit.get("depends")
+        if edges is None:
+            # Simple and Custom packages may be represented as a single Cabal unit.
+            # A Custom setup component belongs to the build environment.
+            library = unit.get("components", {}).get("lib", {})
+            edges = library.get("depends")
+        require(isinstance(edges, list), f"Missing component-level library edges for {uid}")
+        seen.add(uid)
+        queue.extend(edges)
+    return seen
+
+
 def sources(plan):
     repo, local, boot = {}, {}, set()
+    linked = link_units(plan)
     for u in plan["install-plan"]:
         name, ver = u["pkg-name"], u["pkg-version"]
         require(re.fullmatch(r"[\w-]+", name, re.ASCII) and re.fullmatch(r"[0-9.]+", ver),
@@ -85,7 +111,8 @@ def sources(plan):
         pkg = f"{name}-{ver}"
         src = u.get("pkg-src", {})
         if u["type"] == "pre-existing":
-            boot.add(pkg)
+            if u["id"] in linked:
+                boot.add(pkg)
         elif src.get("type") == "local":
             local[pkg] = name
         elif src.get("type") == "repo-tar":
@@ -145,6 +172,123 @@ def collect(root, cache):
     require(not (missing or revisions), "Missing or mismatched cache inputs:\n" +
             "\n".join(missing + list(revisions)))
     print(f"Verified {len(packages)} Hackage archives and exact Cabal revisions")
+
+
+def boot_selection(plan):
+    lock = json.loads((HERE / "ghc-native-sources.json").read_bytes())
+    require(plan["compiler-id"] == lock["compiler-id"],
+            f"No native source lock for {plan['compiler-id']}. Supply its own component receipts.")
+    linked = link_units(plan)
+    boot_units = [u for u in plan["install-plan"] if u["type"] == "pre-existing" and u["id"] in linked]
+    catalog = lock["archives"]
+    groups = {}
+    for u in boot_units:
+        uid = u["id"]
+        require(uid in lock["units"], f"Unknown native GHC library unit {uid}")
+        unit = lock["units"][uid]
+        group = groups.setdefault(unit["archive"], {"provides": [], "members": set()})
+        group["provides"].append(f"{u['pkg-name']}-{u['pkg-version']}")
+        group["members"].update([unit["description"], unit["member"]])
+    # The startup/runtime sources cover native archive inputs, including alternatives within the CRT.
+    # The actual object files selected by the linker are recorded in the producer's link map.
+    runtime = {"mingw-w64", "compiler-rt", "libcxx", "libcxxabi", "libunwind"}
+    for key in runtime:
+        groups[key] = {"provides": ["runtime-source-" + key], "members": {catalog[key]["member"]}}
+    components = []
+    for key, group in sorted(groups.items()):
+        archive = catalog[key]
+        components.append({
+            "provides": sorted(group["provides"]), "source": "ghc/archives/" + archive["file"],
+            "sha256": archive["sha256"], "source-members": sorted(group["members"]),
+            "notices": ["ghc/notices/" + key + "/" + n for n in notice_paths(key, archive)],
+        })
+    selected = {
+        "compiler-id": plan["compiler-id"], "library-units": sorted(linked),
+        "other-plan-units": sorted(u["id"] for u in plan["install-plan"] if u["id"] not in linked),
+        "boot-units": sorted(u["id"] for u in boot_units), "components": components,
+    }
+    return lock, selected, sorted(groups)
+
+
+def notice_paths(key, archive):
+    # Strip the git-archive project prefix, which contains two full commit hashes on GitLab.
+    return [n if key == "ghc-src" else n.split("/", 1)[1] for n in archive["notices"]]
+
+
+def collect_ghc(root, cache, registrations, download):
+    _, plan = plan_at(root)
+    lock, selection, groups = boot_selection(plan)
+    source = root / "source"
+    staged = source / "ghc"
+    source.mkdir(parents=True, exist_ok=True)
+    if staged.exists():
+        receipt = staged / "selection.json"
+        require(receipt.is_file() and json.loads(receipt.read_bytes()) == selection,
+                f"Use a fresh evidence directory for a different plan: {staged}")
+        verify_ghc(root, selection, lock, groups)
+        print(f"Verified existing GHC source selection for {len(selection['boot-units'])} boot libraries")
+        return
+    with tempfile.TemporaryDirectory(dir=source) as td:
+        work = Path(td) / "ghc"
+        write_ghc(work, selection, lock, groups, cache, registrations, download)
+        work.rename(staged)
+    print(f"Prepared {len(selection['boot-units'])} linked compiler package registrations, "
+          f"{len(groups)} source archives; {len(selection['other-plan-units'])} other plan units.")
+
+
+def write_ghc(staged, selection, lock, groups, cache, registrations, download):
+    staged.mkdir()
+    for uid in selection["boot-units"]:
+        conf = registrations / (uid + ".conf")
+        require(conf.is_file() and digest(conf) == lock["units"][uid]["registration-sha256"],
+                f"Wrong or missing bindist registration: {conf}")
+        put(conf, staged / "package-db" / conf.name)
+    for key in groups:
+        archive = lock["archives"][key]
+        cached = cache / archive["file"]
+        if download and not cached.exists():
+            import urllib.request
+            cache.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=cache) as td:
+                temp = Path(td) / "download"
+                with urllib.request.urlopen(archive["url"], timeout=180) as response, temp.open("wb") as fh:
+                    shutil.copyfileobj(response, fh)
+                require(digest(temp) == archive["sha256"], f"Changed upstream source: {archive['url']}")
+                temp.replace(cached)
+        require(cached.is_file() and digest(cached) == archive["sha256"],
+                f"Missing or changed {cached}; source: {archive['url']}")
+        put(cached, staged / "archives" / cached.name)
+        notices = dict(zip(archive["notices"], notice_paths(key, archive)))
+        with tarfile.open(cached, "r|*") as tar:
+            for member in tar:
+                if member.name in notices:
+                    require(member.isfile(), f"Expected an ordinary notice: {member.name}")
+                    path = staged / "notices" / key / rel(notices.pop(member.name))
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(tar.extractfile(member).read())
+            if "git-commit" in archive:
+                require(tar.pax_headers.get("comment") == archive["git-commit"],
+                        f"Git commit differs for {key}")
+        require(not notices, f"Missing notices in {cached}: {list(notices)}")
+    (staged / "selection.json").write_text(json.dumps(selection, indent=2) + "\n", encoding="utf-8")
+
+
+def verify_ghc(root, selection, lock, groups):
+    staged = root / "source/ghc"
+    for uid in selection["boot-units"]:
+        require(digest(staged / "package-db" / (uid + ".conf")) == lock["units"][uid]["registration-sha256"],
+                f"Changed native registration for {uid}")
+    for key in groups:
+        archive = lock["archives"][key]
+        archived = staged / "archives" / archive["file"]
+        require(digest(archived) == archive["sha256"], f"Changed native source archive: {key}")
+        notices = dict(zip(archive["notices"], notice_paths(key, archive)))
+        with tarfile.open(archived, "r|*") as tar:
+            for item in tar:
+                if item.name in notices:
+                    saved = staged / "notices" / key / rel(notices.pop(item.name))
+                    require(saved.read_bytes() == tar.extractfile(item).read(), f"Changed notice: {saved}")
+        require(not notices, f"Missing notices: {list(notices)}")
 
 
 def unpack_hackage(root, output):
@@ -243,6 +387,38 @@ def closure(exe, search):
     return found, system
 
 
+def link_objects(path):
+    """Read the input-section column of the LLD map produced by llvm-mingw's -Map."""
+    objects = set()
+    line_re = re.compile(r"^[0-9a-fA-F]+\s+[0-9a-fA-F]+\s+\d+\s+(.+?):\(.*\)\s*$")
+    with path.open(encoding="utf-8-sig") as stream:
+        require(stream.readline().split() == ["Address", "Size", "Align", "Out", "In", "Symbol"],
+                "Unexpected llvm-mingw final linker map header")
+        for line in stream:
+            match = line_re.match(line)
+            if match:
+                objects.add(match[1].strip())
+    require(objects, "Final linker map contains no input objects")
+    return sorted(objects)
+
+
+def collect_link(root, log):
+    objects = link_objects(root / "pandoc-link.map")
+    result = {"input-objects": objects}
+    if log:
+        members = set()
+        loaded = re.compile(r"(?:ld\.lld|lld-link)(?:\.exe)?: Loaded (.+\.(?:a|lib))\((.+?)\) for ", re.I)
+        with log.open(encoding="utf-8-sig", errors="replace") as stream:
+            for line in stream:
+                match = loaded.search(line)
+                if match:
+                    members.add((match[1], match[2]))
+        require(members, "No archive-member records in the final link's verbose log")
+        result["loaded-archive-members"] = sorted([archive, obj] for archive, obj in members)
+    (root / "pandoc-link-inputs.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(f"Recorded {len(objects)} final linker input objects")
+
+
 def field(data, key):
     match = re.search(r"(?im)^" + key + r"[ \t]*:[ \t]*([^\n]*(?:\n[ \t]+[^\n]+)*)", data)
     return " ".join(match.group(1).split()) if match else ""
@@ -324,7 +500,27 @@ def inspect_sources(root, plan, private, notices):
             notices[f"local/{pkg}/{p.name}"] = p.read_bytes()
     hackage_notices(source, repo, catalog, notices)
     provided = set()
-    for component in catalog["components"]:
+    external = list(catalog["components"])
+    receipt = source / "ghc/selection.json"
+    if plan["compiler-id"] == "ghc-10.1.20261114":
+        require(receipt.is_file(), "Run collect-ghc with the producing native GHC package database")
+        link_map = root / "pandoc-link.map"
+        require(link_map.is_file() and link_map.stat().st_size > 0 and
+                catalog.get("link-map-sha256") == digest(link_map),
+                "Missing final pandoc-link.map or matching producer link-map-sha256")
+        objects = link_objects(link_map)
+        summary = root / "pandoc-link-inputs.json"
+        if summary.is_file():
+            require(catalog.get("link-inputs-sha256") == digest(summary) and
+                    json.loads(summary.read_bytes())["input-objects"] == objects,
+                    "Final linker input summary differs from build receipt or map")
+    if receipt.is_file():
+        selection = json.loads(receipt.read_bytes())
+        lock, expected, groups = boot_selection(plan)
+        require(selection == expected, "GHC receipt differs from the pinned sources or target plan")
+        verify_ghc(root, selection, lock, groups)
+        external.extend(selection["components"])
+    for component in external:
         material = source / rel(component["source"])
         require(material.is_file() and digest(material) == component["sha256"],
                 f"Missing/mismatched external source {material}")
@@ -429,8 +625,12 @@ def bundle(root, output):
             path.write_bytes(data)
         shutil.copytree(root / "source", stage / "source")
         put(plan_file, stage / "plan.json")
+        for filename in ["pandoc-link.map", "pandoc-link-inputs.json"]:
+            if (root / filename).is_file():
+                put(root / filename, stage / filename)
         put(HERE / "package-native.py", stage / "package-native.py")
         put(HERE / "native-package.md", stage / "native-package.md")
+        put(HERE / "ghc-native-sources.json", stage / "ghc-native-sources.json")
         shutil.copytree(HERE / "native-notices", stage / "native-notices")
         paths = sorted(p for p in stage.rglob("*") if p.is_file())
         (stage / "SHA256SUMS").write_text(
@@ -477,11 +677,16 @@ def verify_archive(archive):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
-    for action in ("collect-hackage", "unpack-hackage", "rebuild", "audit", "pack"):
+    for action in ("collect-hackage", "collect-ghc", "collect-link", "unpack-hackage", "rebuild", "audit", "pack"):
         cmd = sub.add_parser(action)
         cmd.add_argument("evidence", type=Path)
-        if action == "collect-hackage":
+        if action in ("collect-hackage", "collect-ghc"):
             cmd.add_argument("--cache", type=Path, required=True)
+        if action == "collect-link":
+            cmd.add_argument("--log", type=Path, help="Verbose log of the final executable link only")
+        if action == "collect-ghc":
+            cmd.add_argument("--package-db", type=Path, required=True)
+            cmd.add_argument("--download", action="store_true")
         if action in ("pack", "unpack-hackage", "rebuild"):
             cmd.add_argument("output", type=Path)
     sub.add_parser("check").add_argument("archive", type=Path)
@@ -492,6 +697,10 @@ def main():
             print(tree_digest(args.directory))
         elif args.action == "collect-hackage":
             collect(args.evidence.resolve(), args.cache.resolve())
+        elif args.action == "collect-link":
+            collect_link(args.evidence.resolve(), args.log)
+        elif args.action == "collect-ghc":
+            collect_ghc(args.evidence.resolve(), args.cache.resolve(), args.package_db.resolve(), args.download)
         elif args.action == "unpack-hackage":
             unpack_hackage(args.evidence.resolve(), args.output.resolve())
         elif args.action == "rebuild":
