@@ -87,6 +87,7 @@ def main():
         shutil.copy2(src / "COPYING", out / "LICENSE.txt")
         shutil.copy2(archive, out / "source" / ARCHIVE)
         shutil.copy2(__file__, out / "source" / "build.py")
+        shutil.copy2(Path(__file__).with_name("LICENSE"), out / "source" / "LICENSE")
         readme = Path(__file__).with_name("README.md")
         if not readme.is_file():
             readme = readme.parent.parent / readme.name
