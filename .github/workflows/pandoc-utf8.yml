@@ -1,0 +1,31 @@
+name: Check Pandoc with Japanese filter filenames
+on:
+  push:
+    branches: [fix/pandoc-windows-utf8]
+    paths: ['ports/pandoc-win-native/utf8-manifest.py','.github/workflows/pandoc-utf8.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unicode:
+    runs-on: windows-11-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download the verified prior release and apply the UTF-8 manifest
+        shell: pwsh
+        run: |
+          curl.exe -fLsS --retry 3 -o prior.zip https://github.com/hiraba/arm64-oss-catalog/releases/download/pandoc-native-3.14-arm64.1/pandoc-3.14-windows-arm64.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash prior.zip).Hash -ne '46e37477b344ef236470485d6eefc40633bc3dca74b733b30cf553847cc3e67d') { throw 'Prior package SHA-256 mismatch' }
+          tar -xf prior.zip bin/pandoc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ports/pandoc-win-native/utf8-manifest.py apply bin/pandoc.exe
+      - name: Test the process manifest and run both Unicode filters
+        shell: pwsh
+        run: |
+          python ports/pandoc-win-native/utf8-manifest.py check bin/pandoc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ports/pandoc/check-native.py bin/pandoc.exe
