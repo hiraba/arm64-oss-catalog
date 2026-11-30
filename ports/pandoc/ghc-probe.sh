@@ -26,9 +26,11 @@ cd compiler
 make install >& "$stage/install.log" || { tail -80 "$stage/install.log"; exit 1; }
 cd "$stage/test"
 ghc=aarch64-unknown-mingw32-ghc
+linker_flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
 "$ghc" --version
+"$ghc" --info | grep -E 'Have interpreter|Stage' || true
 printf '%s\n' 'main = putStrLn "ARM64"' > Main.hs
-"$ghc" Main.hs -o plain.exe
+"$ghc" "${linker_flags[@]}" Main.hs -o plain.exe
 file plain.exe
 cat > Splice.hs <<'HASKELL'
 {-# LANGUAGE TemplateHaskell #-}
@@ -36,5 +38,5 @@ module Main where
 main :: IO ()
 main = putStrLn $( [| "ARM64" |] )
 HASKELL
-"$ghc" -fforce-recomp Splice.hs -o splice.exe
+"$ghc" "${linker_flags[@]}" -fforce-recomp Splice.hs -o splice.exe
 file splice.exe
