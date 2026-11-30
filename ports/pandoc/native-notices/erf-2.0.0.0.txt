@@ -6,7 +6,7 @@ https://metadata.ftp-master.debian.org/changelogs/main/h/haskell-erf/stable_copy
 BSD-3-Clause text from SPDX license-list-data v3.27.0:
 https://github.com/spdx/license-list-data/blob/v3.27.0/text/BSD-3-Clause.txt
 
-Copyright (c) 2009–2011, Lennart Augustsson. 
+Copyright (c) 2009–2011, Lennart Augustsson.
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 

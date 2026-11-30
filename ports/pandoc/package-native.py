@@ -293,6 +293,10 @@ def inspect_sources(root, plan, private, notices):
             notices["pandoc/" + name] = tar.extractfile(member).read()
     catalog = json.loads((source / "materials.json").read_text(encoding="utf-8"))
     require(catalog["compiler-id"] == plan["compiler-id"], "Build receipt compiler differs from Cabal plan")
+    if Path(catalog["offline-rebuild"]).name == "offline-native-rebuild.py":
+        require(catalog.get("cabal-version") == plan["cabal-version"]
+                and isinstance(catalog.get("native-cabal-options"), list),
+                "Native rebuild requires the producing Cabal version and original build options")
     files = catalog.get("build-files", {})
     require(files and catalog["offline-rebuild"] in files, "Pin the offline recipe and build inputs in build-files")
     for name, expected in files.items():
