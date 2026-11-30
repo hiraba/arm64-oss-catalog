@@ -2,6 +2,12 @@
 set -euo pipefail
 repo=$(cd "$(dirname "$0")" && pwd)
 source "$repo/cross-env.sh"
+# crypton-x509-system names Crypt32 with Windows casing. Linux resolves
+# import archives case-sensitively, so expose the original LLVM MinGW file
+# with the package's spelling before discovering import libraries for GHCi.
+target_lib="$stage/toolchain/aarch64-w64-mingw32/lib"
+test -f "$target_lib/libcrypt32.a"
+ln -s libcrypt32.a "$target_lib/libCrypt32.a"
 source "$repo/interpreter/setup.sh"
 cd "$stage"
 cabal_pkg=cabal-install-3.16.1.0-aarch64-linux-deb12.tar.xz
