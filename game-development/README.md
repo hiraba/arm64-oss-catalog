@@ -20,6 +20,10 @@ MIT license. In the official archives the desktop emulator, debugger and test ru
 
 RGBDS builds Game Boy ROMs and graphics. WLA-DX targets multiple CPU families. SjASMPlus supports Z80 assembly and Lua scripting. [Build and usage guide](../expansion/development/) · [Downloads](../expansion/)
 
+## ROM patching, assembly and graphics
+
+Create and apply IPS or BPS patches with Floating IPS, assemble 65C816 code with Asar, or convert PNG graphics to console tiles, maps and palettes with SuperFamiconv. [Native downloads and tests](../next/)
+
 ## 日本語
 
 カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
@@ -41,3 +45,7 @@ MITライセンス。公式アーカイブ内のエミュレーター、デバ�
 ### レトロゲーム用アセンブラ
 
 RGBDSはゲームボーイのROMとタイル画像、WLA-DXは複数のCPU、SjASMPlusはLuaを組み込んだZ80アセンブリに対応しています。 [ビルドと使い方](../expansion/development/#日本語) · [ダウンロード](../expansion/#日本語)
+
+### ROMパッチ・アセンブル・画像変換
+
+Floating IPSはIPS・BPS差分を作成・適用し、Asarは65C816コードをアセンブルします。SuperFamiconvはPNGからゲーム機用のタイル・マップ・パレットを生成します。[ARM64版の配布と試験](../next/#日本語)

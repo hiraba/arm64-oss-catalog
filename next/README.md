@@ -1,68 +1,65 @@
-# Next ARM64 port candidates
+# ROM patching, assembly and graphics tools
 
 [日本語](#日本語)
 
-These three command-line tools have an identifiable Windows distribution gap. On November 30, 2026, the executable in each linked Windows ZIP had PE machine type `0x8664` (x86-64). The table describes those specific releases. The acceptance checks use generated data or an upstream test image and require no commercial ROM.
+Download a native build for your operating system. The archives include the matching source, license notices and offline rebuild instructions. [Release and SHA-256 checksums](https://github.com/hiraba/arm64-oss-catalog/releases/tag/rom-tools-arm64-rc1)
 
-| Use | Candidate and pinned source | macOS distribution | Windows distribution | License |
+| Tool and usage | Apple Silicon | Windows ARM64 |
+| --- | --- | --- |
+| [Floating IPS v198](flips/README.md) | [tar.gz](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/flips-macos-arm64.tar.gz) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/flips-windows-arm64.zip) |
+| [Asar 1.91](asar-sfc/asar.md) | [tar.gz](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/asar-macos-arm64.tar.gz) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/asar-windows-arm64.zip) |
+| [SuperFamiconv 0.12.0-beta4](asar-sfc/superfamiconv.md) | [tar.gz](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/superfamiconv-macos-arm64.tar.gz) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/superfamiconv-windows-arm64.zip) |
+
+## What was tested
+
+- **Floating IPS** creates and applies IPS and BPS patches with the CLI on both platforms. On Windows, the native GUI opens and saves paths containing Japanese characters and spaces. The BPS test reopens the intermediate file saved by the IPS test and checks the final bytes. [Windows GUI test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46462135431)
+- **Asar** passes all 94 upstream assembler tests through the CLI and all 94 through the shared library on each platform. The package test assembles a 32 KiB ROM through each interface and compares every byte.
+- **SuperFamiconv** passes 90 upstream tests on each platform. With mirrored tile reuse enabled and disabled, the map, tile and palette bytes match the upstream macOS Universal binary. [Windows Asar and SuperFamiconv tests](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46461933035)
+
+To repeat the package checks on an ARM64 host, install native Python 3 and the GitHub CLI. From the catalog root, use a fresh output directory. On Windows, use PowerShell 7 for the GUI test.
+
+```sh
+python3 next/distribute.py download all ./rom-tools-download --tag rom-tools-arm64-rc1
+```
+
+The published archives were downloaded again and tested on an Apple Silicon Mac and a Windows 11 ARM64 runner. [Windows release verification](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46464674839/job/142010000453)
+
+## Upstream distributions
+
+The executable in each Windows archive listed below had PE machine type `0x8664` (x86-64) when inspected on November 30, 2026.
+
+| Use | Project and pinned source | macOS distribution | Windows distribution | License |
 | --- | --- | --- | --- | --- |
 | Create and apply binary differences | [Floating IPS v198](https://github.com/Sir-Walrus/Flips/tree/359d414cff73b3e0400871d3c288a59b36564834) | The release lists Linux and Windows assets | `flips-windows.zip` contains an x86-64 GUI with CLI support | [GPL-3.0-or-later](https://github.com/Sir-Walrus/Flips/blob/359d414cff73b3e0400871d3c288a59b36564834/COPYING) · [Release](https://github.com/Sir-Walrus/Flips/releases/tag/v198) |
 | Assemble SNES programs | [Asar v1.91](https://github.com/RPGHacker/asar/tree/6a6dbdaed8cb773e583052ce4f66375bd896c3a1) | Apple Silicon bottles available via [Homebrew](https://formulae.brew.sh/formula/asar) | `asar191.zip` contains an x86-64 CLI | [LGPL-3.0-or-later; separate DLL interface license](https://github.com/RPGHacker/asar/blob/6a6dbdaed8cb773e583052ce4f66375bd896c3a1/LICENSE) · [Release](https://github.com/RPGHacker/asar/releases/tag/v1.91) |
 | Convert PNGs to console tile graphics | [SuperFamiconv v0.12.0-beta4](https://github.com/Optiroc/SuperFamiconv/tree/ee30a652c4ec46cb3898f93535e02cf4e6b817c5) | Official Universal binary contains arm64 and x86_64 | The official win64 ZIP contains an x86-64 CLI | [MIT](https://github.com/Optiroc/SuperFamiconv/blob/ee30a652c4ec46cb3898f93535e02cf4e6b817c5/LICENSE) · [Release](https://github.com/Optiroc/SuperFamiconv/releases/tag/v0.12.0-beta4) |
 
-## Build and check
-
-From the catalog root, fetch each desired project into a fresh path. The helper checks the full commit ID before making the checkout available. The commands below use Python 3, Git, GNU Make and Clang for Flips, CMake and Ninja for Asar, and a Rust toolchain with edition 2024 support for SuperFamiconv. Use an ARM64 development environment. The executable filenames below are for macOS. On Windows, append `.exe` when invoking the checks.
-
-```sh
-python3 next/checkout.py flips work/flips
-make -B -C work/flips TARGET=cli COMMIT_COUNT=198 CXX=clang++ CFLAGS=-O2
-python3 next/check.py flips work/flips/flips
-
-python3 next/checkout.py asar work/asar
-cmake -S work/asar/src -B work/asar-build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build work/asar-build --target asar-standalone
-python3 next/check.py asar work/asar-build/asar/bin/asar
-
-python3 next/checkout.py superfamiconv work/superfamiconv
-cargo build --release --locked --manifest-path work/superfamiconv/Cargo.toml
-python3 next/check.py superfamiconv work/superfamiconv/target/release/superfamiconv --source work/superfamiconv
-```
-
-On Windows, run the Flips command in an MSYS2 CLANGARM64 shell and append `LFLAGS=-static` to the Make invocation, as in CI. For a native MSVC build of Asar, run CMake and Ninja in an ARM64 Visual Studio developer shell. For SuperFamiconv, use the `aarch64-pc-windows-msvc` Rust host in that developer shell. `py -3` can replace `python3` on Windows.
-
-| Tool | Functional check | Further release work |
-| --- | --- | --- |
-| Flips | Create IPS and BPS patches for two generated byte arrays, apply each patch, compare all bytes | Exercise the Win32 GUI, Unicode filenames, and file pickers separately from this CLI recipe |
-| Asar | Assemble three 65C816 instructions into a blank 32 KiB LoROM, verify the six instruction bytes and the rest of the image | Exercise the shared library with the upstream DLL tests if packaging it |
-| SuperFamiconv | Convert the upstream flip fixture twice, check four map words and the 64-byte and 128-byte tile outputs | Package the tested MSVC executable with the upstream notices |
-
-## Verification on November 30, 2026
-
-All three pinned CLIs built from source and passed the functional checks on both Apple Silicon and a Windows ARM64 runner. SuperFamiconv passed all 90 upstream tests on each OS. Asar also passed its 94 upstream CLI fixtures on Apple Silicon. Flips’ Windows GUI was cross-compiled and its executable header inspected. Interactive GUI testing and candidate release packaging remain open. [Windows run and logs](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46443528486) · [Manually rerun the dedicated workflow](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/next-candidates.yml)
-
 ## 日本語
 
-次の移植候補は、Windows向けの公式配布にx86-64実行ファイルを収録する3件です。2026年11月30日に各ZIPを展開し、実行ファイルのPEヘッダーでCPU型 `0x8664` を確認しました。移植テストには自動生成したデータと上流のテスト画像を使います。
+各ツールのARM64ネイティブ版をダウンロードできます。配布物には対応するソース、ライセンス、オフラインでの再ビルド手順を同梱しています。[リリースとSHA-256チェックサム](https://github.com/hiraba/arm64-oss-catalog/releases/tag/rom-tools-arm64-rc1)
 
-| 用途 | 候補・固定ソース | macOSの配布状況 | Windowsの配布状況 | ライセンス |
+| ツールと使い方 | Apple Silicon | Windows ARM64 |
+| --- | --- | --- |
+| [Floating IPS v198](flips/README.md#日本語) | [tar.gz](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/flips-macos-arm64.tar.gz) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/flips-windows-arm64.zip) |
+| [Asar 1.91](asar-sfc/asar.md#日本語) | [tar.gz](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/asar-macos-arm64.tar.gz) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/asar-windows-arm64.zip) |
+| [SuperFamiconv 0.12.0-beta4](asar-sfc/superfamiconv.md#日本語) | [tar.gz](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/superfamiconv-macos-arm64.tar.gz) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/rom-tools-arm64-rc1/superfamiconv-windows-arm64.zip) |
+
+### 検証した操作
+
+- **Floating IPS** は両OSのCLIでIPS・BPS差分を生成・適用しました。WindowsのGUIでも日本語と空白を含むファイル名で開く・保存する操作を確認しました。IPSで保存した中間ファイルをBPSの入力として再度開き、出力の全バイトが一致しました。[Windows GUI試験](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46462135431)
+- **Asar** は両OSともCLIと共有ライブラリそれぞれで上流の94テストに合格しました。配布物の試験では両方のインターフェースで32 KiBのROMを生成し、全バイトを照合します。
+- **SuperFamiconv** は両OSで上流の90テストに合格しました。タイルの反転再利用を切り替えた両条件で、マップ・タイル・パレットの全バイトが公式macOS Universal版の出力と一致しました。[WindowsでのAsar・SuperFamiconvの試験](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46461933035)
+
+配布物の試験を再現するには、ARM64版Python 3とGitHub CLIを用意し、上のコマンドをカタログのルートから実行してください。ダウンロード先には新しいフォルダーを指定します。WindowsではGUI試験用にPowerShell 7も必要です。
+
+公開後に各アーカイブを取得し直し、Apple Silicon実機とWindows 11 ARM64ランナーで動作を再確認しました。[Windowsでの公開物の検証](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46464674839/job/142010000453)
+
+### 上流の配布状況
+
+2026年11月30日に下表のWindows用ZIPを展開し、各実行ファイルのPEヘッダーでCPU型 `0x8664`（x86-64）を確認しました。
+
+| 用途 | プロジェクト・固定ソース | macOSの配布状況 | Windowsの配布状況 | ライセンス |
 | --- | --- | --- | --- | --- |
 | バイナリ差分の生成・適用 | [Floating IPS v198](https://github.com/Sir-Walrus/Flips/tree/359d414cff73b3e0400871d3c288a59b36564834) | 該当リリースの配布先はLinuxとWindows | `flips-windows.zip` のGUI・CLI兼用バイナリはx86-64 | [GPL-3.0-or-later](https://github.com/Sir-Walrus/Flips/blob/359d414cff73b3e0400871d3c288a59b36564834/COPYING) · [公式リリース](https://github.com/Sir-Walrus/Flips/releases/tag/v198) |
 | SNESプログラムのアセンブル | [Asar v1.91](https://github.com/RPGHacker/asar/tree/6a6dbdaed8cb773e583052ce4f66375bd896c3a1) | [HomebrewにApple Silicon版あり](https://formulae.brew.sh/formula/asar) | `asar191.zip` のCLIはx86-64 | [LGPL-3.0-or-later、DLLインターフェースには別ライセンス](https://github.com/RPGHacker/asar/blob/6a6dbdaed8cb773e583052ce4f66375bd896c3a1/LICENSE) · [公式リリース](https://github.com/RPGHacker/asar/releases/tag/v1.91) |
 | PNGのゲーム機用タイル画像への変換 | [SuperFamiconv v0.12.0-beta4](https://github.com/Optiroc/SuperFamiconv/tree/ee30a652c4ec46cb3898f93535e02cf4e6b817c5) | 公式Universal版にarm64とx86_64を収録 | 公式win64 ZIPのCLIはx86-64 | [MIT](https://github.com/Optiroc/SuperFamiconv/blob/ee30a652c4ec46cb3898f93535e02cf4e6b817c5/LICENSE) · [公式リリース](https://github.com/Optiroc/SuperFamiconv/releases/tag/v0.12.0-beta4) |
-
-### ビルドと検証
-
-カタログのルートで[上記のコマンド](#build-and-check)を実行します。取得スクリプトはリリースタグと固定コミットの一致を検証します。Python 3とGitに加え、FlipsにはGNU MakeとClang、AsarにはCMakeとNinja、SuperFamiconvにはRust 2024 edition対応のツールチェーンを使用します。
-
-WindowsではFlipsをMSYS2のCLANGARM64シェルでビルドし、CIと同じくMakeの引数に `LFLAGS=-static` を追加します。AsarをMSVCでビルドするときはARM64版Visual Studio開発者シェルを使い、SuperFamiconvには同じシェルでRustの `aarch64-pc-windows-msvc` 版を使用します。Windowsで検証する際は実行ファイル名に `.exe` を追加します。`python3` の代わりに `py -3` も使えます。
-
-| ツール | 検証する操作 | 配布前に追加で確かめる項目 |
-| --- | --- | --- |
-| Flips | 生成した2つのバイナリからIPS・BPSを作り、それぞれを適用して全バイトを比較 | Win32 GUI、Unicodeファイル名、ファイル選択 |
-| Asar | 32 KiBの空LoROMに65C816の3命令を組み込み、命令6バイトと残りの領域を検証 | 共有ライブラリを配る場合は上流のDLLテスト |
-| SuperFamiconv | 上流の画像を2通りで変換し、マップ4ワードと64・128バイトのタイル出力を比較 | 検証済みMSVC版に上流のライセンス等を添えて配布パッケージを作成 |
-
-### 2026年11月30日の検証結果
-
-Apple SiliconとWindows ARM64ランナーの両方で3件のCLIを固定ソースからビルドし、機能テストに合格しました。SuperFamiconvは両OSで上流の90テストすべて、AsarはApple Siliconで上流のCLIテスト94件にも合格しました。FlipsのWindows GUI版はクロスビルドし、実行ファイルのARM64ヘッダーを確認済みです。GUIの対話操作と3件の配布パッケージ作成は未実施です。[Windowsの検証結果・ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46443528486) · [専用CIを手動実行](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/next-candidates.yml)
