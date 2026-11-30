@@ -14,7 +14,7 @@ Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The tabl
 | [Game audio](audio/) | [vgmstream-cli](https://github.com/vgmstream/vgmstream/tree/d9875b1fff307e4759dfb85e49e3d5e6fb196f7c) | Decode game audio to PCM | Both ARM64 platforms · PCM decode |
 | [Game audio](audio/) | [rFXGen](https://github.com/raysan5/rfxgen/tree/6e939f05e22206711c06fc9c069d3d3a0c444d7d) | Synthesize game sound effects | Both ARM64 platforms · Preset to WAV |
 | [Disc compression](compression/) | [maxcso](https://github.com/unknownbrackets/maxcso/tree/80e6e8349814dd5c96e6504140d09afd4ecde1fe) | Compress ISO images to CSO | Both ARM64 platforms · ISO/CSO round trip |
-| [Game development](game-development/) | [SLADE](https://github.com/sirjuddington/SLADE/tree/e08b4a7a0b6c08fd23f7559d2b8cea7a521e32cf) | Edit Doom maps and game resources | [Mac WAD smoke test and Windows port status](ports/slade/) |
+| [Game development](game-development/) | [SLADE](https://github.com/sirjuddington/SLADE/tree/e08b4a7a0b6c08fd23f7559d2b8cea7a521e32cf) | Edit Doom maps and game resources | Mac and Windows ARM64 · [Windows build](https://github.com/hiraba/arm64-oss-catalog/releases/tag/slade-3.3.2-arm64.1) · [WAD checks](ports/slade/) |
 | [Game development](game-development/) | [binjgb](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde) | Emulate and test Game Boy programs | Both ARM64 platforms · Two-frame ROM execution |
 | [Tabular data](data/) | [xsv](https://github.com/BurntSushi/xsv/tree/2b4cbaa0eecf7b507a612632fe00289b1b358c15) | Select, join and summarize CSV data | Both ARM64 platforms · CSV select and count |
 | [Tabular data](data/) | [XLSX I/O](https://github.com/brechtsanders/xlsxio/tree/a8b74053127033fcd4788c1a3e651e47c79aa21d) | Read and write spreadsheet values | Both ARM64 platforms · CSV/XLSX round trip |
@@ -54,7 +54,7 @@ Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています�
 | [ゲーム音声](audio/) | [vgmstream-cli](https://github.com/vgmstream/vgmstream/tree/d9875b1fff307e4759dfb85e49e3d5e6fb196f7c) | ゲーム音声をPCMに変換 | 両OSでPCMデコードを確認 |
 | [ゲーム音声](audio/) | [rFXGen](https://github.com/raysan5/rfxgen/tree/6e939f05e22206711c06fc9c069d3d3a0c444d7d) | ゲーム用効果音を合成 | 両OSでプリセット → WAVを確認 |
 | [ディスク圧縮](compression/) | [maxcso](https://github.com/unknownbrackets/maxcso/tree/80e6e8349814dd5c96e6504140d09afd4ecde1fe) | ISOをCSOに圧縮 | 両OSでISOとCSOの往復を確認 |
-| [ゲーム開発](game-development/) | [SLADE](https://github.com/sirjuddington/SLADE/tree/e08b4a7a0b6c08fd23f7559d2b8cea7a521e32cf) | Doomのマップや素材を編集 | [MacでWADを開く試験・Windowsの移植状況](ports/slade/#日本語) |
+| [ゲーム開発](game-development/) | [SLADE](https://github.com/sirjuddington/SLADE/tree/e08b4a7a0b6c08fd23f7559d2b8cea7a521e32cf) | Doomのマップや素材を編集 | Mac・Windows ARM64対応 · [Windows版](https://github.com/hiraba/arm64-oss-catalog/releases/tag/slade-3.3.2-arm64.1) · [WADの動作試験](ports/slade/#日本語) |
 | [ゲーム開発](game-development/) | [binjgb](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde) | Game Boyプログラムを実行・検証 | 両OSでROMの2フレーム実行を確認 |
 | [表データ処理](data/) | [xsv](https://github.com/BurntSushi/xsv/tree/2b4cbaa0eecf7b507a612632fe00289b1b358c15) | CSVの列選択・結合・集計 | 両OSでCSV列選択・行数集計を確認 |
 | [表データ処理](data/) | [XLSX I/O](https://github.com/brechtsanders/xlsxio/tree/a8b74053127033fcd4788c1a3e651e47c79aa21d) | XLSXのセル値を読み書き | 両OSでCSVとXLSXの往復を確認 |
