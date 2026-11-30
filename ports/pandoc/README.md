@@ -15,7 +15,7 @@ To build from the recipe in PowerShell on Windows on Arm, run the following comm
 ./pandoc-arm64/pandoc.cmd notes.md -o notes.docx
 ```
 
-Keep the launcher, runtime and precompiled module together. Start the launcher in the folder containing your documents and use relative paths. A native GHC-generated Windows ARM64 executable remains a separate port. macOS users can use Pandoc’s upstream Apple Silicon package. [Pandoc 3.14 source and binaries](https://github.com/jgm/pandoc/releases/tag/3.14) · [Wasmtime 51.0.0 source and binaries](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0) · [Windows ARM64 checks](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-arm64.yml)
+Keep the launcher, runtime and precompiled module together. Start the launcher in the folder containing your documents and use relative paths. A separate build using GHC on Windows ARM64 produced a native `pandoc.exe` and passed Markdown, DOCX, Lua and external JSON filter tests on a Windows ARM64 runner. macOS users can use Pandoc’s upstream Apple Silicon package. [Native Windows build and tests](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46474935235) [Pandoc 3.14 source and binaries](https://github.com/jgm/pandoc/releases/tag/3.14) · [Wasmtime 51.0.0 source and binaries](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0) · [Windows ARM64 checks](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-arm64.yml)
 
 ### GHC cross-compiler status
 
@@ -37,6 +37,8 @@ The current interpreter registers 131,021 symbols from 14 target libraries direc
 
 The CLI build uses the GHC distribution’s `time` and `text` libraries and Lua’s cross-compile configuration. Source changes in Glob, hsc2hs and crypton select the native Windows ARM64 calling convention. The xml-conduit library uses Cabal’s standard build hooks because its custom setup executable configures its doctest suite. This recipe disables the optional HTTP server. The document conversion, Lua and external filter features are enabled. The workflow runs the resulting executable on Windows and checks a Markdown–DOCX round trip and a JSON filter. [Cross-build recipe](native-build.sh) · [Pinned source changes](hackage-arm64.py) · [Build history](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-native.yml)
 
+The complete Linux ARM64 cross build produced Pandoc 3.14 for Windows, using GHC 9.14.1.20260916. The resulting 247,556,096-byte `pandoc.exe` has PE machine type `0xaa64` and SHA-256 `2de18dc9bcfd31e35ea92daa8352af0d4acdb66b1341ebe7f5f2b68daf8cba9d`. Its import table lists only Windows system DLLs and Universal CRT APIs. On the Windows 11 ARM64 runner it reported Lua 5.4, converted Markdown to DOCX and back, and invoked an external JSON filter. A separate target check reproduced all 248 embedded document resources. The cross-compiled executable is retained as a CI artifact. [Complete cross build](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46479147426) · [Windows document and filter checks](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46479147426/job/142076622200) · [Resource checks](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46479147426/job/142076621632)
+
 ## 日本語
 
 Pandoc公式のWASIモジュールをWindows ARM64向けに事前コンパイルします。ランチャーはWasmtime 51.0.0のARM64版で生成した機械語を実行します。文書の入出力には実行時の作業フォルダーを使います。外部フィルターやLaTeXなど、別プロセスを起動する機能はこのWASI版の対象外です。
@@ -52,7 +54,7 @@ Pandoc公式のWASIモジュールをWindows ARM64向けに事前コンパイル
 ./pandoc-arm64/pandoc.cmd notes.md -o notes.docx
 ```
 
-ランチャー・ランタイム・コンパイル済みモジュールは同じフォルダーに置きます。変換対象のフォルダーを作業フォルダーとし、ファイルは相対パスで指定します。Windows ARM64用のGHCネイティブ版は別途移植が必要です。Macでは公式のApple Silicon版を使えます。[Pandoc 3.14のソースと配布物](https://github.com/jgm/pandoc/releases/tag/3.14) · [Wasmtime 51.0.0のソースと配布物](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0) · [Windows ARM64の検証履歴](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-arm64.yml)
+ランチャー・ランタイム・コンパイル済みモジュールは同じフォルダーに置きます。変換対象のフォルダーを作業フォルダーとし、ファイルは相対パスで指定します。別経路ではWindows ARM64上のGHCでネイティブの `pandoc.exe` を生成し、Windows ARM64ランナーでMarkdown、DOCX、Lua、外部JSONフィルターの試験に合格しました。Macでは公式のApple Silicon版を使えます。[Windows上でのネイティブビルドと試験](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46474935235) [Pandoc 3.14のソースと配布物](https://github.com/jgm/pandoc/releases/tag/3.14) · [Wasmtime 51.0.0のソースと配布物](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0) · [Windows ARM64の検証履歴](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-arm64.yml)
 
 
 ### GHCクロスコンパイラーでの検証
@@ -74,3 +76,5 @@ Linux ARM64 のクロスビルドには、GHC 9.14 の上流 CI が作成した 
 現在のインタプリターはターゲット用ライブラリ14件の131,021シンボルをGHCランタイムに直接登録します。GHC本体の `iserv` と同様に `-fkeep-cafs` を指定し、後のスプライスが参照する静的なHaskellの値をGC後も保持します。この設定で `withBinaryFile` を直接使うスプライスと上流の `file-embed` の両方が、コンパイル中に実際のバイナリ入力を読み取れました。生成されたARM64実行ファイルをWineで動かし、`00 41 ff 0d 0a` の5バイトをすべて復元しました。[オブジェクト・スプライス・実行ファイルの合格ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46473198205/job/142040283929) · [上流GHCのランタイム設定](https://github.com/ghc/ghc/blob/9033629ce22a4688976e97143a50ff0c7e5a9653/utils/iserv/cbits/iservmain.c)
 
 CLIのビルドにはGHC配布物の `time` と `text`、Luaのクロスコンパイル設定を使います。Glob、hsc2hs、cryptonはWindows ARM64の呼び出し規約を選ぶように変更します。xml-conduitの独自セットアップはdoctest用なので、ライブラリはCabalの標準手順でビルドします。このレシピはオプションのHTTPサーバーを無効にし、文書変換・Lua・外部フィルターを有効にしています。ワークフローは生成した実行ファイルをWindowsで動かし、Markdown→DOCX→Markdownと外部JSONフィルターを確認します。[クロスビルド手順](native-build.sh) · [固定ソースの変更](hackage-arm64.py) · [実行履歴](https://github.com/hiraba/arm64-oss-catalog/actions/workflows/pandoc-native.yml)
+
+Linux ARM64上のGHC 9.14.1.20260916からWindows用のPandoc 3.14全体をクロスコンパイルできました。生成した `pandoc.exe` は247,556,096バイトで、PEのマシンタイプは `0xaa64`、SHA-256は `2de18dc9bcfd31e35ea92daa8352af0d4acdb66b1341ebe7f5f2b68daf8cba9d` です。インポート表にあるのはWindowsのシステムDLLとUniversal CRTのAPIです。Windows 11 ARM64ランナーでLua 5.4の組み込みを確認し、Markdown→DOCX→Markdownの往復と外部JSONフィルターの実行に成功しました。別の試験では埋め込みデータ全248件が原本と一致しました。クロスコンパイル版の実行ファイルはCIアーティファクトに保存しています。[クロスビルド全体](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46479147426) · [Windowsでの文書変換とフィルター試験](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46479147426/job/142076622200) · [リソース照合](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46479147426/job/142076621632)
