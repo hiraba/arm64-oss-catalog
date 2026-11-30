@@ -34,7 +34,7 @@ allow-newer: *:time, cborg:containers, cborg:base, serialise:base, serialise:con
 with-compiler: $stage/install/bin/$ghc
 with-hc-pkg: $stage/install/bin/aarch64-unknown-mingw32-ghc-pkg
 package *
-  ghc-options: ${linker_flags[*]} -fexternal-interpreter -pgmi $repo/interpreter/wine-iserv.py
+  ghc-options: ${linker_flags[*]} -optcxx--target=aarch64-w64-mingw32 -optcxx-stdlib=libc++ -fexternal-interpreter -pgmi $repo/interpreter/wine-iserv.py
 package pandoc-cli
   flags: -server
 package pandoc
@@ -49,6 +49,15 @@ mkdir -p "$stage/cabal-bin"
 for tool in ghc ghc-pkg hsc2hs; do
   ln -s "$(command -v aarch64-unknown-mingw32-$tool)" "$stage/cabal-bin/$tool"
 done
+# The cross GHC supplies the "unknown" vendor triple to package configure
+# scripts. LLVM MinGW selects the host ld and libstdc++ with that triple.
+export PANDOC_CLANG="$CC"
+cat > "$stage/cabal-bin/cabal-target-cc" <<'WRAPPER'
+#!/bin/sh
+exec "$PANDOC_CLANG" "$@" --target=aarch64-w64-mingw32
+WRAPPER
+chmod +x "$stage/cabal-bin/cabal-target-cc"
+export CC="$stage/cabal-bin/cabal-target-cc"
 export PATH="$stage/cabal-bin:$PATH"
 ghc-pkg --version
 "$stage/cabal" update
@@ -59,6 +68,7 @@ flags=(--with-compiler="$(command -v $ghc)" --with-hc-pkg="$(command -v ghc-pkg)
 "$stage/cabal" build --dry-run --disable-optimization -v2 "${flags[@]}" pandoc-cli:exe:pandoc
 cp dist-newstyle/cache/plan.json "$evidence/plan.json"
 export CABAL_BUILD_LOGDIR="$stage/logs"
+trap 'find dist-newstyle -name config.log -exec sh -c '''for log do echo "$log"; grep -A8 -F "checking whether the C compiler works" "$log" || :; done''' sh {} + ' ERR
 "$stage/cabal" build --keep-going -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
 exe=$("$stage/cabal" list-bin --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc)
 mkdir -p "$evidence/app"
