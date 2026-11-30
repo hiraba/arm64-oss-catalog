@@ -31,7 +31,7 @@ jobs:
           if (-not ((Get-Content SHA256SUMS) -ccontains "$hash  $zip")) { throw 'ZIP digest mismatch' }
           $dir = Join-Path $env:RUNNER_TEMP 'published-pandoc'
           New-Item -ItemType Directory -Path $dir | Out-Null
-          tar -xf $zip -C $dir bin/pandoc.exe
+          tar -xf $zip -C $dir
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python ports/pandoc/check-native.py "$dir/bin/pandoc.exe"
           exit $LASTEXITCODE
