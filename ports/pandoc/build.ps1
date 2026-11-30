@@ -16,7 +16,7 @@ function Get-VerifiedZip($Uri, $Digest, $Destination) {
     Expand-Archive -LiteralPath $archive -DestinationPath $Destination
 }
 
-$out = [IO.Path]::GetFullPath($OutputDirectory)
+$out = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)
 if (Test-Path -LiteralPath $out) { throw "Choose a new output directory: $out" }
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
 New-Item -ItemType Directory -Path $tmp | Out-Null

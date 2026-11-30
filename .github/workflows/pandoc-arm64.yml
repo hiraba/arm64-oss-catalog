@@ -12,3 +12,14 @@ jobs:
         run: ./ports/pandoc/build.ps1 -OutputDirectory package
       - name: Convert Markdown to DOCX and read it back
         run: ./ports/pandoc/check.ps1 -PackageDirectory package
+      - name: Package the verified runtime, precompiled document converter and notices
+        run: |
+          Rename-Item package pandoc-wasi-3.14-windows-arm64
+          Compress-Archive -LiteralPath pandoc-wasi-3.14-windows-arm64 -DestinationPath pandoc-wasi-3.14-windows-arm64.zip
+          Expand-Archive pandoc-wasi-3.14-windows-arm64.zip -DestinationPath extracted
+          ./ports/pandoc/check.ps1 -PackageDirectory extracted/pandoc-wasi-3.14-windows-arm64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pandoc-wasi-3.14-windows-arm64
+          path: pandoc-wasi-3.14-windows-arm64.zip
+          if-no-files-found: error
