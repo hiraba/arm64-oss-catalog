@@ -101,7 +101,8 @@ public static class FlipsDialogs {
     public static void Confirm(Process app) {
         var box = Wait(app, "patch success message", w => Class(w) == "#32770" &&
                        Children(w).Any(c => Class(c) == "Static" && Text(c) == "The patch was applied successfully!"));
-        Click(Children(box).Single(c => Class(c) == "Button" && GetDlgCtrlID(c) == 1));
+        // MB_OK has only one action. Dismiss the verified result dialog by its window handle.
+        if (!PostMessage(box, 0x0010, IntPtr.Zero, IntPtr.Zero)) throw new Exception("Could not dismiss the result dialog");
     }
     public static void Close(Process app) {
         var main = Wait(app, "enabled main window", w => Class(w) == "floatingmunchers" && IsWindowEnabled(w));
