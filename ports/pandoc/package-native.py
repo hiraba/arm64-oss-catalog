@@ -495,12 +495,49 @@ def linked_sections(exe):
     return sections
 
 
-def save_post_link(source, catalog, record, before_hash, after, original_sections):
+def coff_tables(exe):
+    """Identify the exact COFF symbols, long-name strings and remaining linker overlay."""
+    size = exe.stat().st_size
+    with exe.open("rb") as stream:
+        stream.seek(60)
+        header = struct.unpack("<I", stream.read(4))[0]
+        stream.seek(header)
+        require(stream.read(6) == b"PE\0\0\x64\xaa", "Expected an ARM64 PE")
+        section_count = struct.unpack("<H", stream.read(2))[0]
+        stream.seek(header + 12)
+        pointer, symbols, optional = struct.unpack("<IIH", stream.read(10))
+        stream.seek(header + 24 + optional)
+        last_section = 0
+        for _ in range(section_count):
+            section = stream.read(40)
+            length, offset = struct.unpack_from("<II", section, 16)
+            last_section = max(last_section, offset + length)
+        symbol_size = symbols * 18
+        require(symbols and last_section <= pointer and pointer + symbol_size + 4 <= size,
+                "Invalid COFF symbol table pointer or size; linker overlay may have been stripped")
+        stream.seek(pointer)
+        symbol_hash = hashlib.sha256(stream.read(symbol_size)).hexdigest()
+        string_size = struct.unpack("<I", stream.read(4))[0]
+        require(4 <= string_size <= size - pointer - symbol_size, "Invalid COFF string table size")
+        stream.seek(pointer + symbol_size)
+        string_hash = hashlib.sha256(stream.read(string_size)).hexdigest()
+        stream.seek(last_section)
+        overlay_hash = hashlib.sha256(stream.read()).hexdigest()
+    return {
+        "symbol-count": symbols, "symbol-bytes": symbol_size, "symbol-sha256": symbol_hash,
+        "string-bytes": string_size, "string-sha256": string_hash,
+        "overlay-bytes": size - last_section, "overlay-sha256": overlay_hash,
+    }
+
+
+def save_post_link(source, catalog, record, before_hash, after, original_sections, original_coff):
     result = json.loads(record.read_bytes())
     require(result.get("operation") == "utf8-manifest" and result.get("input-sha256") == before_hash
             and result.get("output-sha256") == digest(after) and before_hash != digest(after),
             "UTF-8 manifest receipt differs from the linked or distributed executable")
     require(original_sections == linked_sections(after), "The manifest update changed a non-resource PE section")
+    require(original_coff == coff_tables(after), "The manifest update changed COFF symbols, strings or overlay")
+    catalog["post-link-coff"] = original_coff
     put(record, source / POST_LINK_RECORD)
     catalog["build-files"][POST_LINK_RECORD] = digest(source / POST_LINK_RECORD)
     catalog["build-files"][MANIFEST_TOOL] = digest(source / MANIFEST_TOOL)
@@ -520,12 +557,13 @@ def revise_utf8(archive, tool, output):
         before_hash = digest(exe)
         require(before_hash == catalog["exe-sha256"], "Prior executable differs from its build receipt")
         original_sections = linked_sections(exe)
+        original_coff = coff_tables(exe)
         put(tool, source / MANIFEST_TOOL)
         put(HERE / "offline-native-rebuild.py", source / "offline-native-rebuild.py")
         catalog["build-files"]["offline-native-rebuild.py"] = digest(source / "offline-native-rebuild.py")
         subprocess.run([sys.executable, source / MANIFEST_TOOL, "apply", exe], check=True)
         subprocess.run([sys.executable, source / MANIFEST_TOOL, "check", exe], check=True)
-        save_post_link(source, catalog, exe.parent / "post-link.json", before_hash, exe, original_sections)
+        save_post_link(source, catalog, exe.parent / "post-link.json", before_hash, exe, original_sections, original_coff)
         catalog["original-distribution-sha256"] = BASE_RELEASE_SHA256
         (source / "materials.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
         bundle(root, output)
@@ -549,6 +587,8 @@ def inspect_sources(root, plan, private, notices):
     files = catalog.get("build-files", {})
     require(files and catalog["offline-rebuild"] in files, "Pin the offline recipe and build inputs in build-files")
     if "post-link" in catalog:
+        exe = locate(root, ["app/pandoc.exe", "pandoc.exe", "bin/pandoc.exe"])
+        require(catalog.get("post-link-coff") == coff_tables(exe), "Released COFF metadata differs from the linked image")
         rule = catalog["post-link"]
         require(rule == {"tool": MANIFEST_TOOL, "receipt": POST_LINK_RECORD}
                 and MANIFEST_TOOL in files and POST_LINK_RECORD in files, "Missing UTF-8 post-link inputs")

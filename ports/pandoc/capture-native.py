@@ -113,7 +113,7 @@ def capture(work, output, builder, evidence, log):
                         and u["pkg-name"] == "pandoc-cli")
             linked = Path(unit["bin-file"])
             pack["save_post_link"](source, catalog, output / "post-link.json", digest(linked),
-                                   exe, pack["linked_sections"](linked))
+                                   exe, pack["linked_sections"](linked), pack["coff_tables"](linked))
         mapfile = output / "pandoc-link.map"
         put(mapfile, evidence / mapfile.name)
         catalog["link-map-sha256"] = digest(mapfile)
