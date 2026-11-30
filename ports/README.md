@@ -16,6 +16,8 @@ Each binary download is named for the project, upstream version and platform. Ex
 | vgmstream-cli | Decoded a generated PCM RIFF and compared rate and samples. The core build has built-in codecs. The extended build also links MPEG, Vorbis, Speex, FFmpeg and two CELT versions. |
 | xsv | Selected a named CSV column and counted its data rows. |
 
+The Windows binjgb archive uses the MSYS2 libiconv 1.19.1-1 runtime through SDL3. The matching package source includes the upstream tarball, downstream patches and build recipe. [Runtime source](https://github.com/hiraba/arm64-oss-catalog/releases/download/catalog-arm64-rc1/mingw-w64-libiconv-1.19.1-1.src.tar.zst) · [SHA-256](https://github.com/hiraba/arm64-oss-catalog/releases/download/catalog-arm64-rc1/mingw-w64-libiconv-1.19.1-1.src.tar.zst.sha256)
+
 ### Build a project
 
 Install Git, Clang, CMake, Ninja, pkg-config and Python 3. Depending on the project, install libpng, libuv, lz4, libdeflate, zlib, libzip, Expat or SDL2. xsv uses Cargo. rFXGen builds raylib 5.5 from a pinned revision. The Windows workflow lists the MSYS2 CLANGARM64 packages. xsv uses the native Rust MSVC target. [Windows build recipe](../.github/workflows/catalog-ports.yml)
@@ -47,6 +49,8 @@ The ww2ogg fixture contains a generated 330 Hz tone encoded with libvorbis, wrap
 | rFXGen | 自作プリセットから22,050 HzのWAVを生成し、音声信号を確認。デスクトップ画面も同じバイナリに含む。 |
 | vgmstream-cli | 自作RIFFをデコードし、サンプルレートと全サンプル値を照合。基本版は内蔵コーデックを搭載。拡張構成ではMPEG、Vorbis、Speex、FFmpeg、2世代のCELTもリンク。 |
 | xsv | CSVの指定列を抽出し、データ行数を確認。 |
+
+Windows版binjgbのSDL3は、MSYS2のlibiconv 1.19.1-1を利用します。対応ソースには上流tarball、MSYS2のパッチ、ビルド手順を含みます。[ランタイムの対応ソース](https://github.com/hiraba/arm64-oss-catalog/releases/download/catalog-arm64-rc1/mingw-w64-libiconv-1.19.1-1.src.tar.zst) · [SHA-256](https://github.com/hiraba/arm64-oss-catalog/releases/download/catalog-arm64-rc1/mingw-w64-libiconv-1.19.1-1.src.tar.zst.sha256)
 
 ### ビルド方法
 
