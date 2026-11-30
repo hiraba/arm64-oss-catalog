@@ -2,9 +2,10 @@
 module Main (main) where
 
 import Control.Exception (uninterruptibleMask)
-import Control.Monad (forM_)
+import Control.Monad (forM_, unless)
+import Foreign.C.Types (CInt(..))
 import qualified Data.Map.Strict as Map
-import GHCi.ObjLink (loadDLL)
+import GHCi.ObjLink (ShouldRetainCAFs(RetainCAFs), initObjLinker, loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
 import GHCi.Signals (installSignalHandlers)
@@ -35,11 +36,16 @@ mapPath _ _ (Msg msg) = pure $ Msg $ case msg of
   FindSystemLibrary p -> FindSystemLibrary (targetPath p)
   other -> other
 
+foreign import ccall unsafe "register_arm64_symbols" registerSymbols :: IO CInt
+
 main :: IO ()
 main = do
   hSetBinaryMode stdin True
   hSetBinaryMode stdout True
   installSignalHandlers
+  initObjLinker RetainCAFs
+  registered <- registerSymbols
+  unless (registered /= 0) (fail "Could not register prelinked symbols")
   manifest <- getEnv "PANDOC_ISERV_ARCHIVES"
   linked <- Set.fromList . lines <$> readFile (targetPath manifest)
   imports <- lines <$> readFile (targetPath (manifest ++ ".imports"))

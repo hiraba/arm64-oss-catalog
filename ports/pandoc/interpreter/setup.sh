@@ -29,9 +29,12 @@ for runtime in mingw32 mingwex msvcrt ucrt; do
   archive="$stage/toolchain/aarch64-w64-mingw32/lib/lib$runtime.a"
   test -f "$archive" && printf '%s\n' "$archive" >> "$PANDOC_ISERV_ARCHIVES"
 done
-python3 "$src/export-closures.py" "$NM" "$stage/test/iserv.def" "${static[@]}"
 source "$src/build-linker.sh"
-options=("$stage/test/page-fix.obj" "-optl$stage/test/iserv.def" "-optl-Wl,--whole-archive")
+tables="$stage/test/symbols"
+python3 "$src/register-symbols.py" "$NM" "$tables" "${static[@]}"
+export CC rts_include
+find "$tables" -name '*.c' -print0 | xargs -0 -P 4 -n 1 sh -c '"$CC" -O0 -I"$rts_include" -c "$1" -o "${1%.c}.obj"' sh
+options=("$stage/test/page-fix.obj" "$tables"/*.obj "-optl-Wl,--whole-archive")
 for archive in "${static[@]}"; do options+=("-optl$archive"); done
 options+=("-optl-Wl,--no-whole-archive")
 "$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \
