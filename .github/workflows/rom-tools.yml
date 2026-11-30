@@ -1,0 +1,71 @@
+name: ARM64 ROM tools
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: JSON list of projects
+        default: '["flips","asar","superfamiconv"]'
+        required: true
+      release:
+        description: Public tag to download and test
+        required: false
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-11-arm, macos-15]
+        project: ${{ inputs.release && fromJSON('["all"]') || fromJSON(inputs.projects) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+      TAG: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned upstream commit
+        if: inputs.release == ''
+        shell: bash
+        run: python3 next/checkout.py "$PROJECT" upstream
+      - if: inputs.release == '' && runner.os == 'Windows' && matrix.project == 'flips'
+        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
+        with:
+          msystem: CLANGARM64
+          update: true
+          install: git
+          pacboy: clang:p llvm-tools:p python:p
+      - if: inputs.release == '' && runner.os == 'Windows' && matrix.project == 'flips'
+        shell: msys2 {0}
+        run: python next/distribute.py build "$PROJECT" dist --checkout upstream
+      - if: inputs.release == '' && runner.os == 'Windows' && matrix.project != 'flips'
+        shell: pwsh
+        run: |
+          if ($env:PROJECT -eq 'superfamiconv') {
+            rustup toolchain install stable-aarch64-pc-windows-msvc --profile minimal
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $env:RUSTUP_TOOLCHAIN = 'stable-aarch64-pc-windows-msvc'
+          }
+          python next/distribute.py build "$env:PROJECT" dist --checkout upstream
+      - if: inputs.release == '' && runner.os == 'macOS'
+        shell: bash
+        run: python3 next/distribute.py build "$PROJECT" dist --checkout upstream
+      - name: Check the extracted release package
+        if: inputs.release == ''
+        shell: bash
+        run: python3 next/distribute.py check "$PROJECT" dist
+      - if: inputs.release == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.project }}-${{ runner.os }}-arm64
+          path: dist/*
+          if-no-files-found: error
+      - name: Verify public checksums and exercise the downloads
+        if: inputs.release != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 next/distribute.py download all dist --tag "$TAG"
