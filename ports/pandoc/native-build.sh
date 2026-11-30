@@ -23,6 +23,8 @@ file "$evidence/resources/resources.exe"
 # Keep Cabal's signed Hackage repository metadata and pin solver input time.
 cat > cabal.project.local <<CABAL
 index-state: 2026-11-29T00:00:00Z
+constraints: time installed, text installed
+allow-newer: *:time
 with-compiler: $stage/install/bin/$ghc
 with-hc-pkg: $stage/install/bin/aarch64-unknown-mingw32-ghc-pkg
 package *
