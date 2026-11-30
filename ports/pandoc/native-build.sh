@@ -32,9 +32,17 @@ package pandoc
 package digest
   flags: -pkg-config
 CABAL
+# Cabal also probes unqualified program names when setting up the compiler.
+mkdir -p "$stage/cabal-bin"
+for tool in ghc ghc-pkg hsc2hs; do
+  ln -s "$(command -v aarch64-unknown-mingw32-$tool)" "$stage/cabal-bin/$tool"
+done
+export PATH="$stage/cabal-bin:$PATH"
+ghc-pkg --version
 "$stage/cabal" update
-flags=(--with-hsc2hs="$stage/install/bin/aarch64-unknown-mingw32-hsc2hs" --with-gcc="$CC" --with-ar="$AR")
-"$stage/cabal" build --dry-run "${flags[@]}" pandoc-cli:exe:pandoc
+flags=(--with-compiler="$(command -v $ghc)" --with-hc-pkg="$(command -v ghc-pkg)" 
+       --with-hsc2hs="$stage/install/bin/aarch64-unknown-mingw32-hsc2hs" --with-gcc="$CC" --with-ar="$AR")
+"$stage/cabal" build --dry-run -v2 "${flags[@]}" pandoc-cli:exe:pandoc
 cp dist-newstyle/cache/plan.json "$evidence/plan.json"
 export CABAL_BUILD_LOGDIR="$stage/logs"
 "$stage/cabal" build -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
