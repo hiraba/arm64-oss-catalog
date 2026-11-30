@@ -1,0 +1,486 @@
+{
+  "archives": {
+    "Win32": {
+      "commit": "69fceb1e3572eb28505c01fc334195675ffdaf1f",
+      "file": "Win32-69fceb1e3572eb28505c01fc334195675ffdaf1f.tar.gz",
+      "path": "libraries/Win32",
+      "sha256": "874753fab0df847885ca6045f835dfb25cdee9e1d206310677b41b55342c5157",
+      "source-members": [
+        "Win32-69fceb1e3572eb28505c01fc334195675ffdaf1f-69fceb1e3572eb28505c01fc334195675ffdaf1f/Win32.cabal",
+        "Win32-69fceb1e3572eb28505c01fc334195675ffdaf1f-69fceb1e3572eb28505c01fc334195675ffdaf1f/cbits/HsGDI.c"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2FWin32/repository/archive.tar.gz?sha=69fceb1e3572eb28505c01fc334195675ffdaf1f"
+    },
+    "array": {
+      "commit": "6d59d5deb4f2a12656ab4c4371c0d12dac4875ef",
+      "file": "array-6d59d5deb4f2a12656ab4c4371c0d12dac4875ef.tar.gz",
+      "path": "libraries/array",
+      "sha256": "0c6e281ea3d0ad18e78891d34b1b00d6220ed24771c03d9c390697a0b00b8f0a",
+      "source-members": [
+        "array-6d59d5deb4f2a12656ab4c4371c0d12dac4875ef-6d59d5deb4f2a12656ab4c4371c0d12dac4875ef/Data/Array.hs",
+        "array-6d59d5deb4f2a12656ab4c4371c0d12dac4875ef-6d59d5deb4f2a12656ab4c4371c0d12dac4875ef/array.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Farray/repository/archive.tar.gz?sha=6d59d5deb4f2a12656ab4c4371c0d12dac4875ef"
+    },
+    "binary": {
+      "commit": "a625eee2eb9dfb4019c051b59d6007c9dded88aa",
+      "file": "binary-a625eee2eb9dfb4019c051b59d6007c9dded88aa.tar.gz",
+      "path": "libraries/binary",
+      "sha256": "8ee84aece02e7d6416d98258afdda2bb5af652818d7dc38b420e7f0f1ec401d7",
+      "source-members": [
+        "binary-a625eee2eb9dfb4019c051b59d6007c9dded88aa-a625eee2eb9dfb4019c051b59d6007c9dded88aa/benchmarks/Get.hs",
+        "binary-a625eee2eb9dfb4019c051b59d6007c9dded88aa-a625eee2eb9dfb4019c051b59d6007c9dded88aa/binary.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fbinary/repository/archive.tar.gz?sha=a625eee2eb9dfb4019c051b59d6007c9dded88aa"
+    },
+    "bytestring": {
+      "commit": "d984ad00644c0157bad04900434b9d36f23633c5",
+      "file": "bytestring-d984ad00644c0157bad04900434b9d36f23633c5.tar.gz",
+      "path": "libraries/bytestring",
+      "sha256": "89af165f4d707afc2ca34add16f1078d8fb274679f3222c3aab514af24bff365",
+      "source-members": [
+        "bytestring-d984ad00644c0157bad04900434b9d36f23633c5-d984ad00644c0157bad04900434b9d36f23633c5/bytestring.cabal",
+        "bytestring-d984ad00644c0157bad04900434b9d36f23633c5-d984ad00644c0157bad04900434b9d36f23633c5/cbits/itoa.c"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fbytestring/repository/archive.tar.gz?sha=d984ad00644c0157bad04900434b9d36f23633c5"
+    },
+    "containers": {
+      "commit": "801b06e5d4392b028e519d5ca116a2881d559721",
+      "file": "containers-801b06e5d4392b028e519d5ca116a2881d559721.tar.gz",
+      "path": "libraries/containers",
+      "sha256": "383a2572b09174179ea32d464b0bf59872fe92445da295652bdbd9b8c75d89e9",
+      "source-members": [
+        "containers-801b06e5d4392b028e519d5ca116a2881d559721-801b06e5d4392b028e519d5ca116a2881d559721/containers/containers.cabal",
+        "containers-801b06e5d4392b028e519d5ca116a2881d559721-801b06e5d4392b028e519d5ca116a2881d559721/containers/mkappend.hs"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fcontainers/repository/archive.tar.gz?sha=801b06e5d4392b028e519d5ca116a2881d559721"
+    },
+    "deepseq": {
+      "commit": "882f52f51854544a467babd8cb075e3271f5913e",
+      "file": "deepseq-882f52f51854544a467babd8cb075e3271f5913e.tar.gz",
+      "path": "libraries/deepseq",
+      "sha256": "010adad559221b5f9f633a17dccdb1960cc39003ef0232acb1c9679a5c36e671",
+      "source-members": [
+        "deepseq-882f52f51854544a467babd8cb075e3271f5913e-882f52f51854544a467babd8cb075e3271f5913e/Control/DeepSeq.hs",
+        "deepseq-882f52f51854544a467babd8cb075e3271f5913e-882f52f51854544a467babd8cb075e3271f5913e/deepseq.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fdeepseq/repository/archive.tar.gz?sha=882f52f51854544a467babd8cb075e3271f5913e"
+    },
+    "directory": {
+      "commit": "12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e",
+      "file": "directory-12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e.tar.gz",
+      "path": "libraries/directory",
+      "sha256": "93e9bdb270ec8b3267bc723f6daf5e51606330caa77ab4e19a62fcec77341926",
+      "source-members": [
+        "directory-12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e-12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e/System/Directory.hs",
+        "directory-12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e-12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e/directory.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fdirectory/repository/archive.tar.gz?sha=12d17af8ee2f84fc6b6ac0d4e1734952789ddd3e"
+    },
+    "exceptions": {
+      "commit": "a3da039855479e3c8542e8b45986599d0414ff68",
+      "file": "exceptions-a3da039855479e3c8542e8b45986599d0414ff68.tar.gz",
+      "path": "libraries/exceptions",
+      "sha256": "d8a3bf82ac946fbd2d7777a58bb3bd6aae6e56a3472563422f2a5106b3e6f8c1",
+      "source-members": [
+        "exceptions-a3da039855479e3c8542e8b45986599d0414ff68-a3da039855479e3c8542e8b45986599d0414ff68/exceptions.cabal",
+        "exceptions-a3da039855479e3c8542e8b45986599d0414ff68-a3da039855479e3c8542e8b45986599d0414ff68/src/Control/Monad/Catch.hs"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fexceptions/repository/archive.tar.gz?sha=a3da039855479e3c8542e8b45986599d0414ff68"
+    },
+    "file-io": {
+      "commit": "516e57977dfc031de5e00e8fc0bf5ab4cc6802f5",
+      "file": "file-io-516e57977dfc031de5e00e8fc0bf5ab4cc6802f5.tar.gz",
+      "path": "libraries/file-io",
+      "sha256": "ae84d52178ee30dde676b4e38ffda2bab025a78d7100f565ec55a7663076038e",
+      "source-members": [
+        "file-io-516e57977dfc031de5e00e8fc0bf5ab4cc6802f5-516e57977dfc031de5e00e8fc0bf5ab4cc6802f5/System/File/OsPath.hs",
+        "file-io-516e57977dfc031de5e00e8fc0bf5ab4cc6802f5-516e57977dfc031de5e00e8fc0bf5ab4cc6802f5/file-io.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Ffile-io/repository/archive.tar.gz?sha=516e57977dfc031de5e00e8fc0bf5ab4cc6802f5"
+    },
+    "filepath": {
+      "commit": "baac7d7e76449f76fc6785e77206edb5530b6bfb",
+      "file": "filepath-baac7d7e76449f76fc6785e77206edb5530b6bfb.tar.gz",
+      "path": "libraries/filepath",
+      "sha256": "3a884d173552473bf0d073066ace2fd883ac9fbe074066fb4b2bb3787ddaa89b",
+      "source-members": [
+        "filepath-baac7d7e76449f76fc6785e77206edb5530b6bfb-baac7d7e76449f76fc6785e77206edb5530b6bfb/Generate.hs",
+        "filepath-baac7d7e76449f76fc6785e77206edb5530b6bfb-baac7d7e76449f76fc6785e77206edb5530b6bfb/filepath.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Ffilepath/repository/archive.tar.gz?sha=baac7d7e76449f76fc6785e77206edb5530b6bfb"
+    },
+    "ghc": {
+      "commit": "9033629ce22a4688976e97143a50ff0c7e5a9653",
+      "file": "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653.tar.gz",
+      "sha256": "0d44c01e44833c0d16618cdbc36ea8d5db98727b79da9da886436a0ed426df76",
+      "source-members": [
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/base/base.cabal.in",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/base/src/GHC/IO.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-bignum/Dummy.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-bignum/ghc-bignum.cabal",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-boot-th/GHC/Lexeme.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-boot-th/ghc-boot-th.cabal.in",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-internal/cbits/md5.c",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-internal/ghc-internal.cabal.in",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-prim/Dummy.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/ghc-prim/ghc-prim.cabal",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/integer-gmp/integer-gmp.cabal",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/integer-gmp/src/GHC/Integer/GMP/Internals.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/template-haskell/Language/Haskell/TH.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/libraries/template-haskell/template-haskell.cabal.in",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/rts/Hpc.c",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/rts/rts.cabal",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/utils/haddock/haddock-library/fixtures/Fixtures.hs",
+        "ghc-9033629ce22a4688976e97143a50ff0c7e5a9653/utils/haddock/haddock-library/haddock-library.cabal"
+      ],
+      "url": "https://codeload.github.com/ghc/ghc/tar.gz/9033629ce22a4688976e97143a50ff0c7e5a9653"
+    },
+    "gmp-tarballs": {
+      "commit": "01149ce3471128e9fe0feca607579981f4b64395",
+      "file": "gmp-tarballs-01149ce3471128e9fe0feca607579981f4b64395.tar.gz",
+      "path": "libraries/ghc-internal/gmp/gmp-tarballs",
+      "sha256": "e231aa34b997fdc4c6f7e99ffd300fc55df53b8845e3f8ad16f37980e04fdc89",
+      "source-members": [
+        "gmp-tarballs-01149ce3471128e9fe0feca607579981f4b64395-01149ce3471128e9fe0feca607579981f4b64395/gmp-6.3.0-nodoc.tar.xz"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fgmp-tarballs/repository/archive.tar.gz?sha=01149ce3471128e9fe0feca607579981f4b64395"
+    },
+    "libffi-tarballs": {
+      "commit": "1c6824309c9944f6235ebe9767a5ced21c76d735",
+      "file": "libffi-tarballs-1c6824309c9944f6235ebe9767a5ced21c76d735.tar.gz",
+      "path": "libffi-tarballs",
+      "sha256": "787610ac8ec669b77dcfa6740764e3c81fe23a4c366f388c09643d72e64ba508",
+      "source-members": [
+        "libffi-tarballs-1c6824309c9944f6235ebe9767a5ced21c76d735-1c6824309c9944f6235ebe9767a5ced21c76d735/libffi-3.8.0.tar.gz"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Flibffi-tarballs/repository/archive.tar.gz?sha=1c6824309c9944f6235ebe9767a5ced21c76d735"
+    },
+    "llvm-mingw": {
+      "file": "llvm-mingw-20261117.tar.gz",
+      "sha256": "7f5919e93c0af3a40c27b1449e505074147018ab372ddb24fd0cd4ca5c8ff51f",
+      "source-members": [
+        "llvm-mingw-20261117/build-llvm.sh",
+        "llvm-mingw-20261117/build-mingw-w64.sh"
+      ],
+      "url": "https://codeload.github.com/mstorsjo/llvm-mingw/tar.gz/refs/tags/20261117"
+    },
+    "llvm-project": {
+      "file": "llvm-project-23.1.6.src.tar.xz",
+      "sha256": "d3b86ab29cfb4445a6652e5c2642ccc75e04e38084dde3701d323320f35a31da",
+      "source-members": [
+        "llvm-project-23.1.6.src/compiler-rt/lib/builtins/addvsi3.c",
+        "llvm-project-23.1.6.src/libcxx/src/iostream.cpp",
+        "llvm-project-23.1.6.src/libcxxabi/src/cxa_exception.cpp",
+        "llvm-project-23.1.6.src/libunwind/src/libunwind.cpp",
+        "llvm-project-23.1.6.src/openmp/runtime/src/kmp_runtime.cpp"
+      ],
+      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.6/llvm-project-23.1.6.src.tar.xz"
+    },
+    "mingw-w64": {
+      "commit": "41eb042358a52011b35350392130dcdc94a8ead8",
+      "file": "mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8.tar.gz",
+      "sha256": "f7e94f800f77feee7d20c52027a03e8fa7fef034982cc2fdf12d33752d54e774",
+      "source-members": [
+        "mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/mingw-w64-crt/crt/crtexe.c",
+        "mingw-w64-41eb042358a52011b35350392130dcdc94a8ead8/mingw-w64-libraries/winpthreads/src/thread.c"
+      ],
+      "url": "https://codeload.github.com/mingw-w64/mingw-w64/tar.gz/41eb042358a52011b35350392130dcdc94a8ead8"
+    },
+    "mtl": {
+      "commit": "37cbd924cb71eba591a2e2b6b131767f632d22c9",
+      "file": "mtl-37cbd924cb71eba591a2e2b6b131767f632d22c9.tar.gz",
+      "path": "libraries/mtl",
+      "sha256": "9fc18c6f38eefd8b79101289b23896fd0c2259781c542532702c36a0d7ed3ffc",
+      "source-members": [
+        "mtl-37cbd924cb71eba591a2e2b6b131767f632d22c9-37cbd924cb71eba591a2e2b6b131767f632d22c9/Control/Monad/RWS.hs",
+        "mtl-37cbd924cb71eba591a2e2b6b131767f632d22c9-37cbd924cb71eba591a2e2b6b131767f632d22c9/mtl.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fmtl/repository/archive.tar.gz?sha=37cbd924cb71eba591a2e2b6b131767f632d22c9"
+    },
+    "os-string": {
+      "commit": "71f66e1af2288867becaa567dfb10c1d791b0343",
+      "file": "os-string-71f66e1af2288867becaa567dfb10c1d791b0343.tar.gz",
+      "path": "libraries/os-string",
+      "sha256": "740cb6d9307b7626f8bd8810fbd1a8ec5d035432f683c27ce1fa1414ed6d54ee",
+      "source-members": [
+        "os-string-71f66e1af2288867becaa567dfb10c1d791b0343-71f66e1af2288867becaa567dfb10c1d791b0343/bench/Bench.hs",
+        "os-string-71f66e1af2288867becaa567dfb10c1d791b0343-71f66e1af2288867becaa567dfb10c1d791b0343/os-string.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fos-string/repository/archive.tar.gz?sha=71f66e1af2288867becaa567dfb10c1d791b0343"
+    },
+    "parsec": {
+      "commit": "552730e23e1fd2dae46a60d75138b8d173492462",
+      "file": "parsec-552730e23e1fd2dae46a60d75138b8d173492462.tar.gz",
+      "path": "libraries/parsec",
+      "sha256": "446c75295121d7fdf4e5061efba735784a0082e9258df6e9e1cee8b78c886f73",
+      "source-members": [
+        "parsec-552730e23e1fd2dae46a60d75138b8d173492462-552730e23e1fd2dae46a60d75138b8d173492462/parsec.cabal",
+        "parsec-552730e23e1fd2dae46a60d75138b8d173492462-552730e23e1fd2dae46a60d75138b8d173492462/src/Text/Parsec.hs"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fparsec/repository/archive.tar.gz?sha=552730e23e1fd2dae46a60d75138b8d173492462"
+    },
+    "pretty": {
+      "commit": "c3a1469306b35fa5d023dc570554f97f1a90435d",
+      "file": "pretty-c3a1469306b35fa5d023dc570554f97f1a90435d.tar.gz",
+      "path": "libraries/pretty",
+      "sha256": "d0ade18382cf7583ea82e85e713025885466fc86ebb688d9578f7f099029a055",
+      "source-members": [
+        "pretty-c3a1469306b35fa5d023dc570554f97f1a90435d-c3a1469306b35fa5d023dc570554f97f1a90435d/bench/Bench.hs",
+        "pretty-c3a1469306b35fa5d023dc570554f97f1a90435d-c3a1469306b35fa5d023dc570554f97f1a90435d/pretty.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fpretty/repository/archive.tar.gz?sha=c3a1469306b35fa5d023dc570554f97f1a90435d"
+    },
+    "process": {
+      "commit": "11fd247ad33208da7a914acf15d4a09d64a6a4c4",
+      "file": "process-11fd247ad33208da7a914acf15d4a09d64a6a4c4.tar.gz",
+      "path": "libraries/process",
+      "sha256": "c204e35c9f2e9bc0efd85044b0563985ec56de1e12af851efd291e111734e83b",
+      "source-members": [
+        "process-11fd247ad33208da7a914acf15d4a09d64a6a4c4-11fd247ad33208da7a914acf15d4a09d64a6a4c4/System/Cmd.hs",
+        "process-11fd247ad33208da7a914acf15d4a09d64a6a4c4-11fd247ad33208da7a914acf15d4a09d64a6a4c4/process.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fprocess/repository/archive.tar.gz?sha=11fd247ad33208da7a914acf15d4a09d64a6a4c4"
+    },
+    "stm": {
+      "commit": "23bdcc2319965911af28542e76fc01f37c107d40",
+      "file": "stm-23bdcc2319965911af28542e76fc01f37c107d40.tar.gz",
+      "path": "libraries/stm",
+      "sha256": "170a7269e6e915de42f0c71ac3c9f52cb6de57380360bb2c69000c886feded7f",
+      "source-members": [
+        "stm-23bdcc2319965911af28542e76fc01f37c107d40-23bdcc2319965911af28542e76fc01f37c107d40/bench/ChanBench.hs",
+        "stm-23bdcc2319965911af28542e76fc01f37c107d40-23bdcc2319965911af28542e76fc01f37c107d40/stm.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Fstm/repository/archive.tar.gz?sha=23bdcc2319965911af28542e76fc01f37c107d40"
+    },
+    "template-haskell-lift": {
+      "commit": "06c18dfc2d689baabf0e923e3fb9483ac89b8d01",
+      "file": "template-haskell-lift-06c18dfc2d689baabf0e923e3fb9483ac89b8d01.tar.gz",
+      "path": "libraries/template-haskell-lift",
+      "sha256": "a7242bcdb1cf5aca05afbaf54e20a0204d1f7dc01b6174cf3f93f4994b2bd7aa",
+      "source-members": [
+        "template-haskell-lift-06c18dfc2d689baabf0e923e3fb9483ac89b8d01-06c18dfc2d689baabf0e923e3fb9483ac89b8d01/src/Language/Haskell/TH/Lift.hs",
+        "template-haskell-lift-06c18dfc2d689baabf0e923e3fb9483ac89b8d01-06c18dfc2d689baabf0e923e3fb9483ac89b8d01/template-haskell-lift.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Ftemplate-haskell-lift/repository/archive.tar.gz?sha=06c18dfc2d689baabf0e923e3fb9483ac89b8d01"
+    },
+    "template-haskell-quasiquoter": {
+      "commit": "65246071e82819aa27922c1172861ba346612230",
+      "file": "template-haskell-quasiquoter-65246071e82819aa27922c1172861ba346612230.tar.gz",
+      "path": "libraries/template-haskell-quasiquoter",
+      "sha256": "5e2f62e0f2d1aaaf547776e7d8f207370873624d861fff26d9b12780784e2018",
+      "source-members": [
+        "template-haskell-quasiquoter-65246071e82819aa27922c1172861ba346612230-65246071e82819aa27922c1172861ba346612230/src/Language/Haskell/TH/QuasiQuoter.hs",
+        "template-haskell-quasiquoter-65246071e82819aa27922c1172861ba346612230-65246071e82819aa27922c1172861ba346612230/template-haskell-quasiquoter.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Ftemplate-haskell-quasiquoter/repository/archive.tar.gz?sha=65246071e82819aa27922c1172861ba346612230"
+    },
+    "text": {
+      "commit": "423fd981e576bd17a8b5fa48d0ad6b9a0c370e77",
+      "file": "text-423fd981e576bd17a8b5fa48d0ad6b9a0c370e77.tar.gz",
+      "path": "libraries/text",
+      "sha256": "9f662fbdfb2a9dde248822cbc88ddf27fd242987527602c109e35be5cf5d1b77",
+      "source-members": [
+        "text-423fd981e576bd17a8b5fa48d0ad6b9a0c370e77-423fd981e576bd17a8b5fa48d0ad6b9a0c370e77/cbits/utils.c",
+        "text-423fd981e576bd17a8b5fa48d0ad6b9a0c370e77-423fd981e576bd17a8b5fa48d0ad6b9a0c370e77/text.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Ftext/repository/archive.tar.gz?sha=423fd981e576bd17a8b5fa48d0ad6b9a0c370e77"
+    },
+    "time": {
+      "commit": "507f50844802f1469ba6cadfeefd4e3fecee0416",
+      "file": "time-507f50844802f1469ba6cadfeefd4e3fecee0416.tar.gz",
+      "path": "libraries/time",
+      "sha256": "225654c35db0b856a366f939b28928433374097a23b7e995afe0e4f995f50f63",
+      "source-members": [
+        "time-507f50844802f1469ba6cadfeefd4e3fecee0416-507f50844802f1469ba6cadfeefd4e3fecee0416/lib/Data/Time.hs",
+        "time-507f50844802f1469ba6cadfeefd4e3fecee0416-507f50844802f1469ba6cadfeefd4e3fecee0416/time.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Ftime/repository/archive.tar.gz?sha=507f50844802f1469ba6cadfeefd4e3fecee0416"
+    },
+    "transformers": {
+      "commit": "0d615bc2457d5d2c695dcfdb902d88c1225beff3",
+      "file": "transformers-0d615bc2457d5d2c695dcfdb902d88c1225beff3.tar.gz",
+      "path": "libraries/transformers",
+      "sha256": "4ae44ea7c014830ba691a163a843ccfe3debbf56d9371678037eb23845f5da27",
+      "source-members": [
+        "transformers-0d615bc2457d5d2c695dcfdb902d88c1225beff3-0d615bc2457d5d2c695dcfdb902d88c1225beff3/Data/Functor/Reverse.hs",
+        "transformers-0d615bc2457d5d2c695dcfdb902d88c1225beff3-0d615bc2457d5d2c695dcfdb902d88c1225beff3/transformers.cabal"
+      ],
+      "url": "https://gitlab.haskell.org/api/v4/projects/ghc%2Fpackages%2Ftransformers/repository/archive.tar.gz?sha=0d615bc2457d5d2c695dcfdb902d88c1225beff3"
+    }
+  },
+  "bindist-sha256": "be630cc30192beb85d8b972b3e764c6d6316db50d4e743f682fc4bc3e6d850c8",
+  "compiler-id": "ghc-9.14.1.20260916",
+  "dlls": {
+    "libc++.dll": {
+      "sha256": "32b96b553c141cad149f9d61066c51f9199ec4ca07bed9b195afbcdf5832ab7e",
+      "source": "llvm-project"
+    },
+    "libomp.dll": {
+      "sha256": "0916493efd4e19ea9a8a4e5621bc0de884598dc5e53e9fe4edd234ea509cb0f4",
+      "source": "llvm-project"
+    },
+    "libunwind.dll": {
+      "sha256": "b94810e37403e4202d23c4d248231755e9c741066024ff8eeacedeab4de68bd0",
+      "source": "llvm-project"
+    },
+    "libwinpthread-1.dll": {
+      "sha256": "5aea8b4e4d9b5045145d4b9991e33d50fee91d54bbb424fb5de242fd28d8b995",
+      "source": "mingw-w64"
+    }
+  },
+  "llvm-mingw-bindist-sha256": "6d9442ead9ace3b3e4c3389bfef69f93f873305e0705e6cc60978ac895320872",
+  "platform": "aarch64-windows",
+  "units": {
+    "Win32-2.14.2.2-inplace": {
+      "package": "Win32-2.14.2.2",
+      "registration-sha256": "d42a4049f7253c5ceb9faf618ec420b978dbad57392d720250de6a36f1d57e0a",
+      "source": "Win32"
+    },
+    "array-0.5.8.0-inplace": {
+      "package": "array-0.5.8.0",
+      "registration-sha256": "d73720177a5a3aa24e1441ea68347584fe437e1afae519687c61febf97ef26d3",
+      "source": "array"
+    },
+    "base-4.22.1.0-inplace": {
+      "package": "base-4.22.1.0",
+      "registration-sha256": "e35e06d7111a884f46b33ded52cc744f9fd6520fc8bf3c17b49e9289f2f182c5",
+      "source": "ghc"
+    },
+    "binary-0.8.9.3-inplace": {
+      "package": "binary-0.8.9.3",
+      "registration-sha256": "d1d53205ea057c6ccc44753286072d6aca3370e5f7cd97b82d98a896cd430706",
+      "source": "binary"
+    },
+    "bytestring-0.12.2.0-inplace": {
+      "package": "bytestring-0.12.2.0",
+      "registration-sha256": "e7753a55b6b82ee0aede9dcc642831d11968d81f5ebaecf9a76345ff1e467694",
+      "source": "bytestring"
+    },
+    "containers-0.8-inplace": {
+      "package": "containers-0.8",
+      "registration-sha256": "504a78e5282891de9b7dbbee1ef07afc6efe258d092f540d09c7742be37e2eac",
+      "source": "containers"
+    },
+    "deepseq-1.5.2.0-inplace": {
+      "package": "deepseq-1.5.2.0",
+      "registration-sha256": "30adcea7126dbd813e403db13e060b06946f92cb105f6bc07a5858d06d1279d1",
+      "source": "deepseq"
+    },
+    "directory-1.3.11.0-inplace": {
+      "package": "directory-1.3.11.0",
+      "registration-sha256": "597d65feb17dd27c34feaec35e94b5adc550d55761756ff8da6498a749b43f85",
+      "source": "directory"
+    },
+    "exceptions-0.10.12-inplace": {
+      "package": "exceptions-0.10.12",
+      "registration-sha256": "0864e8025ac1546b5860d2e5abcf78720752057dfb8deb68255402acaeea04db",
+      "source": "exceptions"
+    },
+    "file-io-0.1.6-inplace": {
+      "package": "file-io-0.1.6",
+      "registration-sha256": "b6a8b8602c1df6cb527f918c1e6f04165280cca245129a7f76f8ef4b696a2978",
+      "source": "file-io"
+    },
+    "filepath-1.5.5.0-inplace": {
+      "package": "filepath-1.5.5.0",
+      "registration-sha256": "fc8f96e8819996568c60168597d68055e7b5d7e593e024023bdba1eb483b1e38",
+      "source": "filepath"
+    },
+    "ghc-bignum-1.4-inplace": {
+      "package": "ghc-bignum-1.4",
+      "registration-sha256": "590737d6399c69a5daf75090ba6440d2dd3941426fd8b7a4440a5257ebb9e761",
+      "source": "ghc"
+    },
+    "ghc-boot-th-9.14.1.20260916-inplace": {
+      "package": "ghc-boot-th-9.14.1.20260916",
+      "registration-sha256": "05ff23e1134bba6f3f80d04d68925df99abd5ea7b9da80663711f2c0f646942a",
+      "source": "ghc"
+    },
+    "ghc-internal-9.1401.0-inplace": {
+      "package": "ghc-internal-9.1401.0",
+      "registration-sha256": "c2a1d0304971afdafa882cc993fe9168ff4a900b8051e9180ac1009a23dd61d2",
+      "source": "ghc"
+    },
+    "ghc-prim-0.13.1-inplace": {
+      "package": "ghc-prim-0.13.1",
+      "registration-sha256": "3b812366301b97b370b5d101dc28458c4e0f0dc8ae3ded7d8c5c9057cfbd0d00",
+      "source": "ghc"
+    },
+    "haddock-library-1.11.0-inplace": {
+      "package": "haddock-library-1.11.0",
+      "registration-sha256": "a192454fb1c8795bb77628985c5bdbb644e3a068740c745568ac6b6250d2df34",
+      "source": "ghc"
+    },
+    "integer-gmp-1.1-inplace": {
+      "package": "integer-gmp-1.1",
+      "registration-sha256": "a6df4d9119f433e442d35041e166abdd19067bd1a063e71f97664a128e3ce655",
+      "source": "ghc"
+    },
+    "mtl-2.3.1-inplace": {
+      "package": "mtl-2.3.1",
+      "registration-sha256": "19d9335c4cf8554cfc1ee8a395413f02d9a2fadd75ee0d8a50cd36e9022e511e",
+      "source": "mtl"
+    },
+    "os-string-2.0.10-inplace": {
+      "package": "os-string-2.0.10",
+      "registration-sha256": "6d207adb0ac57bd2d730f929380478c5bd693eb516eb042ce2719276715b95ef",
+      "source": "os-string"
+    },
+    "parsec-3.1.18.0-inplace": {
+      "package": "parsec-3.1.18.0",
+      "registration-sha256": "859cda7719a92300e4d970f665c71983d51f72f18b983764ad5106f5f16da7cd",
+      "source": "parsec"
+    },
+    "pretty-1.1.3.6-inplace": {
+      "package": "pretty-1.1.3.6",
+      "registration-sha256": "38acdb23aba2c474d0b4e99a5bf7452050073ef61ac8610ca9f2fd0790d46cde",
+      "source": "pretty"
+    },
+    "process-1.6.30.0-inplace": {
+      "package": "process-1.6.30.0",
+      "registration-sha256": "913a714bcfe4beff62c05540cdec6c2403dbaf8f2c1471f74378c7765aecd0ea",
+      "source": "process"
+    },
+    "rts-1.0.3": {
+      "package": "rts-1.0.3",
+      "registration-sha256": "e7ac5f458fba52320726b079cdd6d41a92c439b7e8471c97f96cdfb7503fb355",
+      "source": "ghc"
+    },
+    "stm-2.5.3.1-inplace": {
+      "package": "stm-2.5.3.1",
+      "registration-sha256": "68f7c9aaa33d240af8f1323531f0907d1337493b1bee854ed5c0221f35eebb15",
+      "source": "stm"
+    },
+    "template-haskell-2.24.0.0-inplace": {
+      "package": "template-haskell-2.24.0.0",
+      "registration-sha256": "417bf9478ea17e9e9b3f5a77eb3eaf1d5e89b18c94a5c179e02b68b6fc56ca2d",
+      "source": "ghc"
+    },
+    "template-haskell-lift-0.1.0.0-inplace": {
+      "package": "template-haskell-lift-0.1.0.0",
+      "registration-sha256": "606f58e00e32b973a34e891b9514dfe5abfbe76297bacbc608a5838b9eb222bb",
+      "source": "template-haskell-lift"
+    },
+    "template-haskell-quasiquoter-0.1.0.0-inplace": {
+      "package": "template-haskell-quasiquoter-0.1.0.0",
+      "registration-sha256": "8c29091d3268e830431ca75dab4d9270bfd02d5717db2512b627ce0e69dc4a4c",
+      "source": "template-haskell-quasiquoter"
+    },
+    "text-2.1.4-inplace": {
+      "package": "text-2.1.4",
+      "registration-sha256": "764650ab432be6bf5b84f5e33f0865dc8f439d81074c6f49f7908c848987bd27",
+      "source": "text"
+    },
+    "time-1.15-inplace": {
+      "package": "time-1.15",
+      "registration-sha256": "41b4f5b8e2ac8e4a34f9ae042c9440f914aca951872a3037cdf0c9ef994651de",
+      "source": "time"
+    },
+    "transformers-0.6.3.0-inplace": {
+      "package": "transformers-0.6.3.0",
+      "registration-sha256": "cc44f412dd5e5014e8fa8c4af6cf2618a1b2e489b0e9ba576e67e226b6161b12",
+      "source": "transformers"
+    }
+  }
+}
