@@ -53,7 +53,7 @@ def check(group, project, target, dest):
         env = os.environ.copy()
         if windows:
             # Test standalone downloads without third-party DLL directories on PATH.
-            root = Path(env["SystemRoot"])
+            root = Path(os.environ["SYSTEMROOT"])
             env["PATH"] = os.pathsep.join(map(str, [root / "System32", root]))
         subprocess.run([sys.executable, ROOT / group / "build.py", project,
                         unpacked, "--check-only"], check=True, env=env)

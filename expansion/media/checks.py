@@ -59,13 +59,13 @@ def pixels():
                  for c in (x * 7, y * 11, (x * 5 + y * 3) % 256))
 
 
-def png_bytes():
+def png_bytes(raw=None):
     def chunk(kind, payload):
         return (struct.pack(">I", len(payload)) + kind + payload +
                 struct.pack(">I", zlib.crc32(kind + payload)))
 
     stride = WIDTH * 3
-    raw = pixels()
+    raw = pixels() if raw is None else raw
     scanlines = b"".join(b"\0" + raw[i:i + stride] for i in range(0, len(raw), stride))
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", WIDTH, HEIGHT, 8, 2, 0, 0, 0)) +
             chunk(b"IDAT", zlib.compress(scanlines, 0)) + chunk(b"IEND", b""))
@@ -183,7 +183,8 @@ def check_package(product, package, tools):
         else:
             (work / "input.png").write_bytes(png_bytes())
             run("cwebp", "-quiet", "-lossless", "input.png", "-o", "image.webp")
-            decoded = run("dwebp", "image.webp", "-quiet", "-ppm", "-o", "-")
+            run("dwebp", "image.webp", "-quiet", "-ppm", "-o", "decoded.ppm")
+            decoded = (work / "decoded.ppm").read_bytes()
             header = re.match(rb"P6\s+31\s+23\s+255\s", decoded)
             require(header and decoded[header.end():] == pixels(), "Lossless WebP pixel mismatch")
             (work / "flat.jpg").write_bytes(flat_jpeg())
@@ -193,5 +194,7 @@ def check_package(product, package, tools):
             run("webpmux", "-set", "xmp", "input.xmp", "image.webp", "-o", "meta.webp")
             run("webpmux", "-get", "xmp", "meta.webp", "-o", "output.xmp")
             require((work / "output.xmp").read_bytes() == metadata, "XMP round trip failed")
-            run("img2webp", "-d", "120", "image.webp", "-d", "240", "meta.webp", "-o", "anim.webp")
-            require(b"No error detected" in run("webpinfo", "-diag", "anim.webp"), "WebP container invalid")
+            (work / "second.png").write_bytes(png_bytes(bytes(255 - c for c in pixels())))
+            run("img2webp", "-d", "120", "input.png", "-d", "240", "second.png", "-o", "anim.webp")
+            info = run("webpinfo", "-diag", "anim.webp")
+            require(b"No error detected" in info and info.count(b"Chunk ANMF") == 2, "Expected two animation frames")

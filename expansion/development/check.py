@@ -35,7 +35,7 @@ def check(project, package):
             env = os.environ.copy()
             if os.name == "nt":
                 # A clean PATH ensures a developer's MSYS2 DLLs cannot hide missing dependencies.
-                env["PATH"] = str(Path(env["SystemRoot"]) / "System32")
+                env["PATH"] = str(Path(os.environ["SYSTEMROOT"]) / "System32")
             subprocess.run([binaries / (tool + suffix), *args], cwd=tmp, env=env, check=True, timeout=45)
         if project == "rgbds":
             (tmp / "test.asm").write_text('SECTION "Test", ROM0[$150]\n ld a, $2a\n ret\n')

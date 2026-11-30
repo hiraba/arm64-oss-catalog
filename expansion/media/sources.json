@@ -3,7 +3,7 @@
     "archive": "optipng-7.9.1.tar.gz",
     "sha256": "c2579be58c2c66dae9d63154edcb3d427fef64cb00ec0aff079c9d156ec46f29",
     "urls": ["https://sourceforge.net/projects/optipng/files/OptiPNG/optipng-7.9.1/optipng-7.9.1.tar.gz/download", "https://distfiles.macports.org/optipng/optipng-7.9.1.tar.gz"],
-    "notices": ["LICENSE.txt", "AUTHORS.txt", "third_party/cexcept/LICENSE.md", "third_party/gifread/README.optipng.txt", "third_party/minitiff/LICENSE_BSL_1_0.txt", "third_party/pnmio/LICENSE_BSL_1_0.txt", "third_party/wildargs/LICENSE_BSL_1_0.txt", "third_party/zlib/LICENSE", "third_party/libpng/LICENSE", "third_party/libpng/AUTHORS"]
+    "notices": ["LICENSE.txt", "AUTHORS.txt", "third_party/cexcept/LICENSE.md", "third_party/gifread/README.optipng.txt", "third_party/gifread/gifread.h", "third_party/minitiff/LICENSE_BSL_1_0.txt", "third_party/pnmio/LICENSE_BSL_1_0.txt", "third_party/wildargs/LICENSE_BSL_1_0.txt", "third_party/zlib/LICENSE", "third_party/libpng/LICENSE", "third_party/libpng/AUTHORS"]
   },
   "jpegoptim-1.5.6": {
     "archive": "jpegoptim-1.5.6.tar.gz",

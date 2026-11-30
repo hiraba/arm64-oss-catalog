@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import platform
 import shutil
-import struct
 import subprocess
 import sys
 import tarfile
@@ -64,6 +63,8 @@ def cmake(src, work, prefix, options, targets=(), install=False):
             "-DCMAKE_INSTALL_PREFIX=" + prefix.as_posix(), "-DCMAKE_INSTALL_LIBDIR=lib"]
     if WINDOWS:
         args.append("-DCMAKE_EXE_LINKER_FLAGS=-static")
+    else:
+        args.extend(["-DCMAKE_OSX_ARCHITECTURES=arm64", "-DCMAKE_APPLE_SILICON_PROCESSOR=arm64"])
     run(*args, *options)
     args = ["cmake", "--build", build, "--parallel", "4"]
     if targets:
