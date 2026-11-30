@@ -1,7 +1,7 @@
 name: Check Pandoc with Japanese filter filenames
 on:
   push:
-    branches: [fix/pandoc-windows-utf8]
+    branches: [fix/pandoc-windows-utf8, fix/pandoc-retain-coff]
     paths: ['ports/pandoc-win-native/utf8-manifest.py','.github/workflows/pandoc-utf8.yml']
   workflow_dispatch:
 permissions:
@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 96ef5ac6594f1c93f1eab0387137123c682b15fb
+          ref: 9e92d6f772351c67935c410f03d214426c1f27f1
           path: package-tools
           persist-credentials: false
       - name: Verify the English Windows host locale
@@ -44,6 +44,23 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python ports/pandoc/check-native.py bin/pandoc.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $llvm = (Get-Command llvm-readobj.exe -ErrorAction Stop).Source
+          $prior = New-Item -ItemType Directory -Path original
+          tar -xf prior.zip -C $prior bin/pandoc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Feed identical relative filenames to LLVM so the dump hashes compare directly.
+          function Get-SymbolHash($directory) {
+            Push-Location $directory
+            try {
+              & $llvm --symbols bin/pandoc.exe > symbols.txt
+              if ($LASTEXITCODE -ne 0) { throw "LLVM could not read COFF symbols" }
+              (Get-FileHash symbols.txt).Hash
+            } finally { Pop-Location }
+          }
+          $originalSymbols = Get-SymbolHash $prior
+          $revisedSymbols = Get-SymbolHash .
+          if ($originalSymbols -ne $revisedSymbols) { throw "COFF symbol dumps differ" }
+          Write-Output "Original and revised LLVM symbol dump SHA256: $revisedSymbols"
           Get-FileHash pandoc-3.14-windows-arm64.zip, bin/pandoc.exe | Format-List Path,Hash
       - name: Upload verified release ZIP
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
