@@ -87,12 +87,9 @@ def check():
         for prog in ("binjgb", "binjgb-debugger"):
             tool(prog)
         if windows:
-            import ctypes
             directory = Path(tool("binjgb")).parent
-            with os.add_dll_directory(str(directory)):
-                sdl = ctypes.CDLL(str(directory / "SDL2.dll"))
-                assert sdl.SDL_GetNumVideoDrivers() > 0
-                assert ctypes.windll.kernel32.GetModuleHandleW("SDL3.dll")
+            subprocess.run([sys.executable, str(fixtures.parent / "check-sdl.py"), directory],
+                           check=True, timeout=30)
         run("binjgb-tester", "-f", "2", "-o", "frame.ppm", "loop.gb")
         run("binjgb-tester-debug", "-f", "2", "-o", "debug.ppm", "loop.gb")
         data = Path("frame.ppm").read_bytes()
