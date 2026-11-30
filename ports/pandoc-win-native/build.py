@@ -93,6 +93,12 @@ def main():
             raise ValueError(f"Unexpected {package} Windows FFI source")
         source_file.write_text(original.replace(condition, condition + " || defined(aarch64_HOST_ARCH)"), encoding="utf-8")
         patched.append(package)
+    # GHC's C stubs include RTS headers requiring C11. Preserve the GNU extensions crypton uses.
+    crypton_cabal = work / "crypton-2.2.7/crypton.cabal"
+    crypton_config = crypton_cabal.read_text(encoding="utf-8")
+    if crypton_config.count("-std=gnu99") != 1:
+        raise ValueError("Unexpected crypton C language standard")
+    crypton_cabal.write_text(crypton_config.replace("-std=gnu99", "-std=gnu11"), encoding="utf-8")
     serialise = "serialise-0.2.6.1"
     run(cabal, "get", serialise, cwd=work)
     # Git for Windows may check out the catalog patch with CRLF; Cabal extracts the source with LF.
@@ -127,6 +133,11 @@ package digest
     shutil.copy2(source / "dist-newstyle/cache/plan.json", output / "build-plan.json")
     run(cabal, "build", "--keep-going", *flags, "Glob:lib:Glob", "crypton:lib:crypton",
         "serialise:lib:serialise", cwd=source)
+    probe = work / "check-kind.exe"
+    run(cabal, "exec", "--with-compiler=" + str(ghc), "--disable-optimization", "--",
+        ghc, "-package", "serialise", "-package", "cborg", HERE / "CheckKindRep.hs",
+        "-outputdir", work, "-o", probe, cwd=source)
+    run(probe)
     run(cabal, "build", "--keep-going", *flags, target, cwd=source)
     exe = Path(subprocess.check_output([cabal, "list-bin", *flags, target], cwd=source, text=True).strip())
     pe_arm(exe)
