@@ -2,17 +2,7 @@
 set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 source "$src/../cross-env.sh"
-wine_pkg=wine-arm64ec-msys2-deb12.tar.xz
-curl -fsSL --retry 3 "https://gitlab.haskell.org/api/v4/projects/3815/packages/generic/wine-arm64ec-msys2/10.7/$wine_pkg" -o "$wine_pkg"
-echo "9e6fee682b496d1a667b0d2a58daac02cccca3efbf8fab1c9ec9ed031d623e1c  $wine_pkg" | sha256sum --check
-tar -xf "$wine_pkg" -C "$stage"
-export PANDOC_WINE="$stage/opt/wine-arm64ec-msys2-deb12/bin/wine"
-export WINEPREFIX="$stage/wineprefix" WINEDEBUG=-all
-export PANDOC_TARGET_ISERV="$stage/test/iserv.exe"
-cd "$stage/test"
-ghc=aarch64-unknown-mingw32-ghc
-flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
-"$ghc" "${flags[@]}" -package ghci "$src/Main.hs" -outputdir iserv-build -o iserv.exe
+source "$src/setup.sh"
 printf '%s\n' 'main = putStrLn "running native Windows ARM64 GHC output"' > Plain.hs
 "$ghc" "${flags[@]}" Plain.hs -o plain.exe
 "$PANDOC_WINE" plain.exe
@@ -27,3 +17,47 @@ echo -n 'Pandoc cross compiler evaluated a real IO splice' > document-resource.t
 "$ghc" "${flags[@]}" -v -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
   -fprefer-byte-code -fbyte-code-and-object-code Splice.hs -o splice.exe
 "$PANDOC_WINE" splice.exe | tr -d '\r' | grep -Fx 'Pandoc cross compiler evaluated a real IO splice'
+# Exercise the same upstream file embedding implementation used in Pandoc.
+curl -fsSL --retry 3 https://hackage-content.haskell.org/package/file-embed-0.0.16.0.tar.gz -o file-embed.tar.gz
+echo '5f18672eff936355557cdd163905451205d7ee22742edac313dd27cf42a3f415  file-embed.tar.gz' | sha256sum --check
+tar -xf file-embed.tar.gz
+printf '\000\101\377\015\012' > binary-resource.bin
+cat > ReadBytes.hs <<'HS'
+import qualified Data.ByteString as B
+main :: IO ()
+main = B.readFile "binary-resource.bin" >>= B.writeFile "ordinary-read.bin"
+HS
+"$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy ReadBytes.hs -o read-bytes.exe
+"$PANDOC_WINE" read-bytes.exe
+cmp binary-resource.bin ordinary-read.bin
+cat > Direct.hs <<'HS'
+{-# LANGUAGE TemplateHaskell #-}
+import qualified Data.ByteString as B
+import Control.Monad (unless)
+import Language.Haskell.TH
+import System.IO
+main :: IO ()
+main = print $(do
+  runIO $ do
+    content <- withBinaryFile "binary-resource.bin" ReadMode (\h -> B.hGetContents h >>= pure . B.unpack)
+    unless (content == [0,65,255,13,10]) (fail (show content))
+    hPutStrLn stderr "direct splice verified all bytes"
+  [| 5 :: Int |])
+HS
+"$ghc" "${flags[@]}" -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
+  Direct.hs -o direct.exe
+"$PANDOC_WINE" direct.exe
+cat > Embed.hs <<'HS'
+{-# LANGUAGE TemplateHaskell #-}
+module Main where
+import qualified Data.ByteString as B
+import Data.FileEmbed (embedFile)
+main :: IO ()
+main = B.writeFile "recovered.bin" $(embedFile "binary-resource.bin")
+HS
+"$ghc" "${flags[@]}" -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
+  -fobject-code -ifile-embed-0.0.16.0 \
+  -package template-haskell -package directory -package bytestring -package filepath \
+  -rtsopts -with-rtsopts=--io-manager=win32-legacy Embed.hs -o embed.exe
+"$PANDOC_WINE" embed.exe
+cmp binary-resource.bin recovered.bin

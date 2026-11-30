@@ -2,9 +2,15 @@
 module Main (main) where
 
 import Control.Exception (uninterruptibleMask)
+import Control.Monad (forM_, unless)
+import Foreign.C.Types (CInt(..))
+import qualified Data.Map.Strict as Map
+import GHCi.ObjLink (ShouldRetainCAFs(RetainCAFs), initObjLinker, loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
 import GHCi.Signals (installSignalHandlers)
+import System.Environment (getEnv)
+import qualified Data.Set as Set
 import System.IO (hSetBinaryMode, stdin, stdout)
 
 -- Wine exposes the Linux root as drive Z. Search names such as ws2_32
@@ -15,8 +21,13 @@ targetPath name@('/':_) = "Z:" ++ map slash name
         slash c   = c
 targetPath name = name
 
-mapPath :: Msg -> IO Msg
-mapPath (Msg msg) = pure $ Msg $ case msg of
+mapPath :: Map.Map FilePath [String] -> Set.Set FilePath -> Msg -> IO Msg
+mapPath modules linked (Msg (LoadArchive p))
+  | Set.member p linked = pure (Msg (FreeHValueRefs []))
+  | Just dlls <- Map.lookup p modules = do
+      forM_ dlls $ \dll -> loadDLL dll >>= either fail (const (pure ()))
+      pure (Msg (FreeHValueRefs []))
+mapPath _ _ (Msg msg) = pure $ Msg $ case msg of
   LoadDLL p -> LoadDLL (targetPath p)
   LoadArchive p -> LoadArchive (targetPath p)
   LoadObj p -> LoadObj (targetPath p)
@@ -25,10 +36,19 @@ mapPath (Msg msg) = pure $ Msg $ case msg of
   FindSystemLibrary p -> FindSystemLibrary (targetPath p)
   other -> other
 
+foreign import ccall unsafe "register_arm64_symbols" registerSymbols :: IO CInt
+
 main :: IO ()
 main = do
   hSetBinaryMode stdin True
   hSetBinaryMode stdout True
   installSignalHandlers
+  initObjLinker RetainCAFs
+  registered <- registerSymbols
+  unless (registered /= 0) (fail "Could not register prelinked symbols")
+  manifest <- getEnv "PANDOC_ISERV_ARCHIVES"
+  linked <- Set.fromList . lines <$> readFile (targetPath manifest)
+  imports <- lines <$> readFile (targetPath (manifest ++ ".imports"))
+  let modules = Map.fromListWith (++) [(p, [dll]) | row <- imports, let (p, rest) = break (== '\t') row, '\t':dll <- [rest]]
   pipe <- mkPipeFromHandles stdin stdout
-  uninterruptibleMask $ \restore -> serv False mapPath pipe restore
+  uninterruptibleMask $ \restore -> serv False (mapPath modules linked) pipe restore
