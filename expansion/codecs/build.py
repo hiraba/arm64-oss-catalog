@@ -88,6 +88,9 @@ def build(key, out):
         else:
             command.append("-DCMAKE_OSX_ARCHITECTURES=arm64")
         if key == "flac":
+            if sys.platform == "darwin":
+                # Upstream getopt optionally links Homebrew gettext for error translations.
+                command.append("-DCMAKE_DISABLE_FIND_PACKAGE_Intl=ON")
             command.extend(["-DBUILD_TESTING=OFF", "-DBUILD_CXXLIBS=OFF", "-DBUILD_EXAMPLES=OFF",
                             "-DBUILD_DOCS=OFF", "-DWITH_OGG=ON"])
         elif key == "wavpack":
