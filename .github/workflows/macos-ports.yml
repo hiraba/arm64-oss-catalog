@@ -1,0 +1,28 @@
+name: Apple Silicon port checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install build and runtime libraries
+        run: |
+          test "$(uname -m)" = arm64
+          brew install cmake ninja pkgconf libpng libuv lz4 libdeflate libzip expat sdl2 openssl@3
+      - name: Build and test the nine pinned projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          projects=(audio/ww2ogg image/guetzli compression/maxcso data/xlsxio game-development/binjgb development/wabt audio/rfxgen audio/vgmstream data/xsv)
+          git submodule update --init --depth 1 -- "${projects[@]}"
+          git -C game-development/binjgb submodule update --init --depth 1 third_party/imgui
+          git -C development/wabt submodule update --init --depth 1 third_party/picosha2 third_party/wasm-c-api
+          for project in "${projects[@]}"; do
+            name=${project##*/}
+            echo "::group::$name"
+            ports/build.sh "$project" "$RUNNER_TEMP/mac/$name"
+            python3 ports/check.py "$name" "$RUNNER_TEMP/mac/$name"
+            echo "::endgroup::"
+          done
