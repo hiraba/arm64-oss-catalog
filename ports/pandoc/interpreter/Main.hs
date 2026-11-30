@@ -5,13 +5,15 @@ import Control.Exception (uninterruptibleMask)
 import Control.Monad (forM_, unless)
 import Foreign.C.Types (CInt(..))
 import qualified Data.Map.Strict as Map
+import qualified Data.ByteString as Bytes
+import Data.List (isSuffixOf)
 import GHCi.ObjLink (ShouldRetainCAFs(RetainCAFs), initObjLinker, loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
 import GHCi.Signals (installSignalHandlers)
-import System.Environment (getEnv)
+import System.Environment (getEnv, lookupEnv)
 import qualified Data.Set as Set
-import System.IO (hSetBinaryMode, stdin, stdout)
+import System.IO (hSetBinaryMode, hPutStrLn, stdin, stdout, stderr)
 
 -- Wine exposes the Linux root as drive Z. Search names such as ws2_32
 -- stay unmodified so the regular Windows loader can resolve them.
@@ -40,6 +42,10 @@ foreign import ccall unsafe "register_arm64_symbols" registerSymbols :: IO CInt
 
 main :: IO ()
 main = do
+  testInput <- lookupEnv "PANDOC_ISERV_PROBE"
+  forM_ testInput $ \p -> do
+    bytes <- Bytes.readFile p
+    hPutStrLn stderr ("iserv startup read " ++ show (Bytes.unpack bytes))
   hSetBinaryMode stdin True
   hSetBinaryMode stdout True
   installSignalHandlers
@@ -51,4 +57,10 @@ main = do
   imports <- lines <$> readFile (targetPath (manifest ++ ".imports"))
   let modules = Map.fromListWith (++) [(p, [dll]) | row <- imports, let (p, rest) = break (== '\t') row, '\t':dll <- [rest]]
   pipe <- mkPipeFromHandles stdin stdout
-  uninterruptibleMask $ \restore -> serv False (mapPath modules linked) pipe restore
+  let hook msg = do
+        case (testInput, msg) of
+          (Just _, Msg (LoadArchive p)) | ".a" `isSuffixOf` p ->
+            hPutStrLn stderr ((if Set.member p linked then "prelinked " else "loading ") ++ p)
+          _ -> pure ()
+        mapPath modules linked msg
+  uninterruptibleMask $ \restore -> serv False hook pipe restore

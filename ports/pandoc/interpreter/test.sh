@@ -30,6 +30,24 @@ HS
 "$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy ReadBytes.hs -o read-bytes.exe
 "$PANDOC_WINE" read-bytes.exe
 cmp binary-resource.bin ordinary-read.bin
+export PANDOC_ISERV_PROBE=binary-resource.bin
+cat > Direct.hs <<'HS'
+{-# LANGUAGE TemplateHaskell #-}
+import qualified Data.ByteString as B
+import Control.Monad (unless)
+import Language.Haskell.TH
+import System.IO
+main :: IO ()
+main = print $(do
+  runIO $ do
+    content <- withBinaryFile "binary-resource.bin" ReadMode (\h -> B.hGetContents h >>= pure . B.unpack)
+    unless (content == [0,65,255,13,10]) (fail (show content))
+    hPutStrLn stderr "direct splice verified all bytes"
+  [| 5 :: Int |])
+HS
+"$ghc" "${flags[@]}" -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
+  Direct.hs -o direct.exe
+"$PANDOC_WINE" direct.exe
 cat > Embed.hs <<'HS'
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
