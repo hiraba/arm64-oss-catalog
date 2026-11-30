@@ -66,7 +66,7 @@ jobs:
         if: ${{ !cancelled() && hashFiles('output/build-plan.json') != '' }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 96ef5ac6594f1c93f1eab0387137123c682b15fb
+          ref: 9e92d6f772351c67935c410f03d214426c1f27f1
           path: package-tools
           persist-credentials: false
       - name: Capture actual patched sources and build evidence

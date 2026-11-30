@@ -1,5 +1,6 @@
 """Set or check the Windows ARM64 process UTF-8 code page in Pandoc's manifest."""
 import argparse
+from dataclasses import dataclass
 import ctypes
 from ctypes import wintypes as w
 from hashlib import sha256
@@ -69,6 +70,67 @@ def write_resource(path, data):
     wincheck(finish(update, False))
 
 
+@dataclass(frozen=True)
+class ResourceSection:
+    header: int
+    directory: int
+    rva: int
+    raw_offset: int
+    raw_size: int
+    virtual_size: int
+    directory_size: int
+
+
+def resource_section(stream):
+    """Locate the dedicated .rsrc section of the unsigned Pandoc PE32+ image."""
+    stream.seek(60)
+    pe, = struct.unpack("<I", stream.read(4))
+    stream.seek(pe)
+    if stream.read(6) != b"PE\0\0\x64\xaa":
+        raise ValueError("Expected a native ARM64 PE")
+    sections, = struct.unpack("<H", stream.read(2))
+    stream.seek(pe + 20)
+    optional_size, = struct.unpack("<H", stream.read(2))
+    optional = pe + 24
+    stream.seek(optional)
+    header = stream.read(optional_size)
+    if struct.unpack_from("<H", header)[0] != 0x20b or struct.unpack_from("<I", header, 108)[0] < 5:
+        raise ValueError("Expected a PE32+ optional header with resource and security directories")
+    if struct.unpack_from("<I", header, 64)[0] or any(struct.unpack_from("<II", header, 112 + 8 * 4)):
+        raise ValueError("Expected an unsigned image with the linker's zero checksum")
+    resource_field = 112 + 8 * 2
+    directory_rva, directory_size = struct.unpack_from("<II", header, resource_field)
+    for _ in range(sections):
+        offset = stream.tell()
+        section = stream.read(40)
+        if section[:8] == b".rsrc\0\0\0":
+            virtual_size, rva, raw_size, raw_offset = struct.unpack_from("<IIII", section, 8)
+            if directory_rva != rva or not 0 < directory_size <= virtual_size <= raw_size:
+                raise ValueError("Unexpected resource section layout")
+            return ResourceSection(offset, optional + resource_field, rva, raw_offset,
+                                   raw_size, virtual_size, directory_size)
+    raise ValueError("Missing .rsrc section")
+
+
+def copy_updated_resources(updated, target):
+    # EndUpdateResourceW may discard bytes after the last mapped section,
+    # including COFF symbols. Copy only its resource output to the original layout.
+    with updated.open("rb") as source, target.open("r+b") as dest:
+        old, new = resource_section(dest), resource_section(source)
+        if old.rva != new.rva or old.raw_size != new.raw_size:
+            raise ValueError("Updated resources must fit the original section at its original RVA")
+        source.seek(new.raw_offset)
+        payload = source.read(new.raw_size)
+        if len(payload) != new.raw_size:
+            raise ValueError("Truncated updated resource section")
+        dest.seek(old.raw_offset)
+        dest.write(payload)
+        dest.seek(old.header + 8)
+        dest.write(struct.pack("<I", new.virtual_size))
+        dest.seek(old.directory + 4)
+        dest.write(struct.pack("<I", new.directory_size))
+
+
 def child(node, namespace, name, create=False):
     matches = [n for n in node.childNodes if n.namespaceURI == namespace and n.localName == name]
     if not matches and create:
@@ -122,7 +184,10 @@ def main():
         stage = Path(temp) / path.name
         shutil.copy2(path, stage)
         manifest = activation(stage, True)
-        write_resource(stage, manifest)
+        updated = Path(temp) / "updated-resources.exe"
+        shutil.copy2(stage, updated)
+        write_resource(updated, manifest)
+        copy_updated_resources(updated, stage)
         if resource(stage) != manifest:
             raise ValueError("The serialized Win32 resource differs from the merged manifest")
         activation(stage, False)

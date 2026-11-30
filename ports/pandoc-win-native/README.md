@@ -12,7 +12,7 @@ python ports/pandoc/check-native.py output/pandoc.exe
 
 The test checks the machine type of the executable, converts Japanese Markdown to DOCX and back, and verifies that both a Lua filter and an external ARM64 JSON filter change the document text.
 
-Revision 2 embeds a UTF-8 active code page in the existing Windows application manifest and corrects its ARM64 identity. This lets Lua open filter files such as `変換.lua` on English-language Windows. The final archive is checked with Japanese-named Markdown, DOCX, Lua, and external Python filter files.
+Revision 2 embeds a UTF-8 active code page in the existing Windows application manifest and corrects its ARM64 identity. This lets Lua open filter files such as `変換.lua` on English-language Windows. The manifest update preserves the original COFF symbols, string table and debug sections. The final archive is checked with Japanese-named Markdown, DOCX, Lua, and external Python filter files.
 
 ## 日本語
 
@@ -22,4 +22,4 @@ Windows ARM64上で、meopによるコミュニティ試験配布のGHC 10.1.202
 
 試験では実行ファイルのCPU形式、日本語MarkdownからDOCXへの変換と読み戻し、Luaフィルターと外部ARM64 JSONフィルターによる本文の変更を確認します。
 
-第2版では既存のWindowsアプリケーションマニフェストにUTF-8を指定し、CPU表記をARM64に修正しました。英語設定のWindowsでもLuaが `変換.lua` などの日本語名を開けます。配布ZIPを展開し、日本語名のMarkdown、DOCX、Lua、外部Pythonフィルターで試験します。
+第2版では既存のWindowsアプリケーションマニフェストにUTF-8を指定し、CPU表記をARM64に修正しました。英語設定のWindowsでもLuaが `変換.lua` などの日本語名を開けます。マニフェストの更新時には元のCOFFシンボル表、文字列表、デバッグセクションを保持します。配布ZIPを展開し、日本語名のMarkdown、DOCX、Lua、外部Pythonフィルターで試験します。
