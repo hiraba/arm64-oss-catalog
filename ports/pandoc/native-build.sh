@@ -80,3 +80,5 @@ exe=$("$stage/cabal" list-bin --disable-optimization "${flags[@]}" pandoc-cli:ex
 mkdir -p "$evidence/app"
 cp "$exe" "$evidence/app/pandoc.exe"
 file "$evidence/app/pandoc.exe"
+python3 "$repo/copy-toolchain-dlls.py" "$stage/toolchain/bin/llvm-readobj" \
+  "$evidence/app/pandoc.exe" "$stage/toolchain/aarch64-w64-mingw32/bin"
