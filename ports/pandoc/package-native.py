@@ -458,6 +458,79 @@ def hackage_notices(source, repo, catalog, notices):
                     notices[f"hackage/{pkg}/{p.name}"] = p.read_bytes()
 
 
+BASE_RELEASE_SHA256 = "46e37477b344ef236470485d6eefc40633bc3dca74b733b30cf553847cc3e67d"
+MANIFEST_TOOL = "build/native-builder/utf8-manifest.py"
+POST_LINK_RECORD = "build/post-link.json"
+
+
+def linked_sections(exe):
+    """Hash the pre-existing non-resource sections, including their virtual addresses."""
+    sections = {}
+    with exe.open("rb") as stream:
+        stream.seek(60)
+        pe = struct.unpack("<I", stream.read(4))[0]
+        stream.seek(pe)
+        require(stream.read(6) == b"PE\0\0\x64\xaa", "Expected ARM64 PE for resource update")
+        count = struct.unpack("<H", stream.read(2))[0]
+        stream.seek(pe + 20)
+        optional = struct.unpack("<H", stream.read(2))[0]
+        stream.seek(pe + 24 + optional)
+        headers = [stream.read(40) for _ in range(count)]
+        for hdr in headers:
+            name = hdr[:8].rstrip(b"\0").decode("ascii")
+            virtual_size, address, raw_size, raw = struct.unpack_from("<IIII", hdr, 8)
+            flags = struct.unpack_from("<I", hdr, 36)[0]
+            if name == ".rsrc":
+                continue
+            require(name not in sections, f"Duplicate PE section {name}")
+            stream.seek(raw)
+            remaining, h = raw_size, hashlib.sha256()
+            while remaining:
+                chunk = stream.read(min(1024 * 1024, remaining))
+                require(chunk, f"Truncated PE section {name}")
+                h.update(chunk)
+                remaining -= len(chunk)
+            sections[name] = [address, virtual_size, flags, h.hexdigest()]
+    require(".text" in sections, "Missing Pandoc machine code")
+    return sections
+
+
+def save_post_link(source, catalog, record, before_hash, after, original_sections):
+    result = json.loads(record.read_bytes())
+    require(result.get("operation") == "utf8-manifest" and result.get("input-sha256") == before_hash
+            and result.get("output-sha256") == digest(after) and before_hash != digest(after),
+            "UTF-8 manifest receipt differs from the linked or distributed executable")
+    require(original_sections == linked_sections(after), "The manifest update changed a non-resource PE section")
+    put(record, source / POST_LINK_RECORD)
+    catalog["build-files"][POST_LINK_RECORD] = digest(source / POST_LINK_RECORD)
+    catalog["build-files"][MANIFEST_TOOL] = digest(source / MANIFEST_TOOL)
+    catalog["post-link"] = {"tool": MANIFEST_TOOL, "receipt": POST_LINK_RECORD}
+    catalog["exe-sha256"] = result["output-sha256"]
+
+
+def revise_utf8(archive, tool, output):
+    """Repackage the pinned first release with its original linker outputs and source kit."""
+    require(digest(archive) == BASE_RELEASE_SHA256, "Expected the original pandoc-native-3.14-arm64.1 ZIP")
+    require(not output.exists(), f"Destination exists: {output}")
+    with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(archive) as zipped:
+        root = Path(td)
+        zipped.extractall(root)
+        source, exe = root / "source", root / "bin/pandoc.exe"
+        catalog = json.loads((source / "materials.json").read_bytes())
+        before_hash = digest(exe)
+        require(before_hash == catalog["exe-sha256"], "Prior executable differs from its build receipt")
+        original_sections = linked_sections(exe)
+        put(tool, source / MANIFEST_TOOL)
+        put(HERE / "offline-native-rebuild.py", source / "offline-native-rebuild.py")
+        catalog["build-files"]["offline-native-rebuild.py"] = digest(source / "offline-native-rebuild.py")
+        subprocess.run([sys.executable, source / MANIFEST_TOOL, "apply", exe], check=True)
+        subprocess.run([sys.executable, source / MANIFEST_TOOL, "check", exe], check=True)
+        save_post_link(source, catalog, exe.parent / "post-link.json", before_hash, exe, original_sections)
+        catalog["original-distribution-sha256"] = BASE_RELEASE_SHA256
+        (source / "materials.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+        bundle(root, output)
+
+
 def inspect_sources(root, plan, private, notices):
     source = root / "source"
     repo, local, boot = sources(plan)
@@ -475,6 +548,15 @@ def inspect_sources(root, plan, private, notices):
                 "Native rebuild requires the producing Cabal version and original build options")
     files = catalog.get("build-files", {})
     require(files and catalog["offline-rebuild"] in files, "Pin the offline recipe and build inputs in build-files")
+    if "post-link" in catalog:
+        rule = catalog["post-link"]
+        require(rule == {"tool": MANIFEST_TOOL, "receipt": POST_LINK_RECORD}
+                and MANIFEST_TOOL in files and POST_LINK_RECORD in files, "Missing UTF-8 post-link inputs")
+        change = json.loads((source / POST_LINK_RECORD).read_bytes())
+        require(change.get("operation") == "utf8-manifest" and
+                re.fullmatch(r"[0-9a-f]{64}", change.get("input-sha256", "")) and
+                change.get("output-sha256") == catalog["exe-sha256"] != change["input-sha256"],
+                "Invalid post-link executable hashes")
     for name, expected in files.items():
         require(digest(source / rel(name)) == expected, f"Changed build input {name}")
     roots = {catalog["local-roots"][pkg] for pkg in local}
@@ -547,7 +629,7 @@ def inspect_sources(root, plan, private, notices):
     return len(repo), len(local), len(boot)
 
 
-def document_check(exe):
+def document_check(exe, utf8_paths=False):
     require(os.name == "nt" and platform.machine().lower() in ("arm64", "aarch64"),
             "Release acceptance requires native Windows ARM64 Python")
     env = os.environ.copy()
@@ -563,6 +645,19 @@ def document_check(exe):
         (work / "input.md").write_text("# NativeMark\n", encoding="utf-8")
         run("input.md", "-o", "roundtrip.docx")
         require("NativeMark" in run("roundtrip.docx", "-t", "gfm"), "DOCX conversion failed")
+        if utf8_paths:
+            folder = work / "資料 フォルダー"
+            folder.mkdir()
+            lua = folder / "変換.lua"
+            (work / "設定用.txt").write_text("日本語名成功", encoding="utf-8")
+            lua.write_text(
+                'function Str(s) if s.text == "NativeMark" then '
+                'local f = assert(io.open("設定用.txt", "rb")); s.text = f:read("*a"); f:close(); return s end end',
+                encoding="utf-8")
+            run("input.md", "--lua-filter", lua.relative_to(work), "-t", "plain", "-o", "変換結果.txt")
+            require((work / "変換結果.txt").read_text(encoding="utf-8").strip() == "日本語名成功",
+                    "Japanese Lua filter path or Lua file I/O failed")
+            print("PASS: Japanese Lua filename, directory, input data and output filename")
         (work / "filter.py").write_text(
             "import json, sys\nd=json.load(sys.stdin)\n"
             "d['blocks'][0]['c'][2][0]['c']='FilterRan'\njson.dump(d,sys.stdout)\n", encoding="utf-8")
@@ -607,7 +702,7 @@ def rebuild(root, output):
             for name, path in private.items():
                 if path.parent != exe.parent:
                     put(path, exe.parent / name)
-            document_check(exe)
+            document_check(exe, "post-link" in json.loads((kit / "materials.json").read_bytes()))
         exe.rename(output)
     print("Rebuilt a Windows ARM64 executable. Use pack/check on Windows for release acceptance.")
 
@@ -622,7 +717,7 @@ def bundle(root, output):
         put(exe, stage / "bin/pandoc.exe")
         for name, path in private.items():
             put(path, stage / "bin" / name)
-        document_check(stage / "bin/pandoc.exe")
+        document_check(stage / "bin/pandoc.exe", "post-link" in json.loads((root / "source/materials.json").read_bytes()))
         for name, data in notices.items():
             path = stage / "licenses" / rel(name)
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -674,7 +769,7 @@ def verify_archive(archive):
         inspect_sources(root, plan, private, notices)
         for name, data in notices.items():
             require((root / "licenses" / rel(name)).read_bytes() == data, "License mismatch: " + name)
-        document_check(exe)
+        document_check(exe, "post-link" in manifest)
     print("PASS: native Windows ARM64 Pandoc 3.14, DOCX, external filter, sources, notices and ZIP integrity")
 
 
@@ -693,11 +788,16 @@ def main():
             cmd.add_argument("--download", action="store_true")
         if action in ("pack", "unpack-hackage", "rebuild"):
             cmd.add_argument("output", type=Path)
+    revise = sub.add_parser("revise-utf8")
+    for name in ("archive", "manifest_tool", "output"):
+        revise.add_argument(name, type=Path)
     sub.add_parser("check").add_argument("archive", type=Path)
     sub.add_parser("tree-sha256").add_argument("directory", type=Path)
     args = parser.parse_args()
     try:
-        if args.action == "tree-sha256":
+        if args.action == "revise-utf8":
+            revise_utf8(args.archive.resolve(), args.manifest_tool.resolve(), args.output.resolve())
+        elif args.action == "tree-sha256":
             print(tree_digest(args.directory))
         elif args.action == "collect-hackage":
             collect(args.evidence.resolve(), args.cache.resolve())
