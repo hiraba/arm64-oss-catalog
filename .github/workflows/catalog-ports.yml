@@ -1,0 +1,60 @@
+name: Native ARM64 ports
+on:
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: JSON array of pinned project paths
+        default: '["audio/ww2ogg","image/guetzli","compression/maxcso","data/xlsxio","game-development/binjgb","development/wabt","audio/rfxgen","audio/vgmstream","data/xsv"]'
+        required: true
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-11-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(inputs.projects) }}
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - shell: bash
+        run: |
+          git submodule update --init --depth 1 -- "$PROJECT"
+          case "$PROJECT" in
+            game-development/binjgb) git -C "$PROJECT" submodule update --init --depth 1 third_party/imgui ;;
+            development/wabt) git -C "$PROJECT" submodule update --init --depth 1 third_party/picosha2 third_party/wasm-c-api ;;
+          esac
+          echo "NAME=${PROJECT##*/}" >> "$GITHUB_ENV"
+      - if: matrix.project != 'data/xsv'
+        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
+        with:
+          msystem: CLANGARM64
+          update: true
+          install: git
+          pacboy: clang:p cmake:p ninja:p pkgconf:p libpng:p libuv:p libdeflate:p lz4:p libzip:p expat:p sdl2-compat:p
+      - if: matrix.project != 'data/xsv'
+        shell: msys2 {0}
+        run: ports/build.sh "$PROJECT" package
+      - if: matrix.project == 'data/xsv'
+        shell: bash
+        run: |
+          rustup target add aarch64-pc-windows-msvc
+          ports/build.sh "$PROJECT" package
+      - if: matrix.project != 'data/xsv'
+        shell: msys2 {0}
+        run: |
+          for binary in $(find package -name '*.exe'); do
+            ldd "$binary" | awk '/=> \/clangarm64\// {print $3}' | while read -r dll; do cp -n "$dll" "$(dirname "$binary")/"; done
+          done
+      - name: Exercise built programs in a clean Windows shell
+        shell: pwsh
+        run: |
+          if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'Arm64') { throw 'Expected ARM64 host' }
+          python ports/check.py "$env:NAME" package
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.NAME }}-windows-arm64
+          path: package/
+          if-no-files-found: error
