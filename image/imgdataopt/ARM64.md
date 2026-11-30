@@ -29,7 +29,7 @@ Windows上ではソースディレクトリから `python tests/verify.py dist/w
 ## 検証と配布
 
 - Apple Silicon実機で上流のPNGテスト40件が成功。さらに40枚をPNGへ再変換し、すべて公式Intel版の出力とSHA-256が一致した。
-- Windows版はARM64のPEコンソール実行ファイルとして生成。Windows ARM64で配布ZIP内のexeを実行するCIを同梱した。ローカル検証時点ではWindows上での結果は未確認。
+- Windows 11 ARM64のGitHubランナーで配布ZIP内のexeを実行し、40画像の結果が公式Intel版と一致した。日本語・絵文字を含むファイル名の往復変換も成功した。[両OSのテスト実行記録](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46434330342)
 - `scripts/package.sh` はGitのHEADから両OSのZIP、対応するソース、ライセンス、検証用チェックサムを作成する。再ビルドには各ZIP内の `source.tar.gz` を使える。macOS版はアドホック署名、Windows版は未署名。
 
 [元になったソースとライセンス](NOTICE.md)
