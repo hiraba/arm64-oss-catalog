@@ -95,7 +95,12 @@ def main():
         patched.append(package)
     serialise = "serialise-0.2.6.1"
     run(cabal, "get", serialise, cwd=work)
-    run("git", "apply", "--whitespace=nowarn", HERE / "serialise-ghc10.patch", cwd=work / serialise)
+    # Git for Windows may check out the catalog patch with CRLF; Cabal extracts the source with LF.
+    serialise_patch = work / "serialise.patch"
+    serialise_patch.write_bytes((HERE / "serialise-ghc10.patch").read_bytes().replace(b"\r\n", b"\n"))
+    serialise_file = work / serialise / "src/Codec/Serialise/Class.hs"
+    serialise_file.write_bytes(serialise_file.read_bytes().replace(b"\r\n", b"\n"))
+    run("git", "-c", "core.autocrlf=false", "apply", "--whitespace=nowarn", serialise_patch, cwd=work / serialise)
     patched.append(serialise)
     project = """index-state: 2026-11-29T00:00:00Z
 packages: ../hsc2hs {packages}
