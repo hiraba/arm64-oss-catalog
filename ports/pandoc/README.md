@@ -4,7 +4,7 @@
 
 ## Native Windows executable
 
-Extract the [native Windows ARM64 release](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.1) and run `.\bin\pandoc.exe notes.md -o notes.docx` in PowerShell. The build includes Lua and Pandoc server support. Windows ARM64 tests converted Japanese documents and ran a Lua filter followed by an external JSON filter. [Build from source](../pandoc-win-native/) · [Windows test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46474935235/job/142046434768)
+Extract the [native Windows ARM64 release](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) and run `.\bin\pandoc.exe notes.md -o notes.docx` in PowerShell. The build includes Lua and Pandoc server support. Windows ARM64 tests converted Japanese documents and ran a Lua filter followed by an external JSON filter. [Build from source](../pandoc-win-native/) · [Windows test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46474935235/job/142046434768)
 
 ## WASI edition
 
@@ -35,7 +35,7 @@ On Windows ARM64, a separate program called the target GHC runtime linker direct
 
 ### Windows ARM64ネイティブ版
 
-[ネイティブ版ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.1)を展開し、PowerShellで `.\bin\pandoc.exe notes.md -o notes.docx` を実行できます。LuaとPandocのサーバー機能を含みます。Windows ARM64で日本語DOCXの書き出しと再読み込み、Luaと外部JSONフィルターを続けて実行する試験に合格しました。[ビルド手順](../pandoc-win-native/#日本語) · [Windowsの試験ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46474935235/job/142046434768)
+[ネイティブ版ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2)を展開し、PowerShellで `.\bin\pandoc.exe notes.md -o notes.docx` を実行できます。LuaとPandocのサーバー機能を含みます。Windows ARM64で日本語DOCXの書き出しと再読み込み、Luaと外部JSONフィルターを続けて実行する試験に合格しました。[ビルド手順](../pandoc-win-native/#日本語) · [Windowsの試験ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46474935235/job/142046434768)
 
 ### WASI版
 

@@ -4,7 +4,7 @@ on:
     inputs:
       tag:
         description: Pandoc native Windows ARM64 release tag
-        default: pandoc-native-3.14-arm64.1
+        default: pandoc-native-3.14-arm64.2
         required: true
   release:
     types: [published]
