@@ -2,7 +2,7 @@
 
 [日本語](#日本語)
 
-Each binary download is named for the project, upstream version and platform. Extract the archive before running a tool. Some tools install their commands in `bin/`. Each project has a matching source archive with the port recipes and notices. On macOS, install the Homebrew runtime libraries listed in `BUILD-INFO.txt`. Windows packages include the required DLLs for the core builds. The nine public archives were downloaded again and exercised on Apple Silicon and Windows ARM64. [Release files and hashes](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows download test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46446373201/job/141944787694) · [Optional vgmstream codecs](vgmstream/)
+Each binary download is named for the project, upstream version and platform. Extract the archive before running a tool. Some tools install their commands in `bin/`. Each project has a matching source archive with the port recipes and notices. On macOS, install the Homebrew runtime libraries listed in `BUILD-INFO.txt`. Windows packages include the required DLLs for the core builds. The nine public archives were downloaded again and exercised on Apple Silicon and Windows ARM64. [Release files and hashes](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [macOS and Windows download tests](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46447592175) · [Optional vgmstream codecs](vgmstream/)
 
 | Tool | Operation checked on native ARM64 |
 | --- | --- |
@@ -36,7 +36,7 @@ The ww2ogg fixture contains a generated 330 Hz tone encoded with libvorbis, wrap
 
 ## 日本語
 
-配布ファイル名にはプロジェクト、上流のバージョン、対象OSが入っています。展開してから実行してください。一部のツールは `bin/` 以下にあります。各ツールに移植手順とライセンスを含む対応ソースを添付しています。Macでは各アーカイブの `BUILD-INFO.txt` に記載のHomebrewライブラリを導入してください。Windowsの基本版には実行に必要なDLLが付属します。公開後の配布物9件はApple SiliconとWindows ARM64で再ダウンロードし、展開後の機能試験に合格しました。[配布物とハッシュ値](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windowsでのダウンロード後試験](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46446373201/job/141944787694) · [vgmstream追加コーデック](vgmstream/#日本語)
+配布ファイル名にはプロジェクト、上流のバージョン、対象OSが入っています。展開してから実行してください。一部のツールは `bin/` 以下にあります。各ツールに移植手順とライセンスを含む対応ソースを添付しています。Macでは各アーカイブの `BUILD-INFO.txt` に記載のHomebrewライブラリを導入してください。Windowsの基本版には実行に必要なDLLが付属します。公開後の配布物9件はApple SiliconとWindows ARM64で再ダウンロードし、展開後の機能試験に合格しました。[配布物とハッシュ値](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [両OSでのダウンロード後試験](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46447592175) · [vgmstream追加コーデック](vgmstream/#日本語)
 
 | ツール | ARM64上の動作試験 |
 | --- | --- |
