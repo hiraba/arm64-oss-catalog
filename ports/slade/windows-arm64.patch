@@ -1,0 +1,81 @@
+--- a/msvc/SLADE.manifest
++++ b/msvc/SLADE.manifest
+@@ -25,7 +25,7 @@
+   <assemblyIdentity type="win32"
+                     name="SampleCode.GetWindowsVersionInfo"
+                     version="1.0.0.0"
+-                    processorArchitecture="x86"
++                    processorArchitecture="*"
+                     publicKeyToken="0000000000000000"
+   />
+   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">  
+--- a/src/Application/App.h
++++ b/src/Application/App.h
+@@ -72,7 +72,7 @@
+ 	};
+ 	Platform      platform();
+ 	const string& iconFile();
+-	bool          isWin64Build();
++	const char*   windowsArchitecture();
+ 	string        osDescription();
+ 
+ 	std::thread::id mainThreadId();
+--- a/src/Application/App.cpp
++++ b/src/Application/App.cpp
+@@ -949,14 +949,16 @@
+ }
+ 
+ // -----------------------------------------------------------------------------
+-// Returns true if this is a 64-bit Windows build
+-// -----------------------------------------------------------------------------
+-bool app::isWin64Build()
+-{
+-#if defined(_WIN64)
+-	return true;
++// Returns the compiled Windows architecture for logs and diagnostic displays
++// -----------------------------------------------------------------------------
++const char* app::windowsArchitecture()
++{
++#if defined(_M_ARM64) || defined(__aarch64__)
++	return "ARM64";
++#elif defined(_WIN64)
++	return "x64";
+ #else
+-	return false;
++	return "x86";
+ #endif
+ }
+ 
+--- a/src/UI/Dialogs/CrashReportDialog.cpp
++++ b/src/UI/Dialogs/CrashReportDialog.cpp
+@@ -310,7 +310,7 @@
+ 	else
+ 		trace_ = fmt::format("Version: {} ({})", app::version().toString(), global::sc_rev);
+ 	if (app::platform() == app::Platform::Windows)
+-		trace_ += fmt::format(" ({})\n", app::isWin64Build() ? "x64" : "x86");
++		trace_ += fmt::format(" ({})\n", app::windowsArchitecture());
+ 	else
+ 		trace_ += "\n";
+ 	auto current_action = SAction::current();
+--- a/src/UI/Dialogs/AboutDialog.cpp
++++ b/src/UI/Dialogs/AboutDialog.cpp
+@@ -222,7 +222,7 @@
+ 	gb_sizer->Add(header_label("Build Information"), { row++, 0 }, { 1, 2 }, wxALIGN_CENTER_VERTICAL);
+ 	add_row("Build Date", __DATE__, row);
+ 	if (app::platform() == app::Platform::Windows)
+-		add_row("Architecture", app::isWin64Build() ? "x64" : "x86 (32bit)", row);
++		add_row("Architecture", app::windowsArchitecture(), row);
+ 	add_row("wxWidgets Version", fmt::format("v{}.{}.{}", wxMAJOR_VERSION, wxMINOR_VERSION, wxRELEASE_NUMBER), row);
+ 	add_row("SFML Version", fmt::format("v{}.{}.{}", SFML_VERSION_MAJOR, SFML_VERSION_MINOR, SFML_VERSION_PATCH), row);
+ #ifndef NO_LUA
+--- a/src/General/Log.cpp
++++ b/src/General/Log.cpp
+@@ -114,7 +114,7 @@
+ 	if (!global::sc_rev.empty())
+ 		info(fmt::format("Git Revision {}", global::sc_rev));
+ 	if (app::platform() == app::Platform::Windows)
+-		info(fmt::format("{} Windows Build", app::isWin64Build() ? "64bit" : "32bit"));
++		info(fmt::format("{} Windows Build", app::windowsArchitecture()));
+ 	info(fmt::format("Written by Simon Judd, 2008-{:%Y}", *tm));
+ #ifdef SFML_VERSION_MAJOR
+ 	info(

@@ -8,8 +8,11 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Fetch pinned editor source
-        run: git submodule update --init --depth 1 game-development/SLADE
+      - name: Fetch and adapt the pinned editor source
+        run: |
+          git submodule update --init --depth 1 game-development/SLADE
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git -C game-development/SLADE apply ../../ports/slade/windows-arm64.patch
       - name: Configure ARM64 editor and dependencies
         working-directory: game-development/SLADE
         shell: pwsh
@@ -17,25 +20,41 @@ jobs:
           $root = $env:VCPKG_INSTALLATION_ROOT
           if (!(Test-Path "$root/scripts/buildsystems/vcpkg.cmake")) { throw 'Missing vcpkg' }
           git -C $root fetch origin 23b8a8e7409c2d6346114a88e834165bde79a51c
-          cmake -S . -B build -G "Visual Studio 18 2026" -A ARM64 "-DCMAKE_TOOLCHAIN_FILE=$root/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=arm64-windows-static -DBUILD_WX=ON -DGIT_DESCRIPTION=3.3.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake -S . -B build -G "Visual Studio 18 2026" -A ARM64 "-DCMAKE_TOOLCHAIN_FILE=$root/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=arm64-windows-static "-DVCPKG_OVERLAY_TRIPLETS=$env:GITHUB_WORKSPACE/ports/slade/triplets" -DBUILD_WX=ON -DGIT_DESCRIPTION=3.3.2-arm64
       - name: Compile
         working-directory: game-development/SLADE
         run: cmake --build build --config Release --parallel 4
-      - name: Check executable and resource archive
+      - name: Package executable, resources, notices and source
         shell: pwsh
         run: |
-          $exe = Get-ChildItem game-development/SLADE/dist -Filter SLADE.exe -Recurse | Select-Object -First 1
-          $pk3 = Get-ChildItem game-development/SLADE -Filter slade.pk3 -Recurse | Select-Object -First 1
-          if (!$exe -or !$pk3) { throw 'Incomplete editor build' }
+          $src = Resolve-Path game-development/SLADE
+          $exe = Get-Item "$src/dist/Release/SLADE.exe"
           $pe = [IO.File]::ReadAllBytes($exe.FullName)
           if ([BitConverter]::ToUInt16($pe, [BitConverter]::ToInt32($pe, 60) + 4) -ne 0xaa64) { throw 'Expected ARM64' }
-          New-Item -ItemType Directory -Path package
-          Copy-Item $exe.FullName, $pk3.FullName, game-development/SLADE/LICENSE -Destination package
-          $p = Start-Process package/SLADE.exe -WorkingDirectory package -PassThru
-          Start-Sleep 10
-          if ($p.HasExited) { throw "Editor exited during startup ($($p.ExitCode))" }
-          Stop-Process -Id $p.Id
+          New-Item -ItemType Directory -Path package, package/notices | Out-Null
+          Copy-Item $exe.FullName, "$src/dist/slade.pk3", "$src/LICENSE" -Destination package
+          Copy-Item ports/slade/README.md -Destination package
+          foreach ($notice in (Get-ChildItem "$src/build/vcpkg_installed/arm64-windows-static/share/*/copyright")) {
+            Copy-Item $notice.FullName ("package/notices/" + $notice.Directory.Name + ".txt")
+          }
+          foreach ($dep in @("wxwidgets","json","lua","md4c")) {
+            $dir = "$src/build/_deps/$dep-src"
+            $licenses = @(Get-ChildItem $dir -File | Where-Object Name -Match '^(LICEN[CS]E|COPYING|COPYRIGHT)(\.|$)')
+            if ($dep -eq "wxwidgets") { $licenses += Get-Item "$dir/docs/licence.txt" }
+            foreach ($file in $licenses) { Copy-Item $file.FullName ("package/notices/$dep-" + $file.Name) }
+          }
+          git -C $src archive HEAD --format=zip "-o=$env:GITHUB_WORKSPACE/package/SLADE-3.3.2-source.zip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Copy-Item ports/slade/windows-arm64.patch -Destination package
+      - name: Open a generated PWAD on Windows ARM64
+        shell: pwsh
+        run: |
+          if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'Arm64') { throw 'Expected ARM64 OS' }
+          Copy-Item package "$env:RUNNER_TEMP/slade-smoke" -Recurse
+          python ports/slade/archive-smoke.py "$env:RUNNER_TEMP/slade-smoke/SLADE.exe"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: SLADE-3.3.2-windows-arm64
           path: package/
+          if-no-files-found: error
