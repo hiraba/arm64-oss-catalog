@@ -19,7 +19,7 @@ export PANDOC_ISERV_ARCHIVES="$stage/test/prelinked.txt"
 python3 "$src/import-libraries.py" "$stage/toolchain/aarch64-w64-mingw32/lib" "$PANDOC_ISERV_ARCHIVES.imports"
 cp "$stage"/toolchain/aarch64-w64-mingw32/bin/*.dll "$stage/test/"
 static=()
-for package in template-haskell ghc-boot-th ghc-internal ghc-prim ghc-bignum base; do
+for package in template-haskell ghc-boot-th ghc-internal ghc-prim ghc-bignum base Win32 array bytestring deepseq directory filepath os-string time; do
   archive=$(find "$stage/install" -type f -name "libHS${package}-[0-9]*.a" | grep -Ev '(_p|_debug|_thr)\.a$' | head -1)
   test -n "$archive"
   static+=("$archive")
@@ -33,5 +33,5 @@ python3 "$src/export-closures.py" "$NM" "$stage/test/iserv.def" "${static[@]}"
 options=("-optl$stage/test/iserv.def" "-optl-Wl,--whole-archive")
 for archive in "${static[@]}"; do options+=("-optl$archive"); done
 options+=("-optl-Wl,--no-whole-archive")
-"$ghc" "${flags[@]}" -package ghci -package containers -package template-haskell \
+"$ghc" "${flags[@]}" -package ghci -package containers -package template-haskell -package directory -package filepath -package bytestring -package Win32 \
   "${options[@]}" "$src/Main.hs" -outputdir iserv-build -o iserv.exe

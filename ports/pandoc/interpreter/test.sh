@@ -17,3 +17,22 @@ echo -n 'Pandoc cross compiler evaluated a real IO splice' > document-resource.t
 "$ghc" "${flags[@]}" -v -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
   -fprefer-byte-code -fbyte-code-and-object-code Splice.hs -o splice.exe
 "$PANDOC_WINE" splice.exe | tr -d '\r' | grep -Fx 'Pandoc cross compiler evaluated a real IO splice'
+# Exercise the same upstream file embedding implementation used in Pandoc.
+curl -fsSL --retry 3 https://hackage-content.haskell.org/package/file-embed-0.0.16.0.tar.gz -o file-embed.tar.gz
+echo '5f18672eff936355557cdd163905451205d7ee22742edac313dd27cf42a3f415  file-embed.tar.gz' | sha256sum --check
+tar -xf file-embed.tar.gz
+printf '\000\101\377\015\012' > binary-resource.bin
+cat > Embed.hs <<'HS'
+{-# LANGUAGE TemplateHaskell #-}
+module Main where
+import qualified Data.ByteString as B
+import Data.FileEmbed (embedFile)
+main :: IO ()
+main = B.writeFile "recovered.bin" $(embedFile "binary-resource.bin")
+HS
+"$ghc" "${flags[@]}" -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
+  -fprefer-byte-code -fbyte-code-and-object-code -ifile-embed-0.0.16.0 \
+  -package template-haskell -package directory -package bytestring -package filepath \
+  Embed.hs -o embed.exe
+"$PANDOC_WINE" embed.exe
+cmp binary-resource.bin recovered.bin
