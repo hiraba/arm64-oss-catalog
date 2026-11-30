@@ -33,6 +33,8 @@ jobs:
           exit $LASTEXITCODE
       - name: Test Markdown, DOCX, Lua and JSON filters
         run: python ports/pandoc-win-native/check.py output/pandoc.exe C:\p\ghc\mingw\bin\clang.exe
+      - name: Exercise Japanese filenames in both filter engines
+        run: python ports/pandoc/check-native.py output/pandoc.exe
       - name: Save compiled dependencies for subsequent builds
         if: always()
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
@@ -64,7 +66,7 @@ jobs:
         if: ${{ !cancelled() && hashFiles('output/build-plan.json') != '' }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: f17302656b12f878b26a4c4a6bc08067261c77d1
+          ref: 96ef5ac6594f1c93f1eab0387137123c682b15fb
           path: package-tools
           persist-credentials: false
       - name: Capture actual patched sources and build evidence

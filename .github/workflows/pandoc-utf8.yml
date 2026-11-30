@@ -14,18 +14,41 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Download the verified prior release and apply the UTF-8 manifest
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 96ef5ac6594f1c93f1eab0387137123c682b15fb
+          path: package-tools
+          persist-credentials: false
+      - name: Verify the English Windows host locale
+        shell: pwsh
+        run: |
+          Get-Culture | Format-List Name
+          Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public class Locale { [DllImport("kernel32")] public static extern uint GetACP(); }'
+          $acp = [Locale]::GetACP()
+          Write-Output "Host process GetACP = $acp"
+          Get-ItemPropertyValue HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage ACP
+      - name: Download the verified prior release
         shell: pwsh
         run: |
           curl.exe -fLsS --retry 3 -o prior.zip https://github.com/hiraba/arm64-oss-catalog/releases/download/pandoc-native-3.14-arm64.1/pandoc-3.14-windows-arm64.zip
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((Get-FileHash prior.zip).Hash -ne '46e37477b344ef236470485d6eefc40633bc3dca74b733b30cf553847cc3e67d') { throw 'Prior package SHA-256 mismatch' }
-          tar -xf prior.zip bin/pandoc.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python ports/pandoc-win-native/utf8-manifest.py apply bin/pandoc.exe
-      - name: Test the process manifest and run both Unicode filters
+      - name: Build and test the revised distribution with its corresponding source
+        run: python -u package-tools/ports/pandoc/package-native.py revise-utf8 prior.zip ports/pandoc-win-native/utf8-manifest.py pandoc-3.14-windows-arm64.zip
+      - name: Exercise Japanese filenames in the final archive
         shell: pwsh
         run: |
+          tar -xf pandoc-3.14-windows-arm64.zip bin/pandoc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python ports/pandoc-win-native/utf8-manifest.py check bin/pandoc.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python ports/pandoc/check-native.py bin/pandoc.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-FileHash pandoc-3.14-windows-arm64.zip, bin/pandoc.exe | Format-List Path,Hash
+      - name: Upload verified release ZIP
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-pandoc-utf8-zip
+          path: pandoc-3.14-windows-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
