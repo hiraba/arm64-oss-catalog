@@ -1,0 +1,70 @@
+name: Check next candidates on Windows ARM64
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.project }}
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [flips, asar, superfamiconv]
+    env:
+      PROJECT: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Check ARM64 host and fetch pinned source
+        shell: pwsh
+        run: |
+          if ([Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'Arm64') {
+            throw 'Expected a native Windows ARM64 runner'
+          }
+          python next/checkout.py $env:PROJECT "work/$env:PROJECT"
+
+      - name: Install ARM64 Clang and GNU Make
+        if: matrix.project == 'flips'
+        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
+        with:
+          msystem: CLANGARM64
+          update: true
+          install: git make mingw-w64-clang-aarch64-clang
+
+      - name: Build Floating IPS CLI
+        if: matrix.project == 'flips'
+        shell: msys2 {0}
+        run: make -C work/flips TARGET=cli COMMIT_COUNT=198 CXX=clang++ CFLAGS=-O2 LFLAGS=-static
+
+      - name: Verify IPS and BPS round trips
+        if: matrix.project == 'flips'
+        run: python next/check.py flips work/flips/flips.exe
+
+      - name: Build the Asar assembler with MSVC
+        if: matrix.project == 'asar'
+        run: |
+          cmake -S work/asar/src -B work/asar-build -A ARM64
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build work/asar-build --config Release --target asar-standalone --parallel 4
+
+      - name: Verify assembled ROM
+        if: matrix.project == 'asar'
+        run: python next/check.py asar work/asar-build/asar/bin/Release/asar.exe
+
+      - name: Build and test SuperFamiconv with its lockfile
+        if: matrix.project == 'superfamiconv'
+        working-directory: work/superfamiconv
+        run: |
+          rustup toolchain install stable-aarch64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo +stable-aarch64-pc-windows-msvc test --release --locked
+
+      - name: Verify converted tile graphics
+        if: matrix.project == 'superfamiconv'
+        run: python next/check.py superfamiconv work/superfamiconv/target/release/superfamiconv.exe --source work/superfamiconv
