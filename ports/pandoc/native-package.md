@@ -43,6 +43,18 @@ For the direct Windows GHC build, copy the supplied `offline-native-rebuild.py` 
 
 Archive checks verify the submitted source manifest and declared source members. Only an actual successful rebuild verifies that the supplied toolchain and recipe can reproduce a working executable.
 
+### Capture a producing Windows runner
+
+The direct Windows builder retains its working source trees, package cache and original archives under `C:\p`. Run these steps after its Cabal command. The capture reads the actual local packages from the build plan, including every patched sibling directory, records source tree hashes, copies the builder and its patch files, and hashes its executable and linker outputs. A run stopped before the executable was built can still capture its inputs. The completion and packaging steps require the executable.
+
+```powershell
+python package-tools/ports/pandoc/capture-native.py capture C:\p output ports/pandoc-win-native evidence --log native-build.log
+python package-tools/ports/pandoc/capture-native.py complete C:\p evidence
+python package-tools/ports/pandoc/package-native.py pack evidence pandoc-3.14-windows-arm64.zip
+```
+
+Archive the capture before completing it so a source mirror outage can be recovered independently of the build. `complete` fills any unused solver tarballs missing from the Cabal cache using their planned hashes, then verifies the exact Cabal revisions, native library source archives and DLL closure. The archived offline rebuild uses the producing GHC, Cabal, original package flags and local patches.
+
 ### Native GHC libraries and runtime sources
 
 For the native Windows GHC 10.1.20261114 build, use the successful build's plan and the original bindist package database. The command selects pre-existing libraries by following Cabal library edges from `pandoc-cli:exe:pandoc`. It also handles packages that record a separate custom setup component. Other components of the solver plan stay available for the offline build. The selection records their IDs separately. The compiler, Cabal, Haddock and build-tool executables are toolchain prerequisites.
@@ -82,3 +94,5 @@ Windows直接ビルドでは、付属の `offline-native-rebuild.py` を `source
 GHC本体は配布元の複合コミットに対応するソースアーカイブを使います。サブモジュールは公開された基準コミットのgitlinkと配布者の変更説明に基づいて固定し、27アーカイブのコミットを個別に照合しました。配布テストに含まれるarrayとstmの43ファイルは固定ソースと完全に一致しています。配布コンパイラ付属のHaddockに表示されるソースと固定ソースを照合し、26サブモジュール・658のHaskellモジュールで改行・両端空白を正規化した全文が一致しました。残るCライブラリlibffi-clibでは、同梱AArch64ヘッダーがバイト単位で一致しました。これらは基準コミットから特定したgitlinkを裏づける照合結果です。
 
 追加のランタイム資料には、固定版MinGW-w64とLLVMのcompiler-rt、libc++、libc++abi、libunwindの対応ソースを含みます。各オブジェクトの実際の採用状況は、成功したビルドで取得した `pandoc-link.map` で確認してください。MinGWのmapはオブジェクト名を表示し、所属アーカイブを省略することがあります。最終リンクで `-optl-Wl,--verbose` を併用し、そのリンクだけのログで `collect-link output --log final-link.log` を実行するとアーカイブとメンバーの組も記録できます。生成した `pandoc-link-inputs.json` のハッシュは `link-inputs-sha256` に記録します。mapをEXEとともに入力し、`materials.json` の `link-map-sha256` にSHA-256を記録します。mapに他のネイティブライブラリが現れた場合は、そのソースと著作権表示を `components` に登録してください。
+
+Windowsの直接ビルドを取得するには、上の `capture` で実ランナーの `C:\p`、ビルド出力、ビルドスクリプト、ログを渡します。各ローカル依存の実際の修正後ソースと設定、元資料を記録します。生成したevidenceを保存し、`complete` で固定ソースとライセンスを収集してから `pack` でWindows上の配布ZIPを検証します。ビルド失敗時にも調査用のローカルソースを取り出せます。

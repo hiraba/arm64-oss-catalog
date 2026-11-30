@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -27,13 +28,24 @@ def main(kit, packages, output):
     # Imported project paths resolve against the captured Pandoc tree, including sibling packages.
     lines = ["import: cabal.project"]
     if (project / "cabal.project.local").exists():
-        lines.append("import: cabal.project.local")
+        original = (project / "cabal.project.local").read_text(encoding="utf-8")
+        # The original map path refers to the builder's work directory; use a fresh path here.
+        replacement = "-optl-Wl,-Map," + (output.parent / "pandoc-link.map").as_posix()
+        original = re.sub(r'-optl-Wl,-Map,[^"\r\n]+?(?=["\r\n])', lambda _: replacement, original)
+        (project / "release-native.local").write_text(original, encoding="utf-8")
+        lines.append("import: release-native.local")
     lines.extend(["active-repositories: :none", "packages:"])
     # The producer can have several in-tree Cabal components. List directories only once.
     dirs = {kit / p for p in receipt["local"].values()}
     dirs.update(p for p in packages.iterdir() if p.is_dir())
     for path in sorted(dirs):
         lines.append("  " + json.dumps(path.as_posix(), ensure_ascii=False))
+    # Local Hackage tarballs are pinned by version and Cabal revision. Reuse the
+    # producing solver's automatic and manual flag choices as well.
+    for name, flags in receipt.get("native-package-flags", {}).items():
+        if flags:
+            lines.extend(["package " + name, "  flags: " + " ".join(
+                ("+" if enabled else "-") + flag for flag, enabled in sorted(flags.items()))])
     offline = project / "release-offline.project"
     offline.write_text("\n".join(lines) + "\n", encoding="utf-8")
     target = "pandoc-cli:exe:pandoc"
