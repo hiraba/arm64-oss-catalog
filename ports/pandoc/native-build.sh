@@ -68,7 +68,13 @@ flags=(--with-compiler="$(command -v $ghc)" --with-hc-pkg="$(command -v ghc-pkg)
 "$stage/cabal" build --dry-run --disable-optimization -v2 "${flags[@]}" pandoc-cli:exe:pandoc
 cp dist-newstyle/cache/plan.json "$evidence/plan.json"
 export CABAL_BUILD_LOGDIR="$stage/logs"
-trap 'find dist-newstyle -name config.log -exec sh -c '''for log do echo "$log"; grep -A8 -F "checking whether the C compiler works" "$log" || :; done''' sh {} + ' ERR
+show_configure_errors() {
+  while IFS= read -r -d '' log; do
+    echo "$log"
+    grep -A12 -F 'checking whether the C compiler works' "$log" || true
+  done < <(find dist-newstyle -name config.log -print0)
+}
+trap show_configure_errors ERR
 "$stage/cabal" build --keep-going -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
 exe=$("$stage/cabal" list-bin --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc)
 mkdir -p "$evidence/app"
