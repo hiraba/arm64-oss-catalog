@@ -1,9 +1,17 @@
 name: Pandoc AOT on Windows ARM64
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      toolchain:
+        description: Choose the release build or the separate GHC compiler probe
+        type: choice
+        options: [wasi-aot, ghc-probe]
+        default: wasi-aot
 permissions:
   contents: read
 jobs:
   document-roundtrip:
+    if: inputs.toolchain == 'wasi-aot'
     runs-on: windows-11-arm
     timeout-minutes: 70
     steps:
@@ -23,3 +31,12 @@ jobs:
           name: pandoc-wasi-3.14-windows-arm64
           path: pandoc-wasi-3.14-windows-arm64.zip
           if-no-files-found: error
+
+  ghc-probe:
+    if: inputs.toolchain == 'ghc-probe'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Compile Windows ARM64 programs with and without Template Haskell
+        run: ./ports/pandoc/ghc-probe.sh
