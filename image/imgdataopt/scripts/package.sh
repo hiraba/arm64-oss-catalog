@@ -10,7 +10,7 @@ if [ -n "$prefix" ]; then tree="$revision:${prefix%/}"; fi
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/src" "$stage/packages"
-git archive --format=tar.gz --prefix=imgdataopt/ -o "$stage/source.tar.gz" "$tree"
+git -C "$(git rev-parse --show-toplevel)" archive --format=tar.gz --prefix=imgdataopt/ -o "$stage/source.tar.gz" "$tree"
 tar -xzf "$stage/source.tar.gz" -C "$stage/src" --strip-components 1
 cd "$stage/src"
 version=$(awk -F'"' '/^#define IMGDATAOPT_PORT_VERSION / {print $2}' version.h)
