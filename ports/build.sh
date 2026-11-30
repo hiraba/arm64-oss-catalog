@@ -78,20 +78,24 @@ case "$name" in
     cp "$raylib/LICENSE" "$out/RAYLIB-LICENSE"
     ;;
   vgmstream)
-    options=()
+    options=(-DBUILD_V123=OFF)
     if [[ ${VGM_CODECS:-core} == full ]]; then
       source "$root/ports/vgmstream/codecs.sh"
       options+=("-DCELT_ROOT=$celt_root")
     fi
-    configure "${options[@]}" -DBUILD_V123=OFF -DBUILD_AUDACIOUS=OFF -DBUILD_WINAMP=OFF -DBUILD_XMPLAY=OFF \
+    configure "${options[@]}" -DBUILD_AUDACIOUS=OFF -DBUILD_WINAMP=OFF -DBUILD_XMPLAY=OFF \
       -DUSE_G719=ON -DUSE_CELT=OFF -DUSE_MPEG=OFF -DUSE_VORBIS=OFF -DUSE_FFMPEG=OFF -DUSE_SPEEX=OFF
     cmake --build "$build" --target vgmstream_cli
     cp "$build/cli/vgmstream-cli$suffix" "$out/"
     ;;
   xsv)
-    if [[ -n "$suffix" || ${OS:-} == Windows_NT ]]; then cp "$root/ports/xsv/Cargo.lock" Cargo.lock; fi
-    if [[ -n "$suffix" || ${OS:-} == Windows_NT ]]; then target=aarch64-pc-windows-msvc; suffix=.exe
-    else target=aarch64-apple-darwin; fi
+    if [[ -n "$suffix" || ${OS:-} == Windows_NT ]]; then
+      cp "$root/ports/xsv/Cargo.lock" Cargo.lock
+      target=aarch64-pc-windows-msvc
+      suffix=.exe
+    else
+      target=aarch64-apple-darwin
+    fi
     cargo build --release --locked --target "$target" --target-dir "$build"
     cp "$build/$target/release/xsv$suffix" "$out/"
     ;;

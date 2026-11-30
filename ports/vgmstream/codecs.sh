@@ -30,7 +30,7 @@ for version in 0.6.1 0.11.0; do
 done
 # Build upstream's CLI against libraries from the chosen ARM64 package prefix.
 # The upstream Windows import stubs refer to Intel DLLs.
-cat >> CMakeLists.txt <<'CMAKE'
+cat >> src/CMakeLists.txt <<'CMAKE'
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CODECS REQUIRED IMPORTED_TARGET libmpg123 vorbisfile vorbis ogg speex libavcodec libavformat libavutil libswresample)
