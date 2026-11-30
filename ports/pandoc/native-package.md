@@ -71,7 +71,7 @@ The supplemental runtime sources cover MinGW-w64 `03d8a40f57649fbb773f1cdbe3a760
 
 ### Japanese Lua filter filenames on Windows
 
-Release `pandoc-native-3.14-arm64.2` enables UTF-8 in the Windows executable’s application manifest. The post-link receipt records the unmodified linker output and the final EXE by SHA-256. The source kit contains the exact manifest utility, its receipt, the original Cabal plan and linker map. The producer verifies that all non-resource PE sections still have the same contents and virtual addresses. An offline rebuild applies the same manifest operation after linking.
+Release `pandoc-native-3.14-arm64.2` enables UTF-8 in the Windows executable’s application manifest. The post-link receipt records the unmodified linker output and the final EXE by SHA-256. The source kit contains the exact manifest utility, its receipt, the original Cabal plan and linker map. The producer verifies that all non-resource PE sections still have the same contents and virtual addresses. It also validates the COFF symbol and string table bounds and preserves their complete bytes, including the trailing linker overlay. Their SHA-256 values appear in `source/materials.json` under `post-link-coff`. An offline rebuild applies the same manifest operation after linking.
 
 To reproduce this release update from its published predecessor, run the following from the repository on Windows ARM64. The command checks the SHA-256 of release `.1` before applying the utility in a temporary directory. Both archive checks exercise a Lua filter called `変換.lua` inside a Japanese directory with a space, read a Japanese filename through Lua and verify the converted Japanese text.
 
@@ -109,4 +109,4 @@ Windowsの直接ビルドを取得するには、上の `capture` で実ラン�
 
 ### 日本語名のLuaフィルター
 
-`.2` はWindowsのアプリケーションマニフェストでUTF-8を有効にします。修正前後のEXEのSHA-256、固定されたマニフェスト処理、元のビルド計画とリンクマップを同梱します。配布時はリソース以外のPEセクションについて内容と仮想アドレスも照合します。オフライン再ビルドもリンク後に同じツールを適用します。上記の `revise-utf8` はSHA-256が一致する公開済み `.1` ZIPを一時展開し、修正版を新しい出力先へ作成します。展開後のテストでは `資料 フォルダー/変換.lua` を実行し、そのLuaから `設定用.txt` を読み、`変換結果.txt` の日本語が一致することを確認します。
+`.2` はWindowsのアプリケーションマニフェストでUTF-8を有効にします。修正前後のEXEのSHA-256、固定されたマニフェスト処理、元のビルド計画とリンクマップを同梱します。配布時はリソース以外のPEセクションの内容と仮想アドレス、COFFシンボル表・文字列表の位置と内容、最終セクション以降の領域全体を照合します。シンボル表・文字列表・末尾領域のSHA-256は `source/materials.json` の `post-link-coff` に記録します。オフライン再ビルドもリンク後に同じツールを適用します。上記の `revise-utf8` はSHA-256が一致する公開済み `.1` ZIPを一時展開し、修正版を新しい出力先へ作成します。展開後のテストでは `資料 フォルダー/変換.lua` を実行し、そのLuaから `設定用.txt` を読み、`変換結果.txt` の日本語が一致することを確認します。
