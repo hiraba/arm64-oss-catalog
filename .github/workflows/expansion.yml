@@ -4,8 +4,15 @@ on:
     inputs:
       groups:
         description: JSON array of project groups
-        default: '["codecs","development","media","xml"]'
+        default: '["codecs","development","media","xml","git-tools"]'
         required: true
+      macos:
+        description: macOS ARM64 runner
+        type: choice
+        options:
+          - macos-26
+          - macos-15
+        default: macos-26
       release:
         description: Existing release tag for a download-only acceptance test
         required: false
@@ -20,30 +27,42 @@ jobs:
       fail-fast: false
       matrix:
         group: ${{ fromJSON(inputs.groups) }}
-        os: [windows-11-arm, macos-15]
+        os:
+          - windows-11-arm
+          - ${{ inputs.macos }}
     env:
+      MACOSX_DEPLOYMENT_TARGET: "15.0"
       GROUP: ${{ matrix.group }}
       RELEASE: ${{ inputs.release }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - if: inputs.release == '' && runner.os == 'Windows'
+      - if: inputs.release == '' && runner.os == 'Windows' && matrix.group != 'git-tools'
         uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c
         with:
           msystem: CLANGARM64
           update: true
           install: git make bison curl tar gzip patch diffutils unzip zip
           pacboy: clang:p python:p cmake:p ninja:p pkgconf:p
-      - if: inputs.release == '' && runner.os == 'Windows'
+      - if: inputs.release == '' && runner.os == 'Windows' && matrix.group != 'git-tools'
         shell: msys2 {0}
         run: python expansion/package.py build "$GROUP" dist
-      - if: inputs.release == '' && runner.os == 'macOS'
+      - if: inputs.release == '' && runner.os == 'macOS' && matrix.group != 'git-tools'
         shell: bash
         run: |
           brew install bison ninja cmake
           export PATH="$(brew --prefix bison)/bin:$PATH"
           python3 expansion/package.py build "$GROUP" dist
+      - if: inputs.release == '' && matrix.group == 'git-tools' && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          rustup toolchain install stable-aarch64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:RUSTUP_TOOLCHAIN = 'stable-aarch64-pc-windows-msvc'
+          python expansion/package.py build "$env:GROUP" dist
+      - if: inputs.release == '' && matrix.group == 'git-tools' && runner.os == 'macOS'
+        run: python3 expansion/package.py build "$GROUP" dist
       - if: inputs.release != ''
         shell: bash
         env:

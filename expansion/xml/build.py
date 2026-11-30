@@ -7,6 +7,7 @@ import shutil
 import struct
 import subprocess
 import tempfile
+import tarfile
 import xml.etree.ElementTree as ET
 
 VERSION = "2.11.0"
@@ -57,10 +58,15 @@ def main():
         archive = Path(__file__).resolve().parent / ARCHIVE
         if not archive.exists():
             archive = work / ARCHIVE
-            subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", archive, URL], check=True)
+            subprocess.run(["curl", "-fsSL", "--retry", "3", "-o", archive.as_posix(), URL], check=True)
         if hashlib.sha256(archive.read_bytes()).hexdigest() != DIGEST:
             raise ValueError("Unexpected upstream source digest")
-        subprocess.run(["tar", "-xzf", archive, "-C", work], check=True)
+        with tarfile.open(archive) as tar:
+            for member in tar:
+                rel = Path(member.name)
+                if rel.is_absolute() or ".." in rel.parts or not (member.isdir() or member.isfile()):
+                    raise ValueError(f"Unexpected source archive member: {member.name}")
+                tar.extract(member, work)
         src = work / f"expat-{VERSION}"
         build = work / "build"
         flags = ["-DEXPAT_SHARED_LIBS=OFF", "-DEXPAT_BUILD_DOCS=OFF", "-DEXPAT_BUILD_EXAMPLES=OFF",

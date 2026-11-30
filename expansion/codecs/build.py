@@ -10,6 +10,9 @@ import sys
 import tarfile
 import tempfile
 
+# Keep the recipe and source directories read-only when rebuilding a package.
+sys.dont_write_bytecode = True
+
 from check import PROGRAMS, verify
 
 HERE = Path(__file__).resolve().parent

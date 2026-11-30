@@ -13,6 +13,7 @@ import zipfile
 
 GROUPS = {
     "codecs": ("lz4", "flac", "wavpack"),
+    "git-tools": ("delta",),
     "development": ("rgbds", "wla-dx", "sjasmplus"),
     "media": ("optipng", "jpegoptim", "webp"),
     "xml": ("expat",),

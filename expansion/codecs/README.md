@@ -8,6 +8,8 @@
 | WavPack 5.9.0 | `wavpack`, `wvunpack`, `wvgain` and `wvtag` encode audio, restore samples and manage gain or tags | All four command-line archives and both DLLs use x86 or x86-64. [Upstream release](https://github.com/dbry/WavPack/releases/tag/5.9.0) · [Pinned source](https://github.com/dbry/WavPack/tree/5803634a030e2a11dba602ba057b89cc34486c67) |
 | FLAC 1.5.0 | `flac` and `metaflac` encode, decode and tag FLAC streams. Ogg FLAC uses the bundled static libogg 1.3.6 | The Win32 and Win64 folders in the upstream ZIP contain x86 and x86-64 binaries. [Upstream release](https://github.com/xiph/flac/releases/tag/1.5.0) · [Pinned source](https://github.com/xiph/flac/tree/1507800de4b70e21be71f38caa0d9079d0bc6e45) · [libogg 1.3.6](https://github.com/xiph/ogg/tree/be05b13e98b048f0b5a0f5fa8ce514d56db5f822) |
 
+MSYS2 also publishes Windows ARM64 packages for these projects, and Homebrew publishes Apple Silicon bottles. This catalog builds the official sources into standalone CLI packages. [LZ4 on MSYS2](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-lz4) · [WavPack on MSYS2](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-wavpack) · [FLAC on MSYS2](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-flac) · [Homebrew LZ4](https://formulae.brew.sh/formula/lz4) · [Homebrew WavPack](https://formulae.brew.sh/formula/wavpack) · [Homebrew FLAC](https://formulae.brew.sh/formula/flac)
+
 Extract the package for your OS, open a terminal in the extracted directory and run the tool. For example, use `./lz4 input.bin output.lz4`, `./wavpack input.wav -o output.wv` or `./flac input.wav -o output.flac`. In Windows PowerShell use `.\lz4.exe`, `.\wavpack.exe` or `.\flac.exe` with the same arguments.
 
 ### Build and test
@@ -28,6 +30,8 @@ The build downloads upstream source archives, verifies SHA-256 and tests the pac
 | LZ4 1.11.1 | `lz4` でファイルをLZ4フレームに圧縮・展開 | win32・win64の各ZIPにはx86・x86-64の実行ファイルが入っています。[公式配布](https://github.com/lz4/lz4/releases/tag/v1.11.1) · [固定ソース](https://github.com/lz4/lz4/tree/aa4647fad575d01a874aaaadcdbe8e6a40e072f5) |
 | WavPack 5.9.0 | `wavpack`、`wvunpack`、`wvgain`、`wvtag` で音声の圧縮・復元、音量・タグの管理 | 公式CLIの4アーカイブと2種類のDLLはx86・x86-64用です。[公式配布](https://github.com/dbry/WavPack/releases/tag/5.9.0) · [固定ソース](https://github.com/dbry/WavPack/tree/5803634a030e2a11dba602ba057b89cc34486c67) |
 | FLAC 1.5.0 | `flac`、`metaflac` でFLACの圧縮・展開・タグ編集。libogg 1.3.6を静的リンクしてOgg FLACにも対応 | 公式ZIP内のWin32・Win64フォルダーにはx86・x86-64バイナリが入っています。[公式配布](https://github.com/xiph/flac/releases/tag/1.5.0) · [固定ソース](https://github.com/xiph/flac/tree/1507800de4b70e21be71f38caa0d9079d0bc6e45) · [libogg 1.3.6](https://github.com/xiph/ogg/tree/be05b13e98b048f0b5a0f5fa8ce514d56db5f822) |
+
+MSYS2には3件のWindows ARM64パッケージがあり、HomebrewもApple Silicon版を配布しています。カタログでは公式ソースから単体で実行できるCLIをビルドします。[MSYS2版LZ4](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-lz4) · [MSYS2版WavPack](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-wavpack) · [MSYS2版FLAC](https://packages.msys2.org/packages/mingw-w64-clang-aarch64-flac) · [Homebrew版LZ4](https://formulae.brew.sh/formula/lz4) · [Homebrew版WavPack](https://formulae.brew.sh/formula/wavpack) · [Homebrew版FLAC](https://formulae.brew.sh/formula/flac)
 
 OSに合う配布物を展開し、そのフォルダーでターミナルを開きます。例は `./lz4 input.bin output.lz4`、`./wavpack input.wav -o output.wv`、`./flac input.wav -o output.flac` です。WindowsのPowerShellでは実行名をそれぞれ `.\lz4.exe`、`.\wavpack.exe`、`.\flac.exe` とします。
 
