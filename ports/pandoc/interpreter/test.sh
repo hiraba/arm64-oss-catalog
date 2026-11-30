@@ -30,7 +30,6 @@ HS
 "$ghc" "${flags[@]}" -rtsopts -with-rtsopts=--io-manager=win32-legacy ReadBytes.hs -o read-bytes.exe
 "$PANDOC_WINE" read-bytes.exe
 cmp binary-resource.bin ordinary-read.bin
-export PANDOC_ISERV_PROBE=binary-resource.bin
 cat > Direct.hs <<'HS'
 {-# LANGUAGE TemplateHaskell #-}
 import qualified Data.ByteString as B

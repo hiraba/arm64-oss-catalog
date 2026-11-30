@@ -7,15 +7,13 @@ import Data.Word (Word32)
 import Foreign.C.Error (resetErrno)
 import Foreign.C.Types (CInt(..))
 import qualified Data.Map.Strict as Map
-import qualified Data.ByteString as Bytes
-import Data.List (isSuffixOf)
 import GHCi.ObjLink (ShouldRetainCAFs(RetainCAFs), initObjLinker, loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
 import GHCi.Signals (installSignalHandlers)
-import System.Environment (getEnv, lookupEnv)
+import System.Environment (getEnv)
 import qualified Data.Set as Set
-import System.IO (hSetBinaryMode, hPutStrLn, stdin, stdout, stderr)
+import System.IO (hSetBinaryMode, stdin, stdout)
 
 -- Wine exposes the Linux root as drive Z. Search names such as ws2_32
 -- stay unmodified so the regular Windows loader can resolve them.
@@ -45,10 +43,6 @@ foreign import ccall unsafe "register_arm64_symbols" registerSymbols :: IO CInt
 
 main :: IO ()
 main = do
-  testInput <- lookupEnv "PANDOC_ISERV_PROBE"
-  forM_ testInput $ \p -> do
-    bytes <- Bytes.readFile p
-    hPutStrLn stderr ("iserv startup read " ++ show (Bytes.unpack bytes))
   hSetBinaryMode stdin True
   hSetBinaryMode stdout True
   installSignalHandlers
@@ -63,17 +57,10 @@ main = do
   let hook msg = do
         case msg of
           Msg (RunTH _ _ _ _) -> do
-            forM_ testInput $ \p -> do
-              bytes <- Bytes.readFile p
-              hPutStrLn stderr ("compiled server before RunTH read " ++ show (Bytes.unpack bytes))
             -- Wine returns ERROR_INVALID_PARAMETER for the RTS extended path
             -- passed to AddDllDirectory. Start each TH action with clean errors.
             resetErrno
             setLastError 0
-          _ -> pure ()
-        case (testInput, msg) of
-          (Just _, Msg (LoadArchive p)) | ".a" `isSuffixOf` p ->
-            hPutStrLn stderr ((if Set.member p linked then "prelinked " else "loading ") ++ p)
           _ -> pure ()
         mapPath modules linked msg
   uninterruptibleMask $ \restore -> serv False hook pipe restore
