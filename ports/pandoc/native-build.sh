@@ -2,6 +2,8 @@
 set -euo pipefail
 repo=$(cd "$(dirname "$0")" && pwd)
 source "$repo/cross-env.sh"
+source "$repo/interpreter/setup.sh"
+cd "$stage"
 cabal_pkg=cabal-install-3.16.1.0-aarch64-linux-deb12.tar.xz
 curl -fsSL --retry 3 "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/$cabal_pkg" -o "$cabal_pkg"
 curl -fsSL --retry 3 https://codeload.github.com/jgm/pandoc/tar.gz/3dde36a9ddd68b8677397d9c59c891d9b8763b89 -o pandoc.tar.gz
@@ -28,7 +30,9 @@ allow-newer: *:time
 with-compiler: $stage/install/bin/$ghc
 with-hc-pkg: $stage/install/bin/aarch64-unknown-mingw32-ghc-pkg
 package *
-  ghc-options: ${linker_flags[*]}
+  ghc-options: ${linker_flags[*]} -fexternal-interpreter -pgmi $repo/interpreter/wine-iserv.py
+package pandoc-cli
+  flags: -server
 package pandoc
   flags: +embed_data_files
 package lua
@@ -46,7 +50,7 @@ ghc-pkg --version
 "$stage/cabal" update
 flags=(--with-compiler="$(command -v $ghc)" --with-hc-pkg="$(command -v ghc-pkg)" 
        --with-hsc2hs="$stage/install/bin/aarch64-unknown-mingw32-hsc2hs" --with-gcc="$CC" --with-ar="$AR")
-"$stage/cabal" build --dry-run -v2 "${flags[@]}" pandoc-cli:exe:pandoc
+"$stage/cabal" build --dry-run --disable-optimization -v2 "${flags[@]}" pandoc-cli:exe:pandoc
 cp dist-newstyle/cache/plan.json "$evidence/plan.json"
 export CABAL_BUILD_LOGDIR="$stage/logs"
 "$stage/cabal" build --keep-going -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
