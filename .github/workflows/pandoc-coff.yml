@@ -1,5 +1,10 @@
 name: GHC Windows ARM64 resource relocations
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ports/pandoc/coff/**
+      - .github/workflows/pandoc-coff.yml
 permissions:
   contents: read
 jobs:
