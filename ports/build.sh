@@ -46,7 +46,7 @@ case "$name" in
     cmake --install "$build"
     ;;
   binjgb)
-    patch -p1 < "$root/ports/binjgb-algorithm.patch"
+    patch -p1 < "$root/ports/binjgb.patch"
     git -C "$module/third_party/imgui" archive HEAD | tar -x -C third_party/imgui
     configure -DCMAKE_FIND_PACKAGE_PREFER_CONFIG=ON
     cmake --build "$build" --target binjgb binjgb-debugger binjgb-tester binjgb-tester-debug
