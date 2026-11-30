@@ -94,7 +94,11 @@ public static class FlipsDialogs {
                           Children(w).Any(c => FileNameEdit(c, w)));
         var controls = Children(dialog);
         var edit = controls.First(c => FileNameEdit(c, dialog));
-        if (SetText(edit, 0x000C, IntPtr.Zero, path, 2, 2000, out _) == IntPtr.Zero || Text(edit) != path)
+        // Replace the selected filename as a user edit so the modern dialog updates its model.
+        // Quoting tells the Save dialog to preserve the requested extension.
+        string value = title == "Select Output File" ? "\"" + path + "\"" : path;
+        if (SetText(edit, 0x000C, IntPtr.Zero, "", 2, 2000, out _) == IntPtr.Zero ||
+            SetText(edit, 0x00C2, (IntPtr)1, value, 2, 2000, out _) == IntPtr.Zero || Text(edit) != value)
             throw new Exception("Could not set the filename in " + title);
         Click(controls.First(c => Class(c) == "Button" && GetDlgCtrlID(c) == 1));
     }
@@ -149,6 +153,10 @@ try {
         [FlipsDialogs]::Pick($app, 'Select File to Patch', $source)
         [FlipsDialogs]::Pick($app, 'Select Output File', $save)
         [FlipsDialogs]::Confirm($app)
+        if (!(Test-Path -LiteralPath $save)) {
+            $files = (Get-ChildItem -LiteralPath $temp -Recurse -File).FullName
+            throw "Expected $save. Test directory contains: $($files -join ', ')"
+        }
         if ((Get-FileHash -LiteralPath $save).Hash -ne (Get-FileHash $test.expected).Hash) {
             throw "Output bytes differ for $($test.name)"
         }
