@@ -69,6 +69,16 @@ The fixed lock covers the 47 registrations in the [Windows compiler prerelease](
 
 The supplemental runtime sources cover MinGW-w64 `03d8a40f57649fbb773f1cdbe3a760f5e0943e76` and LLVM 19.1.7 compiler-rt, libc++, libc++abi and libunwind. These are the revisions used by the bundled [llvm-mingw toolchain](https://github.com/mstorsjo/llvm-mingw/tree/20250114). Source coverage includes the runtime alternatives present in that toolchain. Cabal's unit graph identifies libraries available to the linker. The producing linker’s map identifies input objects. LLVM-MinGW can omit the archive name for those objects. Use `-optl-Wl,--verbose` for the final executable link to identify the archive and selected member. Run `python package-native.py collect-link output --log final-link.log` with that link’s isolated log to record the archive/member pairs. Omit `--log` for an object-only summary. Record the resulting `pandoc-link-inputs.json` SHA-256 in `materials.json` under `link-inputs-sha256`. Preserve `output/pandoc-link.map` and its SHA-256 in `materials.json` under `link-map-sha256`. Review the map for additional native inputs and list their source and notices in `components`. The archive reader verifies the hash, and the distributor can inspect the map alongside the executable's PE import audit.
 
+### Japanese Lua filter filenames on Windows
+
+Release `pandoc-native-3.14-arm64.2` enables UTF-8 in the Windows executable’s application manifest. The post-link receipt records the unmodified linker output and the final EXE by SHA-256. The source kit contains the exact manifest utility, its receipt, the original Cabal plan and linker map. The producer verifies that all non-resource PE sections still have the same contents and virtual addresses. An offline rebuild applies the same manifest operation after linking.
+
+To reproduce this release update from its published predecessor, run the following from the repository on Windows ARM64. The command checks the SHA-256 of release `.1` before applying the utility in a temporary directory. Both archive checks exercise a Lua filter called `変換.lua` inside a Japanese directory with a space, read a Japanese filename through Lua and verify the converted Japanese text.
+
+```powershell
+python ports/pandoc/package-native.py revise-utf8 original/pandoc-3.14-windows-arm64.zip ports/pandoc-win-native/utf8-manifest.py revised/pandoc-3.14-windows-arm64.zip
+```
+
 ### Rebuild an extracted package
 
 Run `python package-native.py rebuild . ../rebuilt-pandoc.exe` from the extracted package with its documented compiler installed. This explicitly executes the provided recipe. The tool copies the source kit into a temporary build directory and expands every verified Hackage tarball, replacing its package description with the exact revision in the plan. The recipe receives three arguments in this order: source kit directory, expanded Hackage package directory, and fresh output executable path. It should use these local packages with Cabal's `--offline` mode and the same compiler, flags and local patches as the producing build. Run it with networking disabled to verify a fully offline rebuild. The command requires a fresh ARM64 PE and exercises it on native Windows. On a cross-build host, transfer the resulting executable to Windows for acceptance. To prepare just the component trees, use `python package-native.py unpack-hackage . ../packages`.
@@ -96,3 +106,7 @@ GHC本体は配布元の複合コミットに対応するソースアーカイ�
 追加のランタイム資料には、固定版MinGW-w64とLLVMのcompiler-rt、libc++、libc++abi、libunwindの対応ソースを含みます。各オブジェクトの実際の採用状況は、成功したビルドで取得した `pandoc-link.map` で確認してください。MinGWのmapはオブジェクト名を表示し、所属アーカイブを省略することがあります。最終リンクで `-optl-Wl,--verbose` を併用し、そのリンクだけのログで `collect-link output --log final-link.log` を実行するとアーカイブとメンバーの組も記録できます。生成した `pandoc-link-inputs.json` のハッシュは `link-inputs-sha256` に記録します。mapをEXEとともに入力し、`materials.json` の `link-map-sha256` にSHA-256を記録します。mapに他のネイティブライブラリが現れた場合は、そのソースと著作権表示を `components` に登録してください。
 
 Windowsの直接ビルドを取得するには、上の `capture` で実ランナーの `C:\p`、ビルド出力、ビルドスクリプト、ログを渡します。各ローカル依存の実際の修正後ソースと設定、元資料を記録します。生成したevidenceを保存し、`complete` で固定ソースとライセンスを収集してから `pack` でWindows上の配布ZIPを検証します。ビルド失敗時にも調査用のローカルソースを取り出せます。
+
+### 日本語名のLuaフィルター
+
+`.2` はWindowsのアプリケーションマニフェストでUTF-8を有効にします。修正前後のEXEのSHA-256、固定されたマニフェスト処理、元のビルド計画とリンクマップを同梱します。配布時はリソース以外のPEセクションについて内容と仮想アドレスも照合します。オフライン再ビルドもリンク後に同じツールを適用します。上記の `revise-utf8` はSHA-256が一致する公開済み `.1` ZIPを一時展開し、修正版を新しい出力先へ作成します。展開後のテストでは `資料 フォルダー/変換.lua` を実行し、そのLuaから `設定用.txt` を読み、`変換結果.txt` の日本語が一致することを確認します。

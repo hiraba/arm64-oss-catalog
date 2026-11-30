@@ -57,6 +57,13 @@ def main(kit, packages, output):
     subprocess.run([cabal, "build", "--offline", *opts, target], cwd=project, env=env, check=True)
     exe = Path(subprocess.check_output([cabal, "list-bin", *opts, target], cwd=project, env=env, text=True).strip())
     shutil.copyfile(exe, output)
+    if "post-link" in receipt:
+        post = receipt["post-link"]
+        if post["tool"] != "build/native-builder/utf8-manifest.py":
+            raise SystemExit("Unrecognized native post-link tool")
+        tool = kit / post["tool"]
+        subprocess.run([sys.executable, tool, "apply", output], check=True)
+        subprocess.run([sys.executable, tool, "check", output], check=True)
 
 
 if __name__ == "__main__":

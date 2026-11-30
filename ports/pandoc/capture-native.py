@@ -108,6 +108,12 @@ def capture(work, output, builder, evidence, log):
         exe = output / "pandoc.exe"
         put(exe, evidence / "app/pandoc.exe")
         catalog["exe-sha256"] = digest(exe)
+        if (source / pack["MANIFEST_TOOL"]).is_file() or (output / "post-link.json").exists():
+            unit = next(u for u in plan["install-plan"] if u.get("component-name") == "exe:pandoc"
+                        and u["pkg-name"] == "pandoc-cli")
+            linked = Path(unit["bin-file"])
+            pack["save_post_link"](source, catalog, output / "post-link.json", digest(linked),
+                                   exe, pack["linked_sections"](linked))
         mapfile = output / "pandoc-link.map"
         put(mapfile, evidence / mapfile.name)
         catalog["link-map-sha256"] = digest(mapfile)
