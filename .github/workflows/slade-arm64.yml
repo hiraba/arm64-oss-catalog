@@ -44,7 +44,7 @@ jobs:
             if ($dep -eq "wxwidgets") { $licenses += Get-Item "$dir/docs/licence.txt" }
             foreach ($file in $licenses) { Copy-Item $file.FullName ("package/notices/$dep-" + $file.Name) }
           }
-          git -C $src archive HEAD --format=zip "-o=$env:GITHUB_WORKSPACE/package/SLADE-3.3.2-source.zip"
+          git -C $src archive HEAD --format=zip "--output=$env:GITHUB_WORKSPACE/package/SLADE-3.3.2-source.zip"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Copy-Item ports/slade/windows-arm64.patch -Destination package
       - name: Open a generated PWAD on Windows ARM64
