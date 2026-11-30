@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import struct
+import sys
 
 GHC_TAG = "ghc-10.1.20261114-02693d8b17"
 GHC_RELEASE = f"https://github.com/meop/ghc-windows-aarch64/releases/download/{GHC_TAG}"
@@ -150,7 +151,8 @@ package digest
     shutil.copy2(source / "COPYING.md", output)
     shutil.copy2(source / "COPYRIGHT", output)
     shutil.copy2(work / "pandoc-link.map", output)
-    run(exe, "--version")
+    run(sys.executable, HERE / "utf8-manifest.py", "apply", output / "pandoc.exe")
+    run(output / "pandoc.exe", "--version")
 
 
 if __name__ == "__main__":
