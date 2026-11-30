@@ -27,7 +27,7 @@ linker_flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
 file "$evidence/resources/resources.exe"
 # Keep Cabal's signed Hackage repository metadata and pin solver input time.
 cat > cabal.project.local <<CABAL
-packages: arm64-packages/Glob-0.10.2 arm64-packages/hsc2hs-0.68.10
+packages: arm64-packages/Glob-0.10.2 arm64-packages/hsc2hs-0.68.10 arm64-packages/crypton-2.2.7 arm64-packages/xml-conduit-1.10.1.0
 index-state: 2026-11-29T00:00:00Z
 constraints: time installed, text installed
 allow-newer: *:time, cborg:containers, cborg:base, serialise:base, serialise:containers
