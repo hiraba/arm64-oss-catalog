@@ -4,6 +4,8 @@
 
 These projects had only x86 or x86-64 executables in the upstream **Windows** downloads examined on December 1, 2026. A number of them already ship for Apple Silicon. Each build guide links the inspected releases, records its source versions and describes the checks that exercise the resulting commands.
 
+Both platforms passed the functional checks after downloading the public archives. Tests ran on an Apple Silicon Mac with macOS 15.7.9 and a clean Windows 11 ARM64 runner. Each platform ships 43 ARM64 executables across the 11 archives. [Release and SHA-256 manifest](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-expansion-arm64-rc1) · [Windows download test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46458564995/job/141988200204)
+
 | Use | Project | What you can do | ARM64 downloads |
 | --- | --- | --- | --- |
 | File compression | [LZ4](codecs/) | Compress a file or stream and restore the original bytes | [Mac](https://github.com/hiraba/arm64-oss-catalog/releases/download/catalog-expansion-arm64-rc1/lz4-macos-arm64.tar.gz) · [Windows](https://github.com/hiraba/arm64-oss-catalog/releases/download/catalog-expansion-arm64-rc1/lz4-windows-arm64.zip) |
@@ -28,6 +30,8 @@ python3 expansion/media/build.py webp ./out/webp --check-only
 ## 日本語
 
 2026年12月1日に確認した**公式Windows配布物**がx86・x86-64向けだったOSSを収録しています。Apple Siliconでは公式版が既にあるツールも含みます。各ガイドから上流の配布ページ、使用したソースの版、テスト内容を確認できます。
+
+公開アーカイブを再ダウンロードし、macOS 15.7.9のApple Silicon実機と新規のWindows 11 ARM64ランナーで全11件の機能試験に合格しました。各OSの配布物には合計43個のARM64実行ファイルが含まれます。[リリースとSHA-256一覧](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-expansion-arm64-rc1) · [Windowsでの再ダウンロード検証](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46458564995/job/141988200204)
 
 | 用途 | OSS | できること | ARM64版のダウンロード |
 | --- | --- | --- | --- |
