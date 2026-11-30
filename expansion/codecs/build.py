@@ -83,7 +83,8 @@ def build(key, out):
             "-DCMAKE_C_COMPILER=clang", "-DCMAKE_CXX_COMPILER=clang++", "-DBUILD_SHARED_LIBS=OFF",
         ]
         if sys.platform == "win32":
-            command.append("-DCMAKE_EXE_LINKER_FLAGS=-static")
+            command.extend(["-DCMAKE_EXE_LINKER_FLAGS=-static",
+                            "-DCMAKE_LINK_SEARCH_START_STATIC=ON", "-DCMAKE_LINK_SEARCH_END_STATIC=ON"])
         else:
             command.append("-DCMAKE_OSX_ARCHITECTURES=arm64")
         if key == "flac":

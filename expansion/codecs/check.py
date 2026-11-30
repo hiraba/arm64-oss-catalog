@@ -60,7 +60,7 @@ def verify(project, directory):
                 run("wvgain", "-q", "-d", "audio.wv")
                 run("wvunpack", "-q", "audio.wv", "-o", "copy.wav")
             else:
-                run("flac", "-s", "-V", "stereo.wav", "-o", "audio.flac")
+                run("flac", "-s", "-V", "--threads=2", "stereo.wav", "-o", "audio.flac")
                 run("metaflac", "--set-tag=TITLE=Arm test", "audio.flac")
                 assert run("metaflac", "--show-tag=TITLE", "audio.flac").strip() == b"TITLE=Arm test"
                 run("flac", "-s", "-d", "audio.flac", "-o", "copy.wav")

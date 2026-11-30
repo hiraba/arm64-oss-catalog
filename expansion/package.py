@@ -27,7 +27,7 @@ def archive(project, target, package, dest):
         if project != "delta":
             clang = Path(shutil.which("clang")).resolve()
             notices = clang.parent.parent / "share" / "licenses"
-            for component in ("crt", "headers", "libc++", "libunwind", "compiler-rt", "llvm"):
+            for component in ("crt", "headers", "libc++", "libunwind", "compiler-rt", "llvm", "winpthreads", "libwinpthread"):
                 upstream = notices / component
                 if upstream.is_dir():
                     shutil.copytree(upstream, package / "licenses/toolchain" / component, dirs_exist_ok=True)
