@@ -34,17 +34,19 @@ case "$name" in
       third_party/butteraugli/butteraugli/butteraugli.cc $(pkg-config --libs --cflags libpng) -o "$out/guetzli$suffix"
     ;;
   maxcso)
+    patch -p1 < "$root/ports/maxcso/stdio.patch"
     source_dir="$root/ports/maxcso"
     configure -DUPSTREAM="$PWD"
     cmake --build "$build"
     cp "$build/maxcso$suffix" "$out/"
     ;;
   xlsxio)
-    configure -DLIBZIP_DIR="$(pkg-config --variable=prefix libzip)" -DWITH_LIBZIP=ON -DBUILD_SHARED=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOCUMENTATION=OFF
+    configure -DCMAKE_C_FLAGS=-DBUILD_XLSXIO_STATIC -DLIBZIP_DIR="$(pkg-config --variable=prefix libzip)" -DWITH_LIBZIP=ON -DBUILD_SHARED=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOCUMENTATION=OFF
     cmake --build "$build"
     cmake --install "$build"
     ;;
   binjgb)
+    patch -p1 < "$root/ports/binjgb-algorithm.patch"
     git -C "$module/third_party/imgui" archive HEAD | tar -x -C third_party/imgui
     configure -DCMAKE_FIND_PACKAGE_PREFER_CONFIG=ON
     cmake --build "$build" --target binjgb binjgb-debugger binjgb-tester binjgb-tester-debug
@@ -82,6 +84,7 @@ case "$name" in
     cp "$build/cli/vgmstream-cli$suffix" "$out/"
     ;;
   xsv)
+    if [[ -n "$suffix" || ${OS:-} == Windows_NT ]]; then cp "$root/ports/xsv/Cargo.lock" Cargo.lock; fi
     if [[ -n "$suffix" || ${OS:-} == Windows_NT ]]; then target=aarch64-pc-windows-msvc; suffix=.exe
     else target=aarch64-apple-darwin; fi
     cargo build --release --locked --target "$target" --target-dir "$build"

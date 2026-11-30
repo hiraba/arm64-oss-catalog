@@ -23,7 +23,7 @@ def tool(program):
         header = binary.read_bytes()
         assert struct.unpack_from("<H", header, struct.unpack_from("<I", header, 60)[0] + 4)[0] == 0xAA64, binary
     else:
-        subprocess.run(["lipo", "-verify_arch", "arm64", binary], check=True)
+        subprocess.run(["lipo", binary, "-verify_arch", "arm64"], check=True)
     return str(binary)
 
 
@@ -53,7 +53,7 @@ def check():
         run(name, "image.png", "image.jpg")
         data = Path("image.jpg").read_bytes()
         assert data.startswith(b"\xff\xd8") and data.endswith(b"\xff\xd9")
-        offset = data.index(b"\xff\xc0")
+        offset = next(i for i in range(len(data) - 1) if data[i] == 255 and data[i + 1] in (0xc0, 0xc1, 0xc2))
         assert struct.unpack_from(">HH", data, offset + 5) == (48, 64)
     elif name == "maxcso":
         raw = bytes(range(256)) * 128
