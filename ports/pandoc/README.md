@@ -25,6 +25,14 @@ The GHC guide describes using a host `iserv-proxy` with a target `remote-iserv`.
 
 On Windows ARM64, a separate program called the target GHC runtime linker directly on a small ARM64 COFF object. It rejected relocation type 4 (`IMAGE_REL_ARM64_PAGEBASE_REL21`). The corresponding GHC ARM64 relocation branch returns failure. A working GHC port also needs target object loading. Select `ghc-probe` to repeat the native experiment or keep the default `wasi-aot` to build the distributed version. [Runtime-linker check](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46446627587) · [GHC relocation implementation](https://github.com/ghc/ghc/blob/9033629ce22a4688976e97143a50ff0c7e5a9653/rts/linker/PEi386.c#L2349-L2367) · [Passing AOT check](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46446665171)
 
+### Native Windows ARM64 experiments
+
+The Linux ARM64 cross build uses the Windows runtime from GHC 9.14's upstream CI archive. It compiles the three Pandoc modules that use `file-embed` with their pinned data encoded as byte literals. The `Text.Pandoc.Data.BakedIn` module has run on Windows ARM64 and reproduced all 248 input files byte for byte, including the two hidden OOXML relationship files. [Source, compiler and Windows resource test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46460636092)
+
+The separate interpreter test runs a Windows ARM64 `GHCi.Server` process under Wine 10.7. A Linux launcher connects the compiler's inherited pipes to the interpreter, which prelinks six GHC libraries and exposes 45,813 Haskell symbols through the Windows PE export table. Import libraries such as libpthread are resolved against their DLLs. A Template Haskell splice read a file through this interpreter and embedded its contents in a new Windows ARM64 executable. Running that executable returned the expected text. [Passing splice test](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46463770836) · [Tested interpreter sources](https://github.com/hiraba/arm64-oss-catalog/tree/f5b6f6e/ports/pandoc/interpreter)
+
+The complete CLI has a separate build and document round-trip job. Cabal's first Windows plan contained 272 distinct packages, and the first object-code build exposed independent issues in generics-sop, lua, text and time. The application checks require `pandoc.exe` to convert Markdown to DOCX and back and to launch an external JSON filter. [Full build results](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46462464024)
+
 ## 日本語
 
 Pandoc公式のWASIモジュールをWindows ARM64向けに事前コンパイルします。ランチャーはWasmtime 51.0.0のARM64版で生成した機械語を実行します。文書の入出力には実行時の作業フォルダーを使います。外部フィルターやLaTeXなど、別プロセスを起動する機能はこのWASI版の対象外です。
@@ -50,3 +58,11 @@ GHC 9.14 stage 1で通常のHaskellプログラムをWindows ARM64用PEにリン
 GHCガイドには、ホスト側の `iserv-proxy` とターゲット側の `remote-iserv` を組み合わせる手順があります。上流のGHCはネットワーク通信部分とプロキシを削除しています。9.14に残る `remote-iserv` のソースを、その依存宣言どおり `ghci` とともにビルドすると、`Remote.Slave` が見つからず失敗しました。外部のプロキシ実装は独自の通信機能を提供し、ターゲット側で `GHCi.Server` を使用します。[GHCガイド](https://downloads.haskell.org/~ghc/9.14-latest/docs/users_guide/ghci.html#running-the-interpreter-on-a-different-host) · [上流の削除記録](https://github.com/ghc/ghc/commit/6b2947d29c3d71599d90641bfdfb41d7fe7427ac) · [外部実装](https://github.com/stable-haskell/iserv-proxy/blob/2d43a02ac27f5d52df22e75459ee61c901129ebb/src/IServ/Remote/Interpreter.hs)
 
 Windows ARM64上でターゲット側のGHCランタイムリンカーを直接呼び、ARM64 COFFオブジェクトを読み込む試験も行いました。リンカーは再配置タイプ4（`IMAGE_REL_ARM64_PAGEBASE_REL21`）を処理できず終了しました。この型に対応するGHCのARM64コードは失敗を返します。GHCでの完全移植には、ターゲット側のオブジェクト読み込み対応も必要です。ワークフローの `ghc-probe` で再検証できます。配布版は既定の `wasi-aot` でビルドします。[ランタイムリンカーの検証](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46446627587) · [GHCの再配置処理](https://github.com/ghc/ghc/blob/9033629ce22a4688976e97143a50ff0c7e5a9653/rts/linker/PEi386.c#L2349-L2367) · [通常AOTの合格ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46446665171)
+
+### Windows ARM64 ネイティブ版の実験
+
+Linux ARM64 のクロスビルドには、GHC 9.14 の上流 CI が作成した Windows ランタイムを使用します。Pandoc の `file-embed` を使う3モジュールは、固定した入力をバイト列として埋め込む形に変換します。そのうち `Text.Pandoc.Data.BakedIn` は Windows ARM64 で実行し、OOXML の隠しリレーションシップファイル2件を含む全248ファイルが、元データとバイト単位で一致しました。[ビルド・Windows実機検証](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46460636092)
+
+インタプリター単体試験では、Wine 10.7 上に Windows ARM64 の `GHCi.Server` を起動します。Linux 側でコンパイラーのパイプを接続し、Windows 側は静的リンクした GHC 基盤ライブラリ6件の45,813シンボルを PE のエクスポート表で公開します。libpthread などのインポートライブラリは対応する DLL を読み込みます。実際の Template Haskell スプライスで外部ファイルを読み、新しく生成した Windows ARM64 実行ファイルがその内容を表示することを確認しました。[合格ログ](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46463770836) · [検証に使ったソース](https://github.com/hiraba/arm64-oss-catalog/tree/f5b6f6e/ports/pandoc/interpreter)
+
+CLI 全体には独立したビルドと文書往復試験があります。Cabal が最初に解決した Windows 用ビルド計画は272パッケージで、初回のオブジェクトコード生成では generics-sop、lua、text、time にそれぞれ問題を確認しました。アプリの合格条件は `pandoc.exe` による Markdown→DOCX→Markdown と、外部 JSON フィルターの起動です。[全体ビルドの結果](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46462464024)
