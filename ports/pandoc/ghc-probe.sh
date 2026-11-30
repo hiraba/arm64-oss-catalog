@@ -19,7 +19,8 @@ prefix="$stage/toolchain/bin/aarch64-w64-mingw32"
 export CC="$prefix-clang" CXX="$prefix-clang++" AR="$prefix-llvm-ar"
 export LD="$prefix-ld" NM="$prefix-nm" RANLIB="$prefix-llvm-ranlib"
 export OBJDUMP="$prefix-objdump" OBJCOPY="$prefix-objcopy" STRIP="$prefix-strip"
-export WindresCmd="$prefix-windres"
+# COFF lld has no relocatable (-r) link. The GHC Windows CI config disables it.
+export MergeObjsCmd='' WindresCmd="$prefix-windres" LLVMAS="$prefix-clang"
 cd compiler
 ./configure --prefix="$stage/install" --host="$(sh config.guess)" --target=aarch64-unknown-mingw32 >& "$stage/configure.log" || { tail -80 "$stage/configure.log"; exit 1; }
 make install >& "$stage/install.log" || { tail -80 "$stage/install.log"; exit 1; }
