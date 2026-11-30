@@ -1,10 +1,20 @@
 name: Native Pandoc for Windows ARM64
 on:
   workflow_dispatch:
+    inputs:
+      build_application:
+        description: Build the Pandoc CLI and document resources
+        type: boolean
+        default: true
+      test_interpreter:
+        description: Test the target-side Template Haskell interpreter
+        type: boolean
+        default: true
 permissions:
   contents: read
 jobs:
   build:
+    if: inputs.build_application
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 160
     steps:
@@ -19,7 +29,7 @@ jobs:
           if-no-files-found: error
   resources:
     needs: build
-    if: always()
+    if: always() && inputs.build_application
     runs-on: windows-11-arm
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -54,3 +64,11 @@ jobs:
           'import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())' | Set-Content filter.py
           $text = pandoc.exe source.md -F ./filter.py -t gfm
           if ($LASTEXITCODE -or $text -notmatch 'ARM64 native') { throw 'Native external filter failed' }
+  template-haskell:
+    if: inputs.test_interpreter
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Evaluate a real build-time file splice in a Windows ARM64 Haskell process
+        run: ./ports/pandoc/interpreter/test.sh
