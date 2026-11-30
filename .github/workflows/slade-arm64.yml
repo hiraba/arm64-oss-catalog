@@ -1,9 +1,16 @@
 name: SLADE on Windows ARM64
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      verify_run:
+        description: Existing Windows build run for the editor round-trip test
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   build:
+    if: inputs.verify_run == ''
     runs-on: windows-11-vs2026-arm
     timeout-minutes: 300
     steps:
@@ -58,3 +65,18 @@ jobs:
           name: SLADE-3.3.2-windows-arm64
           path: package/
           if-no-files-found: error
+  roundtrip:
+    if: inputs.verify_run != ''
+    runs-on: windows-11-arm
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.verify_run }}
+          name: SLADE-3.3.2-windows-arm64
+          path: editor
+      - run: python ports/slade/roundtrip-windows.py editor
