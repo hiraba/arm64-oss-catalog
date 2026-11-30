@@ -1,0 +1,37 @@
+name: Verify the published native Pandoc ZIP
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Pandoc native Windows ARM64 release tag
+        default: pandoc-native-3.14-arm64.1
+        required: true
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  download:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.release.tag_name, 'pandoc-native-')
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download, verify and exercise the published executable
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = 'pandoc-3.14-windows-arm64.zip'
+          gh release download $env:TAG -R $env:GITHUB_REPOSITORY --pattern $zip --pattern SHA256SUMS
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if (-not ((Get-Content SHA256SUMS) -ccontains "$hash  $zip")) { throw 'ZIP digest mismatch' }
+          $dir = Join-Path $env:RUNNER_TEMP 'published-pandoc'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          tar -xf $zip -C $dir bin/pandoc.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python ports/pandoc/check-native.py "$dir/bin/pandoc.exe"
+          exit $LASTEXITCODE

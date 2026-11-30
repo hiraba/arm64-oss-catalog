@@ -4,7 +4,7 @@
 
 Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The catalog covers 26 projects. The table below lists the original 12. The expansion adds 11 command-line projects, and three ROM tools have native release packages. The build guides describe the exact operations tested and any runtime dependencies.
 
-[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-wasi-3.14-arm64.1) · [Build and test the ports](ports/) · [11 additional projects by use](expansion/) · [Three ROM tools and downloads](next/)
+[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.1) · [Build and test the ports](ports/) · [11 additional projects by use](expansion/) · [Three ROM tools and downloads](next/)
 
 | Category | Project | Use | ARM64 status |
 | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The cata
 | [Game development](game-development/) | [binjgb](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde) | Emulate and test Game Boy programs | Both ARM64 platforms · Two-frame ROM execution |
 | [Tabular data](data/) | [xsv](https://github.com/BurntSushi/xsv/tree/2b4cbaa0eecf7b507a612632fe00289b1b358c15) | Select, join and summarize CSV data | Both ARM64 platforms · CSV select and count |
 | [Tabular data](data/) | [XLSX I/O](https://github.com/brechtsanders/xlsxio/tree/a8b74053127033fcd4788c1a3e651e47c79aa21d) | Read and write spreadsheet values | Both ARM64 platforms · CSV/XLSX round trip |
-| [Document conversion](documents/) | [Pandoc](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89) | Convert Markdown, HTML, DOCX and more | [Upstream Mac, Windows WASI AOT · DOCX round trip](ports/pandoc/) |
+| [Document conversion](documents/) | [Pandoc](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89) | Convert Markdown, HTML, DOCX and more | [Native macOS and Windows · DOCX and filters](documents/) |
 | [Developer tools](development/) | [WABT](https://github.com/WebAssembly/wabt/tree/ff0ef7e0009402740c805a9744c09b05be063e48) | Assemble and inspect WebAssembly | Both ARM64 platforms · WAT assembly and execution |
 
 The category pages record the upstream binaries inspected on November 30, 2026. The catalog builds use the pinned sources in the project links.
@@ -44,7 +44,7 @@ The catalog index and category notes use the MIT license. Each project retains i
 
 Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています。掲載は計26件です。下表に当初の12件を掲載し、追加のCLI 11件とARM64版を配布するROM用ツール3件を別表にまとめています。ビルドガイドには検証した操作と実行時の依存関係を記載しています。
 
-[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-wasi-3.14-arm64.1) · [ビルドと動作試験](ports/#日本語) · [追加11件を用途別に見る](expansion/#日本語) · [ROM用ツール3件の配布と検証](next/#日本語)
+[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.1) · [ビルドと動作試験](ports/#日本語) · [追加11件を用途別に見る](expansion/#日本語) · [ROM用ツール3件の配布と検証](next/#日本語)
 
 | 用途 | OSS | できること | ARM64の対応状況 |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています�
 | [ゲーム開発](game-development/) | [binjgb](https://github.com/binji/binjgb/tree/8abd0d38d5bf109d7c280b27d815a8b53168adde) | Game Boyプログラムを実行・検証 | 両OSでROMの2フレーム実行を確認 |
 | [表データ処理](data/) | [xsv](https://github.com/BurntSushi/xsv/tree/2b4cbaa0eecf7b507a612632fe00289b1b358c15) | CSVの列選択・結合・集計 | 両OSでCSV列選択・行数集計を確認 |
 | [表データ処理](data/) | [XLSX I/O](https://github.com/brechtsanders/xlsxio/tree/a8b74053127033fcd4788c1a3e651e47c79aa21d) | XLSXのセル値を読み書き | 両OSでCSVとXLSXの往復を確認 |
-| [文書変換](documents/) | [Pandoc](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89) | Markdown・HTML・DOCXなどを相互変換 | [Macは公式版、WindowsはWASI AOT版で文書変換を確認](ports/pandoc/#日本語) |
+| [文書変換](documents/) | [Pandoc](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89) | Markdown・HTML・DOCXなどを相互変換 | [両OSでネイティブ動作・DOCX・フィルターを確認](documents/#日本語) |
 | [開発ツール](development/) | [WABT](https://github.com/WebAssembly/wabt/tree/ff0ef7e0009402740c805a9744c09b05be063e48) | WebAssemblyをアセンブル・確認 | 両OSでWATの変換・実行を確認 |
 
 各カテゴリには2026年11月30日に調査した上流版の配布状況も掲載しています。このカタログのビルドは、リンク先の固定コミットを使用しています。
