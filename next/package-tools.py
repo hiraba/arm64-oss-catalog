@@ -87,13 +87,25 @@ def read_binding(package):
     return binding
 
 
+def check_tiles(exe, package, work):
+    fixture = package / "fixtures/test_data/basic/rgba_flip.png"
+    golden = ASSETS / "golden"
+    for label, flags in [("", []), ("-unfolded", ["-F"])]:
+        run(exe, "convert", "-i", fixture, "-m", "map.bin", "-t", "tiles.bin", "-p", "palette.bin",
+            *flags, cwd=work)
+        for name in ("map", "tiles", "palette"):
+            expected = name + (label if name != "palette" else "") + ".bin"
+            if (work / (name + ".bin")).read_bytes() != (golden / expected).read_bytes():
+                raise ValueError(f"{name} differs from the upstream reference in mode {flags}")
+
+
 def check_package(project, package):
     exe = package / "bin" / (project + SUFFIX)
     cli.check_arch(exe)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         if project == "superfamiconv":
-            cli.check_superfamiconv(exe, work, package / "fixtures")
+            check_tiles(exe, package, work)
         else:
             cli.check_asar(exe, work)
             lib = package / "bin" / LIBRARY
