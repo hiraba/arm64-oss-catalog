@@ -12,7 +12,27 @@ export PANDOC_TARGET_ISERV="$stage/test/iserv.exe"
 cd "$stage/test"
 ghc=aarch64-unknown-mingw32-ghc
 flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
-"$ghc" "${flags[@]}" -package ghci "$src/Main.hs" -outputdir iserv-build -o iserv.exe
+# Compile precisely these archive members into the interpreter image. GHC's
+# Windows symbol lookup searches the process export table using GetProcAddress.
+# The manifest lets the server acknowledge archives already present in that image.
+export PANDOC_ISERV_ARCHIVES="$stage/test/prelinked.txt"
+: > "$PANDOC_ISERV_ARCHIVES"
+static=()
+for package in template-haskell ghc-boot-th ghc-internal ghc-prim ghc-bignum base; do
+  archive=$(find "$stage/install" -type f -name "libHS${package}-[0-9]*.a" | grep -Ev '(_p|_debug|_thr)\.a$' | head -1)
+  test -n "$archive"
+  static+=("$archive")
+  printf '%s\n' "$archive" >> "$PANDOC_ISERV_ARCHIVES"
+done
+for runtime in mingw32 mingwex msvcrt ucrt; do
+  archive="$stage/toolchain/aarch64-w64-mingw32/lib/lib$runtime.a"
+  test -f "$archive" && printf '%s\n' "$archive" >> "$PANDOC_ISERV_ARCHIVES"
+done
+options=("-optl-Wl,--export-all-symbols" "-optl-Wl,--whole-archive")
+for archive in "${static[@]}"; do options+=("-optl$archive"); done
+options+=("-optl-Wl,--no-whole-archive")
+"$ghc" "${flags[@]}" -package ghci -package containers -package template-haskell \
+  "${options[@]}" "$src/Main.hs" -outputdir iserv-build -o iserv.exe
 printf '%s\n' 'main = putStrLn "running native Windows ARM64 GHC output"' > Plain.hs
 "$ghc" "${flags[@]}" Plain.hs -o plain.exe
 "$PANDOC_WINE" plain.exe

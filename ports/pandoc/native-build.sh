@@ -26,7 +26,7 @@ index-state: 2026-11-29T00:00:00Z
 with-compiler: $stage/install/bin/$ghc
 with-hc-pkg: $stage/install/bin/aarch64-unknown-mingw32-ghc-pkg
 package *
-  ghc-options: ${linker_flags[*]} -fprefer-byte-code -fbyte-code-and-object-code
+  ghc-options: ${linker_flags[*]}
 package pandoc
   flags: +embed_data_files
 package digest
@@ -45,7 +45,7 @@ flags=(--with-compiler="$(command -v $ghc)" --with-hc-pkg="$(command -v ghc-pkg)
 "$stage/cabal" build --dry-run -v2 "${flags[@]}" pandoc-cli:exe:pandoc
 cp dist-newstyle/cache/plan.json "$evidence/plan.json"
 export CABAL_BUILD_LOGDIR="$stage/logs"
-"$stage/cabal" build -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
+"$stage/cabal" build --keep-going -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
 exe=$("$stage/cabal" list-bin --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc)
 mkdir -p "$evidence/app"
 cp "$exe" "$evidence/app/pandoc.exe"
