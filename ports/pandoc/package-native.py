@@ -491,13 +491,17 @@ def inspect_sources(root, plan, private, notices):
         require(field(cabal, "name") == name and field(cabal, "version").split("--")[0].strip() == pkg[len(name)+1:],
                 f"Build tree differs from planned local package {pkg}")
         require(any(directory.rglob("*.hs")) or any(directory.rglob("*.hsc")), f"Empty local sources for {pkg}")
-        credits = [p for p in directory.iterdir() if p.is_file() and p.name.lower().startswith(NOTICE)]
-        # Some in-tree Pandoc components refer to the main repository's notices.
-        if not credits:
-            require(catalog.get("local-notices", {}).get(pkg), f"Missing notices for local package {pkg}")
-            credits = [source / rel(n) for n in catalog["local-notices"][pkg]]
+        credits = [p for p in directory.rglob("*") if p.is_file() and p.name.lower().startswith(NOTICE)]
         for p in credits:
-            notices[f"local/{pkg}/{p.name}"] = p.read_bytes()
+            name_in_tree = p.relative_to(directory).as_posix()
+            notices[f"local/{pkg}/{name_in_tree}"] = p.read_bytes()
+        # Some local components inherit their own license from the parent checkout
+        # while also carrying notices for bundled subdirectories.
+        inherited = catalog.get("local-notices", {}).get(pkg, [])
+        require(credits or inherited, f"Missing notices for local package {pkg}")
+        for n in inherited:
+            p = source / rel(n)
+            notices[f"local/{pkg}/project/{p.name}"] = p.read_bytes()
     hackage_notices(source, repo, catalog, notices)
     provided = set()
     external = list(catalog["components"])
