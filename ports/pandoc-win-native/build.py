@@ -138,6 +138,11 @@ package digest
         ghc, "-package", "serialise", "-package", "cborg", HERE / "CheckKindRep.hs",
         "-outputdir", work, "-o", probe, cwd=source)
     run(probe)
+    # Re-link the small CLI after a cache restore so the map and linker trace describe this executable.
+    # The large Pandoc library and all other package builds remain reusable.
+    for cli_build in (source / "dist-newstyle/build").glob("*/*/pandoc-cli-3.14"):
+        if cli_build.is_dir():
+            shutil.rmtree(cli_build)
     run(cabal, "build", "--keep-going", *flags, target, cwd=source)
     exe = Path(subprocess.check_output([cabal, "list-bin", *flags, target], cwd=source, text=True).strip())
     pe_arm(exe)

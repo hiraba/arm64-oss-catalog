@@ -60,3 +60,36 @@ jobs:
           path: |
             output
             native-build.log
+      - name: Check out pinned Windows release packager
+        if: ${{ !cancelled() && hashFiles('output/build-plan.json') != '' }}
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f17302656b12f878b26a4c4a6bc08067261c77d1
+          path: package-tools
+          persist-credentials: false
+      - name: Capture actual patched sources and build evidence
+        if: ${{ !cancelled() && hashFiles('output/build-plan.json') != '' }}
+        run: python -u package-tools/ports/pandoc/capture-native.py capture C:\p output ports/pandoc-win-native evidence --log native-build.log
+      - name: Archive and upload recoverable native build inputs
+        if: ${{ !cancelled() && hashFiles('evidence/source/materials.json') != '' }}
+        shell: pwsh
+        run: tar -czf native-build-inputs.tar.gz -C evidence .
+      - name: Save recoverable native build inputs
+        if: ${{ !cancelled() && hashFiles('native-build-inputs.tar.gz') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-build-inputs
+          path: native-build-inputs.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+      - name: Collect verified release sources and licenses
+        run: python -u package-tools/ports/pandoc/capture-native.py complete C:\p evidence
+      - name: Package and exercise the extracted Windows ARM64 distribution
+        run: python -u package-tools/ports/pandoc/package-native.py pack evidence pandoc-3.14-windows-arm64.zip
+      - name: Save verified release ZIP
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-pandoc-verified-zip
+          path: pandoc-3.14-windows-arm64.zip
+          compression-level: 0
+          if-no-files-found: error
