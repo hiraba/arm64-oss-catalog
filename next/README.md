@@ -22,11 +22,13 @@ To repeat the package checks on an ARM64 host, install native Python 3 and the G
 python3 next/distribute.py download all ./rom-tools-download --tag rom-tools-arm64-rc1
 ```
 
+The published archives were downloaded again and tested on an Apple Silicon Mac and a Windows 11 ARM64 runner. [Windows release verification](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46464674839/job/142010000453)
+
 ## Upstream distributions
 
 The executable in each Windows archive listed below had PE machine type `0x8664` (x86-64) when inspected on November 30, 2026.
 
-| Use |Candidate and pinned source | macOS distribution | Windows distribution | License |
+| Use | Project and pinned source | macOS distribution | Windows distribution | License |
 | --- | --- | --- | --- | --- |
 | Create and apply binary differences | [Floating IPS v198](https://github.com/Sir-Walrus/Flips/tree/359d414cff73b3e0400871d3c288a59b36564834) | The release lists Linux and Windows assets | `flips-windows.zip` contains an x86-64 GUI with CLI support | [GPL-3.0-or-later](https://github.com/Sir-Walrus/Flips/blob/359d414cff73b3e0400871d3c288a59b36564834/COPYING) · [Release](https://github.com/Sir-Walrus/Flips/releases/tag/v198) |
 | Assemble SNES programs | [Asar v1.91](https://github.com/RPGHacker/asar/tree/6a6dbdaed8cb773e583052ce4f66375bd896c3a1) | Apple Silicon bottles available via [Homebrew](https://formulae.brew.sh/formula/asar) | `asar191.zip` contains an x86-64 CLI | [LGPL-3.0-or-later; separate DLL interface license](https://github.com/RPGHacker/asar/blob/6a6dbdaed8cb773e583052ce4f66375bd896c3a1/LICENSE) · [Release](https://github.com/RPGHacker/asar/releases/tag/v1.91) |
@@ -50,11 +52,13 @@ The executable in each Windows archive listed below had PE machine type `0x8664`
 
 配布物の試験を再現するには、ARM64版Python 3とGitHub CLIを用意し、上のコマンドをカタログのルートから実行してください。ダウンロード先には新しいフォルダーを指定します。WindowsではGUI試験用にPowerShell 7も必要です。
 
+公開後に各アーカイブを取得し直し、Apple Silicon実機とWindows 11 ARM64ランナーで動作を再確認しました。[Windowsでの公開物の検証](https://github.com/hiraba/arm64-oss-catalog/actions/runs/46464674839/job/142010000453)
+
 ### 上流の配布状況
 
 2026年11月30日に下表のWindows用ZIPを展開し、各実行ファイルのPEヘッダーでCPU型 `0x8664`（x86-64）を確認しました。
 
-| 用途 |候補・固定ソース | macOSの配布状況 | Windowsの配布状況 | ライセンス |
+| 用途 | プロジェクト・固定ソース | macOSの配布状況 | Windowsの配布状況 | ライセンス |
 | --- | --- | --- | --- | --- |
 | バイナリ差分の生成・適用 | [Floating IPS v198](https://github.com/Sir-Walrus/Flips/tree/359d414cff73b3e0400871d3c288a59b36564834) | 該当リリースの配布先はLinuxとWindows | `flips-windows.zip` のGUI・CLI兼用バイナリはx86-64 | [GPL-3.0-or-later](https://github.com/Sir-Walrus/Flips/blob/359d414cff73b3e0400871d3c288a59b36564834/COPYING) · [公式リリース](https://github.com/Sir-Walrus/Flips/releases/tag/v198) |
 | SNESプログラムのアセンブル | [Asar v1.91](https://github.com/RPGHacker/asar/tree/6a6dbdaed8cb773e583052ce4f66375bd896c3a1) | [HomebrewにApple Silicon版あり](https://formulae.brew.sh/formula/asar) | `asar191.zip` のCLIはx86-64 | [LGPL-3.0-or-later、DLLインターフェースには別ライセンス](https://github.com/RPGHacker/asar/blob/6a6dbdaed8cb773e583052ce4f66375bd896c3a1/LICENSE) · [公式リリース](https://github.com/RPGHacker/asar/releases/tag/v1.91) |
