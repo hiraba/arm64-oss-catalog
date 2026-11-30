@@ -148,6 +148,12 @@ def build(name, package, work):
         tools += [build_dir / "binaries" / (tool + suffix) for tool in ["wlalink", "wlab"]]
     else:
         tools = [build_dir / ("sjasmplus" + suffix)]
+    if os.name == "nt":
+        clang = Path(shutil.which("clang")).resolve()
+        licenses = clang.parent.parent / "share" / "licenses"
+        for component in ("crt", "headers", "libc++", "libunwind", "compiler-rt", "llvm"):
+            if (licenses / component).is_dir():
+                shutil.copytree(licenses / component, notices / "toolchain" / component)
     for binary in tools:
         shutil.copy2(binary, dest / binary.name)
     recipe = package / "rebuild"

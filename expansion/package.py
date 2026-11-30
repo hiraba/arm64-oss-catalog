@@ -24,6 +24,13 @@ ROOT = Path(__file__).resolve().parent
 def archive(project, target, package, dest):
     stem = f"{project}-{target}-arm64"
     if target == "windows":
+        if project != "delta":
+            clang = Path(shutil.which("clang")).resolve()
+            notices = clang.parent.parent / "share" / "licenses"
+            for component in ("crt", "headers", "libc++", "libunwind", "compiler-rt", "llvm"):
+                upstream = notices / component
+                if upstream.is_dir():
+                    shutil.copytree(upstream, package / "licenses/toolchain" / component, dirs_exist_ok=True)
         path = dest / (stem + ".zip")
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for file in sorted(package.rglob("*")):
