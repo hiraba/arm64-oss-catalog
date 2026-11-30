@@ -1,0 +1,14 @@
+name: Pandoc AOT on Windows ARM64
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  document-roundtrip:
+    runs-on: windows-11-arm
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build pinned Pandoc module for Windows ARM64
+        run: ./ports/pandoc/build.ps1 -OutputDirectory package
+      - name: Convert Markdown to DOCX and read it back
+        run: ./ports/pandoc/check.ps1 -PackageDirectory package
