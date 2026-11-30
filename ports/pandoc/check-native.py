@@ -50,7 +50,7 @@ def check(exe, work):
     external = work / "外部 filter.py"
     external.write_text(
         '#!/usr/bin/env python3\nimport json, sys\n'
-        'doc = json.load(sys.stdin)\n'
+        'doc = json.load(sys.stdin.buffer)\n'
         'for block in doc["blocks"]:\n'
         '    if block["t"] == "Para":\n'
         '        for inline in block["c"]:\n'
