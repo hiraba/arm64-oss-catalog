@@ -4,7 +4,7 @@
 
 Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The catalog covers 26 projects. The table below lists the original 12. The expansion adds 11 command-line projects, and three ROM tools have native release packages. The build guides describe the exact operations tested and any runtime dependencies.
 
-[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.1) · [Build and test the ports](ports/) · [11 additional projects by use](expansion/) · [Three ROM tools and downloads](next/)
+[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) · [Build and test the ports](ports/) · [11 additional projects by use](expansion/) · [Three ROM tools and downloads](next/)
 
 | Category | Project | Use | ARM64 status |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The catalog index and category notes use the MIT license. Each project retains i
 
 Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています。掲載は計26件です。下表に当初の12件を掲載し、追加のCLI 11件とARM64版を配布するROM用ツール3件を別表にまとめています。ビルドガイドには検証した操作と実行時の依存関係を記載しています。
 
-[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.1) · [ビルドと動作試験](ports/#日本語) · [追加11件を用途別に見る](expansion/#日本語) · [ROM用ツール3件の配布と検証](next/#日本語)
+[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) · [ビルドと動作試験](ports/#日本語) · [追加11件を用途別に見る](expansion/#日本語) · [ROM用ツール3件の配布と検証](next/#日本語)
 
 | 用途 | OSS | できること | ARM64の対応状況 |
 | --- | --- | --- | --- |
