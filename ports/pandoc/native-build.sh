@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo=$(cd "$(dirname "$0")" && pwd)
+source "$repo/cross-env.sh"
+cabal_pkg=cabal-install-3.16.1.0-aarch64-linux-deb12.tar.xz
+curl -fsSL --retry 3 "https://downloads.haskell.org/~cabal/cabal-install-3.16.1.0/$cabal_pkg" -o "$cabal_pkg"
+curl -fsSL --retry 3 https://codeload.github.com/jgm/pandoc/tar.gz/3dde36a9ddd68b8677397d9c59c891d9b8763b89 -o pandoc.tar.gz
+sha256sum --check <<'HASHES'
+41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84  cabal-install-3.16.1.0-aarch64-linux-deb12.tar.xz
+7af064b201d137217032419806a8953afaa946dbee87db9d6f15b2ef0773ea0b  pandoc.tar.gz
+HASHES
+tar -xf "$cabal_pkg" -C "$stage" cabal
+mkdir pandoc
+tar -xf pandoc.tar.gz --strip-components=1 -C pandoc
+cd pandoc
+evidence="$GITHUB_WORKSPACE/native-evidence"
+mkdir -p "$evidence/resources"
+python3 "$repo/embed-native.py" . "$evidence/resources/resources.json"
+ghc=aarch64-unknown-mingw32-ghc
+linker_flags=("-optl-fuse-ld=$prefix-ld" -optl--rtlib=compiler-rt)
+"$ghc" "${linker_flags[@]}" -isrc -O0 "$repo/ResourceCheck.hs" -outputdir "$stage/resources-build" -o "$evidence/resources/resources.exe"
+file "$evidence/resources/resources.exe"
+# Keep Cabal's signed Hackage repository metadata and pin solver input time.
+cat > cabal.project.local <<CABAL
+index-state: 2026-11-29T00:00:00Z
+with-compiler: $stage/install/bin/$ghc
+with-hc-pkg: $stage/install/bin/aarch64-unknown-mingw32-ghc-pkg
+package *
+  ghc-options: ${linker_flags[*]} -fprefer-byte-code -fbyte-code-and-object-code
+package pandoc
+  flags: +embed_data_files
+package digest
+  flags: -pkg-config
+CABAL
+"$stage/cabal" update
+flags=(--with-hsc2hs="$stage/install/bin/aarch64-unknown-mingw32-hsc2hs" --with-gcc="$CC" --with-ar="$AR")
+"$stage/cabal" build --dry-run "${flags[@]}" pandoc-cli:exe:pandoc
+cp dist-newstyle/cache/plan.json "$evidence/plan.json"
+export CABAL_BUILD_LOGDIR="$stage/logs"
+"$stage/cabal" build -j4 --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc 2>&1 | tee "$evidence/cabal-build.log"
+exe=$("$stage/cabal" list-bin --disable-optimization "${flags[@]}" pandoc-cli:exe:pandoc)
+mkdir -p "$evidence/app"
+cp "$exe" "$evidence/app/pandoc.exe"
+file "$evidence/app/pandoc.exe"

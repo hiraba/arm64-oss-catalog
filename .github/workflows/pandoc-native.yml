@@ -1,0 +1,56 @@
+name: Native Pandoc for Windows ARM64
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build Pandoc and compile its embedded document resources
+        run: ./ports/pandoc/native-build.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-pandoc-build
+          path: native-evidence/
+          if-no-files-found: error
+  resources:
+    needs: build
+    if: always()
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-pandoc-build
+          path: native-evidence
+      - name: Execute target resource module and compare every input byte
+        working-directory: native-evidence/resources
+        run: |
+          ./resources.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python ../../ports/pandoc/check-resources.py
+  documents:
+    needs: build
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: native-pandoc-build
+      - name: Convert a document and invoke an external JSON filter with native Pandoc
+        shell: pwsh
+        run: |
+          $env:PATH = "$PWD/app;$env:PATH"
+          pandoc.exe --version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          '# ARM64 native' | Set-Content -Encoding utf8 source.md
+          pandoc.exe source.md -o example.docx
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $text = pandoc.exe example.docx -t gfm
+          if ($LASTEXITCODE -or $text -notmatch 'ARM64 native') { throw 'DOCX round trip failed' }
+          'import sys; sys.stdout.buffer.write(sys.stdin.buffer.read())' | Set-Content filter.py
+          $text = pandoc.exe source.md -F ./filter.py -t gfm
+          if ($LASTEXITCODE -or $text -notmatch 'ARM64 native') { throw 'Native external filter failed' }

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Source from a fresh ARM64 Linux shell to install the verified compiler and LLVM toolchain.
+stage=${RUNNER_TEMP:?}/pandoc-cross
+mkdir -p "$stage/toolchain" "$stage/compiler" "$stage/test"
+cd "$stage"
+ghc_archive=ghc-aarch64-linux-deb12-wine-int_native-cross_aarch64-unknown-mingw32-validate.tar.xz
+curl -fLsS --retry 3 "https://gitlab.haskell.org/api/v4/projects/1/jobs/2700691/artifacts/$ghc_archive" -o compiler.tar.xz
+llvm=llvm-mingw-20261117-ucrt-ubuntu-22.04-aarch64.tar.xz
+curl -fLsS --retry 3 "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/$llvm" -o llvm.tar.xz
+sha256sum --check <<'CHECKSUMS'
+be630cc30192beb85d8b972b3e764c6d6316db50d4e743f682fc4bc3e6d850c8  compiler.tar.xz
+6d9442ead9ace3b3e4c3389bfef69f93f873305e0705e6cc60978ac895320872  llvm.tar.xz
+CHECKSUMS
+tar xf compiler.tar.xz -C compiler --strip-components=1
+tar xf llvm.tar.xz -C toolchain --strip-components=1
+export PATH="$stage/toolchain/bin:$stage/install/bin:$PATH"
+prefix="$stage/toolchain/bin/aarch64-w64-mingw32"
+export CC="$prefix-clang" CXX="$prefix-clang++" AR="$prefix-llvm-ar"
+export LD="$prefix-ld" NM="$prefix-nm" RANLIB="$prefix-llvm-ranlib"
+export OBJDUMP="$prefix-objdump" OBJCOPY="$prefix-objcopy" STRIP="$prefix-strip"
+# COFF lld has no relocatable (-r) link. The GHC Windows CI config disables it.
+export MergeObjsCmd='' WindresCmd="$prefix-windres" LLVMAS="$prefix-clang"
+cd compiler
+./configure --prefix="$stage/install" --host="$(sh config.guess)" --target=aarch64-unknown-mingw32 >& "$stage/configure.log" || { tail -80 "$stage/configure.log"; exit 1; }
+make install >& "$stage/install.log" || { tail -80 "$stage/install.log"; exit 1; }
+cd "$stage"
