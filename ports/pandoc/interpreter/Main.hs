@@ -7,6 +7,7 @@ import Data.Word (Word32)
 import Foreign.C.Error (resetErrno)
 import Foreign.C.Types (CInt(..))
 import qualified Data.Map.Strict as Map
+import qualified Data.ByteString as Bytes
 import GHCi.ObjLink (ShouldRetainCAFs(RetainCAFs), initObjLinker, loadDLL)
 import GHCi.Message (Message(..), Msg(..), mkPipeFromHandles)
 import GHCi.Server (serv)
@@ -50,13 +51,19 @@ main = do
   registered <- registerSymbols
   unless (registered /= 0) (fail "Could not register prelinked symbols")
   manifest <- getEnv "PANDOC_ISERV_ARCHIVES"
-  linked <- Set.fromList . lines <$> readFile (targetPath manifest)
+  let packageManifest = targetPath manifest
+      verifyBinaryIO = do
+        contents <- Bytes.readFile packageManifest
+        unless (Bytes.length contents > 0) (fail "Empty prelinked package manifest")
+  verifyBinaryIO
+  linked <- Set.fromList . lines <$> readFile packageManifest
   imports <- lines <$> readFile (targetPath (manifest ++ ".imports"))
   let modules = Map.fromListWith (++) [(p, [dll]) | row <- imports, let (p, rest) = break (== '\t') row, '\t':dll <- [rest]]
   pipe <- mkPipeFromHandles stdin stdout
   let hook msg = do
         case msg of
           Msg (RunTH _ _ _ _) -> do
+            verifyBinaryIO
             -- Wine returns ERROR_INVALID_PARAMETER for the RTS extended path
             -- passed to AddDllDirectory. Start each TH action with clean errors.
             resetErrno
