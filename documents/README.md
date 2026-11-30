@@ -2,22 +2,30 @@
 
 [日本語](#日本語)
 
-For current catalog builds and verified operations, see the [ARM64 results](../README.md). The upstream release survey follows.
+## Pandoc 3.14
 
-## Pandoc
+| Platform | Download | Tested operations |
+| --- | --- | --- |
+| Apple Silicon | [Official macOS ARM64 ZIP](https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-arm64-macOS.zip) | Export a Japanese document to DOCX, read it back, and change its contents through both a Lua filter and an external Python JSON filter |
+| Windows on Arm | [Catalog WASI AOT release](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-wasi-3.14-arm64.1) | Convert Markdown to DOCX and back. This edition supports in-process conversion and cannot start external filter programs. |
 
-**Convert Markdown, HTML, DOCX and more** — Windows candidate, Mac arm64 ships.
+On an Apple Silicon Mac, extract the official ZIP and run the following command from the catalog root with native Python 3. The test checks the executable architecture, version, document structure, formatting and filter output. The verified ZIP has SHA-256 `58d6593884fec9d4424b641b92503c316d9c36decb2891ff8d73ae74dd3b6304`. [Official release and checksums](https://github.com/jgm/pandoc/releases/tag/3.14)
 
-GPL-2.0-or-later. The official release includes arm64 macOS ZIP and PKG files. The Windows ZIP and MSI are x86-64. A Windows ARM64 build needs a compatible Haskell toolchain. Compare the JSON document tree produced from the same Markdown fixture, then check a DOCX round trip. [Release 3.14](https://github.com/jgm/pandoc/releases/tag/3.14) · [Pinned source](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89)
+```sh
+python3 ports/pandoc/check-native.py ./pandoc-3.14-arm64/bin/pandoc
+```
+
+Pandoc uses the GPL-2.0-or-later license. The official 3.14 Windows ZIP and MSI contain x86-64 executables. [Pinned source](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89) · [Windows ARM64 build guide](../ports/pandoc/)
 
 ## 日本語
 
-カタログで配布する版と動作試験の結果は[ARM64対応表](../README.md#日本語)に掲載しています。以下は移植前に調査した公式リリースの記録です。
+### Pandoc 3.14
 
-文書変換
+| OS | ダウンロード | 検証した操作 |
+| --- | --- | --- |
+| Apple Silicon | [公式macOS ARM64 ZIP](https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-arm64-macOS.zip) | 日本語文書をDOCXに書き出して再度読み込み、Luaフィルターと外部Python JSONフィルターで内容を変更 |
+| Windows on Arm | [カタログのWASI AOT版](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-wasi-3.14-arm64.1) | MarkdownからDOCXへ変換し、再度Markdownに戻して照合。この版はプロセス内で変換を実行し、外部フィルターの起動には対応していません。 |
 
-### Pandoc
+Apple SiliconのMacで公式ZIPを展開し、カタログのルートから上のコマンドをARM64版Python 3で実行すると、実行ファイルのアーキテクチャとバージョン、文書構造、書式、両フィルターの出力を検証できます。確認済みのZIPのSHA-256は英語欄に記載しています。[公式リリースとチェックサム](https://github.com/jgm/pandoc/releases/tag/3.14)
 
-**Markdown・HTML・DOCXなどを相互変換** — Windows候補。Macは公式ARM64版あり。
-
-GPL-2.0-or-later。公式のMac用ZIP・PKGにはarm64版があり、Windows用ZIP・MSIはx86-64。Windows ARM64版には対応するHaskellツールチェーンが必要。同じMarkdownから生成したJSON文書ツリーを比較し、DOCXへの変換と再読み込みも確かめる。 [公式リリース 3.14](https://github.com/jgm/pandoc/releases/tag/3.14) · [固定したソース](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89)
+PandocのライセンスはGPL-2.0-or-laterです。公式3.14のWindows用ZIPとMSIにはx86-64版が収録されています。[固定したソース](https://github.com/jgm/pandoc/tree/3dde36a9ddd68b8677397d9c59c891d9b8763b89) · [Windows ARM64ビルドガイド](../ports/pandoc/#日本語)
