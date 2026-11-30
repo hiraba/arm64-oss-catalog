@@ -1,0 +1,12 @@
+[submodule "guetzli"]
+	path = image/guetzli
+	url = https://github.com/google/guetzli.git
+[submodule "ww2ogg"]
+	path = audio/ww2ogg
+	url = https://github.com/hcs64/ww2ogg.git
+[submodule "maxcso"]
+	path = compression/maxcso
+	url = https://github.com/unknownbrackets/maxcso.git
+[submodule "SLADE"]
+	path = game-development/SLADE
+	url = https://github.com/sirjuddington/SLADE.git

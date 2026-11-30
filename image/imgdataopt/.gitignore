@@ -1,0 +1,17 @@
+*~
+a.out
+DEADJOE
+*.o
+imgdataopt
+imgdataopt.lz
+imgdataopt.exe
+imgdataopt.xstatic
+imgdataopt.xstatico3
+imgdataopt.darwinc32
+imgdataopt.darwinc64
+imgdataopt.tcc
+imgdataopt.tcclz
+/dist/
+/release/
+/png_test/png_test.tmp.*
+__pycache__/

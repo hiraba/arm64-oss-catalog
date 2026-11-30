@@ -1,0 +1,55 @@
+name: ARM64 release checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: image/imgdataopt
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install pinned Windows cross-compiler in the runner temp directory
+        env:
+          TOOLCHAIN: llvm-mingw-20261117-ucrt-macos-universal
+          SHA256: 98d340bbb8d46b09ad6886ffba88bd9d5415e131c316de48e6bd7647377446aa
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o compiler.tar.xz "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/$TOOLCHAIN.tar.xz"
+          echo "$SHA256  compiler.tar.xz" | shasum -a 256 -c -
+          tar xf compiler.tar.xz
+          echo "$RUNNER_TEMP/$TOOLCHAIN/bin" >> "$GITHUB_PATH"
+      - name: Run upstream fixtures with address and undefined behavior sanitizers
+        run: |
+          make macos-arm64 CFLAGS="-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all"
+          bash png_test/png_test.sh "$PWD/dist/macos-arm64/imgdataopt"
+      - name: Build and test source-matched release archives
+        run: ./scripts/package.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: arm64-release-candidates
+          path: image/imgdataopt/release/
+          if-no-files-found: error
+
+  windows:
+    needs: build
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: arm64-release-candidates
+          path: release
+      - name: Verify and exercise the packaged executable on Windows ARM64
+        shell: pwsh
+        run: |
+          if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'Arm64') { throw 'Expected an ARM64 OS' }
+          $zip = Get-ChildItem release -Recurse -Filter '*-windows-arm64.zip'
+          $expected = (Get-Content (Join-Path $zip.DirectoryName SHA256SUMS) | Where-Object { $_.EndsWith("  " + $zip.Name) }) -split '  '
+          if ((Get-FileHash $zip.FullName).Hash -ne $expected[0]) { throw 'Archive digest mismatch' }
+          Expand-Archive $zip.FullName -DestinationPath "$env:RUNNER_TEMP/port"
+          $exe = Get-ChildItem "$env:RUNNER_TEMP/port" -Recurse -Filter imgdataopt.exe
+          if ((Get-Content (Join-Path $exe.DirectoryName SOURCE_COMMIT)) -ne $env:GITHUB_SHA) { throw 'Source revision mismatch' }
+          python image/imgdataopt/tests/verify.py $exe.FullName
