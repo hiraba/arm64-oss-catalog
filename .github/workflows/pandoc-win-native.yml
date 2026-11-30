@@ -21,7 +21,10 @@ jobs:
           key: win-ghc-02693d8b17-pandoc314-${{ github.run_id }}
           restore-keys: win-ghc-02693d8b17-pandoc314-
       - name: Build Pandoc with static Haskell libraries and embedded data
-        run: python -u ports/pandoc-win-native/build.py C:\p output
+        shell: pwsh
+        run: |
+          python -u ports/pandoc-win-native/build.py C:\p output 2>&1 | Tee-Object -FilePath native-build.log
+          exit $LASTEXITCODE
       - name: Test Markdown, DOCX, Lua and JSON filters
         run: python ports/pandoc-win-native/check.py output/pandoc.exe C:\p\ghc\mingw\bin\clang.exe
       - name: Save compiled dependencies for subsequent builds
@@ -36,6 +39,7 @@ jobs:
         with:
           name: native-diagnostics
           path: |
+            native-build.log
             C:\p\src\dist-newstyle\cache\plan.json
             C:\p\store\logs\**
       - name: Upload tested native executable

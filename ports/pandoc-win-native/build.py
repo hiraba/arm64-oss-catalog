@@ -90,7 +90,9 @@ package hashable
 package pandoc
   flags: +embed_data_files
 package pandoc-cli
-  flags: +lua -server
+  flags: +lua +server
+package lua
+  flags: +cross-compile
 package digest
   flags: -pkg-config
 """.format(packages=" ".join("../" + x for x in patched))
@@ -98,7 +100,7 @@ package digest
     flags = ["--with-compiler=" + str(ghc), "--disable-optimization", "-j4"]
     target = "pandoc-cli:exe:pandoc"
     run(cabal, "build", "--dry-run", *flags, target, cwd=source)
-    run(cabal, "build", *flags, target, cwd=source)
+    run(cabal, "build", "--keep-going", *flags, target, cwd=source)
     exe = Path(subprocess.check_output([cabal, "list-bin", *flags, target], cwd=source, text=True).strip())
     pe_arm(exe)
     output.mkdir(parents=True, exist_ok=True)
