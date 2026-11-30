@@ -15,6 +15,12 @@ Use `python` on Windows. In a downloaded package, the recipe is `source/build.py
 
 The package contains the MIT-licensed project at commit `45e0bfab569bde6fe90c73d0357cd3c91acbe66e`, the lockfile, and the original, checksum-verified crate source archives used by the build for its target and build host. `source/crates.tsv` lists their digests and declared licenses. `licenses/` contains upstream notices, syntax/theme acknowledgements and Rust standard-library credits. The complete original source archives also retain embedded notices. To rebuild with an empty Cargo cache, provide access to crates.io. [Pinned source](https://github.com/dandavison/delta/tree/45e0bfab569bde6fe90c73d0357cd3c91acbe66e)
 
+The executable links ansi_colours 1.2.2 under LGPL-3.0-or-later. Its text is in `licenses/crates/ansi_colours-1.2.2.txt`, and the GPLv3 text is in `licenses/rust/GPL-3.0-or-later.txt`. You may modify that library and rebuild delta with it. Extract the delta archive and `source/crates/ansi_colours-1.2.2.crate` into neighboring directories, edit the crate, then run the following in the delta source directory. Substitute your target triple and use the same native toolchain as above. Cargo updates the local lockfile to record the replacement.
+
+```text
+cargo build --release --target aarch64-apple-darwin --features git2/vendored-libgit2 --config 'patch.crates-io.ansi_colours.path="../ansi_colours-1.2.2"'
+```
+
 ## 日本語
 
 delta は Git の差分を色分けし、ターミナルで対話式の Git クライアントも使えるツールです。カタログでは Windows ARM64 と Apple Silicon 用にビルドします。上流の 0.23.0 は Windows 向けに x86-64 版、macOS 向けに Apple Silicon 版を配布しています。[公式リリース](https://github.com/dandavison/delta/releases/tag/0.23.0)
@@ -31,3 +37,5 @@ python3 build.py delta ./out --check-only
 Windows では `python` を使います。配布物内のレシピは `source/build.py` です。`--check-only` に展開先を渡すと、CPU 形式、バージョン、TUI のヘルプ、Git 差分全体の色付けと内容の一致をオフラインで検査します。検査には Python と、macOS では lipo、otool が必要です。対話式 TUI の操作は端末で個別に確認してください。
 
 `source/` に固定した上流ソース、Cargo.lock、当該 OS のビルドで実際に使用したクレートの原本を同梱します。`source/crates.tsv` には各クレートのライセンス表記と SHA-256、`licenses/` にはライセンス・著作権表示、構文・テーマのクレジット、Rust 標準ライブラリの表示が入っています。[固定ソース](https://github.com/dandavison/delta/tree/45e0bfab569bde6fe90c73d0357cd3c91acbe66e)
+
+実行ファイルがリンクする ansi_colours 1.2.2 のライセンスは LGPL-3.0-or-later です。条文は `licenses/crates/ansi_colours-1.2.2.txt`、GPLv3 本文は `licenses/rust/GPL-3.0-or-later.txt` にあります。同梱ソースから改変版ライブラリとリンクできます。delta のアーカイブと `source/crates/ansi_colours-1.2.2.crate` を隣り合うディレクトリに展開し、ライブラリを編集します。delta のソースディレクトリで英語節の Cargo コマンドを実行してください。Windows のターゲット名は `aarch64-pc-windows-msvc` です。

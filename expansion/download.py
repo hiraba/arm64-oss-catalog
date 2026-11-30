@@ -10,7 +10,7 @@ from package import GROUPS
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("group", choices=GROUPS)
+    parser.add_argument("group", choices=[*GROUPS, "all"])
     parser.add_argument("release")
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
@@ -19,7 +19,8 @@ def main():
     repo = "hiraba/arm64-oss-catalog"
     command = ["gh", "release", "download", "--repo", repo, "--dir", directory]
     suffix = "-windows-arm64.zip" if os.name == "nt" else "-macos-arm64.tar.gz"
-    names = [p + suffix for p in GROUPS[args.group]]
+    groups = GROUPS if args.group == "all" else [args.group]
+    names = [p + suffix for group in groups for p in GROUPS[group]]
     for name in ["SHA256SUMS", *names]:
         command.extend(["--pattern", name])
     subprocess.run([*command, "--", args.release], check=True)

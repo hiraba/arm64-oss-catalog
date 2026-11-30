@@ -46,7 +46,7 @@ def check(exe):
             if stream.read(6) != b"PE\0\0\x64\xaa":
                 raise ValueError("Expected a native ARM64 PE executable")
     else:
-        subprocess.run(["lipo", "-verify_arch", "arm64", exe], check=True)
+        subprocess.run(["lipo", exe, "-verify_arch", "arm64"], check=True)
         for entry in subprocess.check_output(["otool", "-L", exe], text=True).splitlines()[1:]:
             if not entry.strip().startswith(("/usr/lib/", "/System/Library/")):
                 raise ValueError(f"Unexpected runtime dependency: {entry}")

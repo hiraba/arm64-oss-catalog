@@ -69,7 +69,7 @@ def check(group, project, target, dest):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("action", choices=("build", "check"))
-    p.add_argument("group", choices=GROUPS)
+    p.add_argument("group", choices=[*GROUPS, "all"])
     p.add_argument("dest", type=Path)
     args = p.parse_args()
     system = platform.system()
@@ -78,17 +78,19 @@ def main():
     target = "windows" if system == "Windows" else "macos"
     dest = args.dest.resolve()
     dest.mkdir(parents=True, exist_ok=True)
-    for project in GROUPS[args.group]:
-        print(f"::group::{args.action} {project} on {target}", flush=True)
-        if args.action == "build":
-            with tempfile.TemporaryDirectory() as tmp:
-                out = Path(tmp) / "package"
-                subprocess.run([sys.executable, ROOT / args.group / "build.py",
-                                project, out], check=True)
-                archive(project, target, out, dest)
-        else:
-            check(args.group, project, target, dest)
-        print("::endgroup::", flush=True)
+    groups = GROUPS if args.group == "all" else [args.group]
+    for group in groups:
+        for project in GROUPS[group]:
+            print(f"::group::{args.action} {project} on {target}", flush=True)
+            if args.action == "build":
+                with tempfile.TemporaryDirectory() as tmp:
+                    out = Path(tmp) / "package"
+                    subprocess.run([sys.executable, ROOT / group / "build.py",
+                                    project, out], check=True)
+                    archive(project, target, out, dest)
+            else:
+                check(group, project, target, dest)
+            print("::endgroup::", flush=True)
 
 
 if __name__ == "__main__":
