@@ -22,6 +22,14 @@ curl -fsSL --retry 3 https://hackage-content.haskell.org/package/file-embed-0.0.
 echo '5f18672eff936355557cdd163905451205d7ee22742edac313dd27cf42a3f415  file-embed.tar.gz' | sha256sum --check
 tar -xf file-embed.tar.gz
 printf '\000\101\377\015\012' > binary-resource.bin
+cat > ReadBytes.hs <<'HS'
+import qualified Data.ByteString as B
+main :: IO ()
+main = B.readFile "binary-resource.bin" >>= B.writeFile "ordinary-read.bin"
+HS
+"$ghc" "${flags[@]}" ReadBytes.hs -o read-bytes.exe
+"$PANDOC_WINE" read-bytes.exe
+cmp binary-resource.bin ordinary-read.bin
 cat > Embed.hs <<'HS'
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
@@ -31,7 +39,7 @@ main :: IO ()
 main = B.writeFile "recovered.bin" $(embedFile "binary-resource.bin")
 HS
 "$ghc" "${flags[@]}" -fexternal-interpreter -pgmi "$src/wine-iserv.py" \
-  -fprefer-byte-code -fbyte-code-and-object-code -ifile-embed-0.0.16.0 \
+  -fobject-code -ifile-embed-0.0.16.0 \
   -package template-haskell -package directory -package bytestring -package filepath \
   Embed.hs -o embed.exe
 "$PANDOC_WINE" embed.exe
