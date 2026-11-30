@@ -83,6 +83,8 @@ public static class FlipsDialogs {
     }
     static bool FileNameEdit(IntPtr control, IntPtr dialog) {
         if (Class(control) != "Edit" || !IsWindowVisible(control) || !IsWindowEnabled(control)) return false;
+        // The Windows 11 Save dialog hosts the filename inside a DirectUI combo.
+        if (GetDlgCtrlID(control) == 1001 && Class(GetParent(control)) == "ComboBox") return true;
         for (var w = control; w != IntPtr.Zero && w != dialog; w = GetParent(w))
             if (GetDlgCtrlID(w) == 1148 || GetDlgCtrlID(w) == 1152) return true;
         return false;
