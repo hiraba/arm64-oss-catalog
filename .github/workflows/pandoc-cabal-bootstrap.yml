@@ -1,0 +1,53 @@
+name: Native Cabal for the Windows ARM64 Pandoc build
+on:
+  workflow_dispatch:
+  push:
+    branches: [build/pandoc-arm64-cabal]
+    paths: ['.github/workflows/pandoc-cabal-bootstrap.yml']
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    runs-on: windows-11-arm
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Windows ARM64 GHC and unpack its matching build scripts
+        shell: python
+        run: |
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, str(Path("ports/pandoc-win-native").resolve()))
+          from build import unpack, pe_arm
+          root = Path("C:/cb")
+          root.mkdir()
+          unpack(root, "ghc.tar.gz", root / "ghc", 1)
+          unpack(root, "hsc2hs.tar.gz", root / "hsc")
+          unpack(root, "patches.tar.gz", root / "meop", 1)
+          pe_arm(root / "ghc/bin/ghc.exe")
+      - name: Compile Cabal with GHC and run its self-host check
+        shell: pwsh
+        run: |
+          $env:PATH = "C:\cb\ghc\bin;C:\cb\ghc\mingw\bin;$env:PATH"
+          & C:\cb\meop\scripts\build-cabal-on-host.ps1 -Ghc C:\cb\ghc\bin\ghc.exe -Work C:\cb\work -CabalVersion 3.18.2.0 -BuildVersion 3.18.1.0 -CabalSha256 7430982fd2aedef41539155d819e7e24349c664206ecf8c6e53c1c31acdbe630 -Hsc2hsArchive C:\cb\hsc2hs.tar.gz -PatchesDir C:\cb\meop\scripts\patches -Jobs 4
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify the native package manager outside its build directory
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          $version = & C:\cb\work\bin\cabal.exe --numeric-version
+          if ($LASTEXITCODE -ne 0 -or $version -ne '3.18.1.0') { throw "cabal.exe returned $version" }
+          $digest = (Get-FileHash C:\cb\work\bin\cabal.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Encoding ascii C:\cb\work\bin\SHA256SUMS "$digest  cabal.exe"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cabal-windows-arm64
+          path: C:\cb\work\bin\
+          if-no-files-found: error
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cabal-bootstrap-logs
+          path: C:\cb\work\logs\
