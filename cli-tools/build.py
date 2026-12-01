@@ -28,7 +28,7 @@ def build(project, out, catalog):
         raise RuntimeError("Use a native Windows or macOS ARM64 build host")
     out.mkdir(exist_ok=True, parents=True)
     with tempfile.TemporaryDirectory() as temporary, tempfile.TemporaryDirectory(dir=out) as staging:
-        root = Path(temporary)
+        root = Path(temporary).resolve()
         src = root / "src"
         run("git", "-c", "core.longpaths=true", "clone", "--quiet", "--depth=1", "--branch",
             project["tag"], "https://github.com/" + project["repository"], src)
@@ -46,7 +46,7 @@ def build(project, out, catalog):
             for line in proc.stdout:
                 msg = json.loads(line)
                 if msg["reason"] == "compiler-artifact":
-                    location = Path(msg["manifest_path"]).parent
+                    location = Path(msg["manifest_path"]).resolve().parent
                     if not location.is_relative_to(src):
                         crates.add(location)
             if proc.wait():

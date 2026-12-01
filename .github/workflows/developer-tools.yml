@@ -61,7 +61,7 @@ jobs:
           if [[ "$PLATFORM" == "macos" ]]; then
             unzip -q "dist/$PROJECT-$PLATFORM-arm64.zip" -d unpacked
           else
-            tar -xf "dist/$PROJECT-$PLATFORM-arm64.zip" -C unpacked
+            python3 -m zipfile -e "dist/$PROJECT-$PLATFORM-arm64.zip" unpacked
           fi
           python3 unpacked/recipe/check.py "$PROJECT" unpacked
       - if: inputs.tag == ''

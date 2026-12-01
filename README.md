@@ -2,9 +2,9 @@
 
 [日本語](#日本語)
 
-Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The catalog covers 36 projects. The table below lists the original 12. The expansion adds 11 command-line projects, and three ROM tools have native release packages. A further ten projects have Windows ARM64 builds and links to their official Apple Silicon downloads. The build guides describe the exact operations tested and any runtime dependencies.
+Open-source tools for Apple Silicon and Windows on Arm, grouped by use. The catalog covers 46 projects. The table below lists the original 12. The expansion adds 11 command-line projects, and three ROM tools have native release packages. A further ten projects have Windows ARM64 builds and links to their official Apple Silicon downloads. The latest ten additions include native Mac builds of b3sum and git-absorb. The build guides describe the exact operations tested and any runtime dependencies.
 
-[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) · [Build and test the ports](ports/) · [11 additional projects by use](expansion/) · [Three ROM tools and downloads](next/) · [Ten Windows ARM64 CLI downloads by use](cli-tools/)
+[Download the nine native ports](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Pandoc for Windows ARM64](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) · [Build and test the ports](ports/) · [11 additional projects by use](expansion/) · [Three ROM tools and downloads](next/) · [Ten Windows ARM64 CLI downloads by use](cli-tools/) · [Ten more developer and terminal tools](developer-tools/)
 
 | Category | Project | Use | ARM64 status |
 | --- | --- | --- | --- |
@@ -42,9 +42,9 @@ The catalog index and category notes use the MIT license. Each project retains i
 
 ## 日本語
 
-Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています。掲載は計36件です。下表に当初の12件を掲載し、追加のCLI 11件とARM64版を配布するROM用ツール3件を別表にまとめています。さらに10件のWindows ARM64版と公式Apple Silicon版を用途別に掲載しました。ビルドガイドには検証した操作と実行時の依存関係を記載しています。
+Apple SiliconとWindows on Arm向けのOSSを用途別に整理しています。掲載は計46件です。下表に当初の12件を掲載し、追加のCLI 11件とARM64版を配布するROM用ツール3件を別表にまとめています。さらに10件のWindows ARM64版と公式Apple Silicon版を用途別に掲載しました。今回の追加10件にはb3sumとgit-absorbのMac版も含みます。ビルドガイドには検証した操作と実行時の依存関係を記載しています。
 
-[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) · [ビルドと動作試験](ports/#日本語) · [追加11件を用途別に見る](expansion/#日本語) · [ROM用ツール3件の配布と検証](next/#日本語) · [Windows ARM64版CLI 10件を用途別に見る](cli-tools/#日本語)
+[9件のネイティブ版をダウンロード](https://github.com/hiraba/arm64-oss-catalog/releases/tag/catalog-arm64-rc1) · [Windows ARM64用Pandoc](https://github.com/hiraba/arm64-oss-catalog/releases/tag/pandoc-native-3.14-arm64.2) · [ビルドと動作試験](ports/#日本語) · [追加11件を用途別に見る](expansion/#日本語) · [ROM用ツール3件の配布と検証](next/#日本語) · [Windows ARM64版CLI 10件を用途別に見る](cli-tools/#日本語) · [追加の開発・端末ツール10件](developer-tools/#日本語)
 
 | 用途 | OSS | できること | ARM64の対応状況 |
 | --- | --- | --- | --- |
