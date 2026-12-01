@@ -1,10 +1,15 @@
 name: Native Go utilities
 on:
   push:
-    branches: [ports/go-utilities-december]
-    paths: ['go-tools/**', '.github/workflows/go-tools.yml']
+    branches: [ports/go-utilities-december, ports/platform-utilities]
+    paths: ['go-tools/**', 'platform-tools/**', '.github/workflows/go-tools.yml']
   workflow_dispatch:
     inputs:
+      catalog:
+        description: Catalog group
+        type: choice
+        options: [go-tools, platform-tools]
+        default: go-tools
       tag:
         description: Existing release tag for download-only verification
         required: false
@@ -18,19 +23,21 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.targets.outputs.matrix }}
+      catalog: ${{ steps.targets.outputs.catalog }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - id: targets
         env:
+          CATALOG: ${{ inputs.catalog || (github.ref_name == 'ports/platform-utilities' && 'platform-tools' || 'go-tools') }}
           PROJECTS: ${{ inputs.projects }}
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           python3 - <<'PY'
           import json, os, re
           from pathlib import Path
-          projects = json.loads(Path("go-tools/projects.json").read_text())
+          projects = json.loads((Path(os.environ["CATALOG"]) / "projects.json").read_text())
           selector = re.search(r"^Build projects: (.+)$", os.environ["MESSAGE"], re.M)
           selected = set((os.environ["PROJECTS"] or (selector[1] if selector else "")).split())
           assert selected <= {p["id"] for p in projects}
@@ -38,9 +45,12 @@ jobs:
           for p in projects:
               if selected and p["id"] not in selected:
                   continue
-              for runner in ["windows-11-arm"] + (["macos-15"] if p["mac_arch"] == "x86_64" else []):
-                  matrix.append({"project":p["id"], "os":runner})
+              platforms = p.get("platforms", ["windows"] + (["macos"] if p["mac_arch"] == "x86_64" else []))
+              for platform in platforms:
+                  runner = {"windows": "windows-11-arm", "macos": "macos-15"}[platform]
+                  matrix.append({"project": p["id"], "os": runner, "cgo": p.get("cgo", False)})
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("catalog=" + os.environ["CATALOG"], file=f)
               print("matrix=" + json.dumps({"include": matrix}), file=f)
           PY
   native:
@@ -55,6 +65,7 @@ jobs:
       run:
         shell: bash
     env:
+      CATALOG: ${{ needs.plan.outputs.catalog }}
       PROJECT: ${{ matrix.project }}
       PLATFORM: ${{ matrix.os == 'macos-15' && 'macos' || 'windows' }}
       TAG: ${{ inputs.tag }}
@@ -67,9 +78,21 @@ jobs:
         with:
           go-version: '1.27.4'
           cache: false
+      - name: Install pinned ARM64 C compiler for SQLite
+        if: inputs.tag == '' && matrix.cgo && runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $name = 'llvm-mingw-20261117-ucrt-aarch64'
+          $zip = Join-Path $env:RUNNER_TEMP "$name.zip"
+          curl.exe --fail --location --retry 3 "https://github.com/mstorsjo/llvm-mingw/releases/download/20261117/$name.zip" -o $zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash $zip).Hash -ne 'c7f56de1d7aca15196c19083a799205390397b8b87a825aec3485e1e4f3c2cdd') { throw 'Compiler digest mismatch' }
+          tar -xf $zip -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Join-Path $env:RUNNER_TEMP "$name/bin" >> $env:GITHUB_PATH
       - name: Build and package
         if: inputs.tag == ''
-        run: python3 go-tools/build.py "$PROJECT" dist
+        run: python3 go-tools/build.py --catalog "$CATALOG" "$PROJECT" dist
       - name: Verify release asset digest
         if: inputs.tag != ''
         env:
