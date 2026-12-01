@@ -69,7 +69,7 @@ def check(name, directory):
             (root / "sub").mkdir()
             (root / "sub/資料.txt").write_bytes(b"document")
             (root / ".hidden.txt").touch()
-            args = {"eza": ["--tree", "--color=never"], "lsd": ["--tree", "--color", "never", "--icon", "never"],
+            args = {"eza": ["--tree", "--color=never", "."], "lsd": ["--tree", "--color", "never", "--icon", "never"],
                     "erd": ["--color", "none"]}[name]
             tree = run(*args)
             assert "sub" in tree and "資料.txt" in tree and ".hidden.txt" not in tree, tree

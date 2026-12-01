@@ -1,6 +1,6 @@
 # ARM64 file and terminal utilities
 
-Download a ZIP for your operating system and extract it. For example, run `.\eza.exe --tree` in PowerShell or `./eza --tree` in a Mac terminal to list the current directory as a tree. The catalog provides ten Windows packages and three Mac packages. [Downloads and SHA256SUMS](https://github.com/hiraba/arm64-oss-catalog/releases/tag/file-tools-arm64-2026.12.1) · [日本語](#日本語)
+Download a ZIP for your operating system and extract it. For example, run `.\eza.exe --tree .` in PowerShell or `./eza --tree .` in a Mac terminal to list the current directory as a tree. The catalog provides ten Windows packages and three Mac packages. [Downloads and SHA256SUMS](https://github.com/hiraba/arm64-oss-catalog/releases/tag/file-tools-arm64-2026.12.1) · [日本語](#日本語)
 
 | Use | Tool and upstream release | Windows ARM64 | Apple Silicon | Functional check |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Each catalog ZIP contains the executable, upstream source and license, sources a
 
 ## 日本語
 
-使いたいOS用のZIPを展開してください。たとえばPowerShellで `.\eza.exe --tree`、Macのターミナルで `./eza --tree` を実行すると、現在のフォルダーをツリー表示できます。カタログではWindows版10本・Mac版3本を配布しています。[ダウンロードとSHA256SUMS](https://github.com/hiraba/arm64-oss-catalog/releases/tag/file-tools-arm64-2026.12.1)
+使いたいOS用のZIPを展開してください。たとえばPowerShellで `.\eza.exe --tree .`、Macのターミナルで `./eza --tree .` を実行すると、現在のフォルダーをツリー表示できます。カタログではWindows版10本・Mac版3本を配布しています。[ダウンロードとSHA256SUMS](https://github.com/hiraba/arm64-oss-catalog/releases/tag/file-tools-arm64-2026.12.1)
 
 | 用途 | OSS・公式リリース | Windows ARM64 | Apple Silicon | 確認した操作 |
 | --- | --- | --- | --- | --- |
