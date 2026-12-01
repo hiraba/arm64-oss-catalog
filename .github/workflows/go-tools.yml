@@ -1,14 +1,14 @@
 name: Native Go utilities
 on:
   push:
-    branches: [ports/go-utilities-december, ports/platform-utilities]
-    paths: ['go-tools/**', 'platform-tools/**', '.github/workflows/go-tools.yml']
+    branches: [ports/go-utilities-december, ports/platform-utilities, ports/workbench-utilities]
+    paths: ['go-tools/**', 'platform-tools/**', 'workbench-tools/**', '.github/workflows/go-tools.yml']
   workflow_dispatch:
     inputs:
       catalog:
         description: Catalog group
         type: choice
-        options: [go-tools, platform-tools]
+        options: [go-tools, platform-tools, workbench-tools]
         default: go-tools
       tag:
         description: Existing release tag for download-only verification
@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - id: targets
         env:
-          CATALOG: ${{ inputs.catalog || (github.ref_name == 'ports/platform-utilities' && 'platform-tools' || 'go-tools') }}
+          CATALOG: ${{ inputs.catalog || (github.ref_name == 'ports/workbench-utilities' && 'workbench-tools' || github.ref_name == 'ports/platform-utilities' && 'platform-tools' || 'go-tools') }}
           PROJECTS: ${{ inputs.projects }}
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |

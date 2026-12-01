@@ -110,7 +110,7 @@ def build(project, destination, work, recipe=HERE):
             archive.write(overlay["Zip"], "source/darwin-x-sys.zip", compress_type=zipfile.ZIP_STORED)
         archive.write(sources, "source/upstream.tar.gz", compress_type=zipfile.ZIP_STORED)
         for path in source.iterdir():
-            if path.is_file() and path.name.lower().startswith(("license", "copying", "notice", "authors", "copyright")):
+            if path.is_file() and path.name.lower().startswith(("license", "licence", "copying", "notice", "authors", "copyright")):
                 archive.write(path, "licenses/" + path.name)
         archive.write(Path(output("go", "env", "GOROOT", env=env)) / "LICENSE", "licenses/Go-LICENSE")
         archive.write(Path(__file__), "recipe/build.py")
