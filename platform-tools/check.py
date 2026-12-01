@@ -1,5 +1,5 @@
 """Native acceptance tests using temporary files and loopback services."""
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import email
 import email.utils
 import hashlib
@@ -15,6 +15,7 @@ import sqlite3
 import struct
 import subprocess
 import sys
+import tarfile
 import tempfile
 import threading
 import time
@@ -257,9 +258,9 @@ func main() {
             env["DATABASE_URL"]="sqlite:catalog.sqlite3"
             run("--no-dump-schema","up")
         else:
-            with sqlite3.connect(work/"catalog.sqlite3") as c:c.execute("CREATE TABLE catalog_item(id integer)")
-            assert "catalog_item" in run("ls","sqlite://catalog.sqlite3")
-        with sqlite3.connect(work/"catalog.sqlite3") as c:
+            with closing(sqlite3.connect(work/"catalog.sqlite3")) as c, c:c.execute("CREATE TABLE catalog_item(id integer)")
+            assert "catalog_item" in run("ls","--dsn","sqlite://catalog.sqlite3")
+        with closing(sqlite3.connect(work/"catalog.sqlite3")) as c, c:
             assert c.execute("SELECT count(*) FROM sqlite_master WHERE name='catalog_item'").fetchone()==(1,)
     elif name=="trdsql":
         put("sales.csv","v\n17\n25\n")
@@ -284,7 +285,15 @@ func main() {
                 conn.sendall(b"SET catalog one POINT 35 139\r\n")
                 assert b"ok" in reader.readline().lower()
                 conn.sendall(b"GET catalog one POINT\r\n")
-                assert b"139" in reader.readline()
+                # GET POINT returns a RESP array of two bulk strings.
+                assert reader.readline()==b"*2\r\n"
+                coords=[]
+                for _ in range(2):
+                    size=reader.readline()
+                    assert size.startswith(b"$"),size
+                    coords.append(float(reader.read(int(size[1:]))))
+                    assert reader.read(2)==b"\r\n"
+                assert coords==[35,139],coords
     elif name=="gotestfmt":
         put("go.mod","module example.com/catalog\n\ngo 1.23\n")
         put("demo_test.go",'package catalog\nimport "testing"\nfunc TestCatalog(t *testing.T) { t.Log("catalog fixture") }\n')
@@ -308,11 +317,13 @@ func main() {
         with service("--address","127.0.0.1","--port",port,"."):
             assert get_page(port,"/note.txt")==b"local dev server"
     elif name=="melt":
-        run("-q","-t","ed25519","-N","","-f","sample",tool="ssh-keygen")
-        seed=run("sample").strip()
-        assert len(seed.split())>=12
-        run("restore","--seed",seed,"restored")
-        assert run("-y","-f","sample",tool="ssh-keygen").split()[:2]==run("-y","-f","restored",tool="ssh-keygen").split()[:2]
+        # This public upstream test key and BIP39 vector are shipped in the source archive.
+        with tarfile.open(exe.parent/"source/upstream.tar.gz") as archive:
+            fixture=archive.extractfile("cmd/melt/testdata/id_ed25519").read()
+        (work/"sample").write_bytes(fixture)
+        expected=("alter gap broom kitten orient over settle work honey rule coach system "
+                  "wage effort mask void solid devote divert quarter quote broccoli jaguar lady")
+        assert run("sample").strip()==expected
     elif name=="chamber":
         out=run("-b","null","exec","catalog","--",sys.executable,"-c","print(6*7)")
         assert "42" in out
@@ -321,7 +332,7 @@ func main() {
         run("admin","migrate")
         files=[p for p in work.rglob("*") if p.is_file() and p.open("rb").read(16)==b"SQLite format 3\0"]
         assert files
-        with sqlite3.connect(files[0]) as c:assert c.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0]>1
+        with closing(sqlite3.connect(files[0])) as c:assert c.execute("SELECT count(*) FROM sqlite_master WHERE type='table'").fetchone()[0]>1
     elif name=="deck":
         out=run("doctor")
         assert "credentials" in out.lower() and "Setup Guide" in out

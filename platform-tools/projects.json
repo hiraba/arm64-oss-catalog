@@ -656,7 +656,11 @@
       "main.Version=v0.6.2",
       "main.CommitSHA=4d0ac4b6139921eda7a893d00638a957cdab044b",
       "main.CommitDate=2024-08-06T19:18:46Z"
-    ]
+    ],
+    "native_tests": {
+      "package": "./cmd/melt",
+      "pattern": "^TestBackupRestoreKnownKey$"
+    }
   },
   {
     "id": "modd",
