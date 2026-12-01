@@ -2,7 +2,7 @@
 
 [日本語](#日本語)
 
-Community builds of 30 projects. The Windows executables in the linked upstream releases were Intel x86 or x86-64. Three also shipped Intel-only macOS releases. For the other 27, the macOS link opens the upstream release with an Apple Silicon binary.
+Community builds of 30 projects. On December 1, 2026, the 54 Windows packages in the linked releases contained only Intel x86 or x86-64 executables. Three also shipped Intel-only macOS releases. For the other 27, the macOS link opens the upstream release with an Apple Silicon binary.
 
 Each ZIP includes the executable, pinned upstream source, sources and licenses for linked Go modules, build metadata, and a native acceptance test. Download the ZIP for your OS and verify it against SHA256SUMS. Extract it and run the executable in a terminal. Git-based commands need Git, and Staticcheck needs Go. VHS recording and k3d cluster creation need additional upstream runtime dependencies. The table lists the operations exercised.
 
@@ -68,6 +68,10 @@ Each ZIP includes the executable, pinned upstream source, sources and licenses f
 | [doggo v1.4.2](https://github.com/mr-karan/doggo/releases/tag/v1.4.2) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/go-utilities-arm64-2026.12.1/doggo-windows-arm64.zip) | [Upstream](https://github.com/mr-karan/doggo/releases/tag/v1.4.2) | Resolve an A record using a loopback DNS fixture |
 | [k3d v5.9.0](https://github.com/k3d-io/k3d/releases/tag/v5.9.0) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/go-utilities-arm64-2026.12.1/k3d-windows-arm64.zip) | [Upstream](https://github.com/k3d-io/k3d/releases/tag/v5.9.0) | Generate a Kubernetes cluster configuration |
 
+### Port changes
+
+hub updates `golang.org/x/sys` for the Windows ARM64 system-call definitions. horcrux gains a Go module and restores its documented `bind` and directory forms. sequin skips terminal background detection when input or output is redirected. Other tools use the pinned upstream code and the ARM64 build recipe.
+
 ### Build and test
 
 Use Git, Python 3.11+ and Go 1.27.4 on an ARM64 Mac or Windows machine. From this directory, replace PROJECT with an ID from the table. To run the packaged test, extract the ZIP first and pass its directory in place of UNPACKED.
@@ -79,7 +83,7 @@ python UNPACKED/recipe/check.py PROJECT UNPACKED
 
 ## 日本語
 
-30件のコミュニティビルドです。表の各公式リリースにあるWindows実行ファイルはIntel x86またはx86-64でした。macOS版もIntelのみだった3件はApple Silicon向けにビルドしました。ほかの27件のmacOS欄はApple Silicon版を配布している上流リリースへのリンクです。
+30件のコミュニティビルドです。2026年12月1日に各公式リリースのWindows向け54パッケージを展開し、実行ファイルがすべてIntel x86またはx86-64であることを確認しました。macOS版もIntelのみだった3件はApple Silicon向けにビルドしました。ほかの27件のmacOS欄はApple Silicon版を配布している上流リリースへのリンクです。
 
 ZIPには実行ファイル、固定した上流ソース、リンクしたGoモジュールのソースとライセンス、ビルド情報、機能試験を同梱しています。対象OSのZIPを取得し、SHA256SUMSと照合してから展開して端末で実行してください。Gitを使う操作にはGit、StaticcheckにはGoが必要です。VHSでの録画やk3dでのクラスタ起動には別途、上流指定の実行環境が必要です。各ツールで検証する操作は表に記載しています。
 
@@ -144,6 +148,10 @@ ZIPには実行ファイル、固定した上流ソース、リンクしたGoモ
 | --- | --- | --- | --- |
 | [doggo v1.4.2](https://github.com/mr-karan/doggo/releases/tag/v1.4.2) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/go-utilities-arm64-2026.12.1/doggo-windows-arm64.zip) | [公式](https://github.com/mr-karan/doggo/releases/tag/v1.4.2) | ローカルのDNSサーバーに問い合わせてAレコードを検証 |
 | [k3d v5.9.0](https://github.com/k3d-io/k3d/releases/tag/v5.9.0) | [ZIP](https://github.com/hiraba/arm64-oss-catalog/releases/download/go-utilities-arm64-2026.12.1/k3d-windows-arm64.zip) | [公式](https://github.com/k3d-io/k3d/releases/tag/v5.9.0) | Kubernetesクラスタの設定ファイルを生成 |
+
+### 移植時の変更
+
+hubはWindows ARM64のシステムコール定義を含む版に `golang.org/x/sys` を更新しました。horcruxにはGoモジュールを追加し、上流READMEにある `bind` とディレクトリ指定による復元を修正しました。sequinは入出力が端末以外の場合に端末背景色の問い合わせを省きます。ほかのツールは固定した上流ソースをARM64向けにビルドします。
 
 ### ビルドと試験
 

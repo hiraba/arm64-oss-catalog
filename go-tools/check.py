@@ -141,7 +141,13 @@ def check(name, exe, work):
         assert len(parts) == 3
         parts[0].unlink()
         (work / "sample.bin").unlink()
-        run("bind", ".")
+        run("bind")
+        assert (work / "sample.bin").read_bytes() == payload
+        (work / "sample.bin").unlink()
+        (work / "pieces").mkdir()
+        for fragment in parts[1:]:
+            fragment.rename(work / "pieces" / fragment.name)
+        run("bind", "pieces")
         assert (work / "sample.bin").read_bytes() == payload
     elif name == "go-junit-report":
         root = ET.fromstring(run(stdin="=== RUN   TestCatalog\n--- PASS: TestCatalog (0.00s)\nPASS\nok  \texample.com/demo\t0.001s\n"))

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -84,12 +85,16 @@ def build(project, destination, work):
         archive.write(Path(output("go", "env", "GOROOT", env=env)) / "LICENSE", "licenses/Go-LICENSE")
         for filename in ("build.py", "check.py", "projects.json", "README.md"):
             archive.write(HERE / filename, "recipe/" + filename)
+        notices = HERE / "notices" / project["id"]
+        if notices.is_dir():
+            for notice in sorted(notices.iterdir()):
+                archive.write(notice, "licenses/" + notice.name)
+                archive.write(notice, "recipe/notices/" + project["id"] + "/" + notice.name)
         if patch.exists():
             archive.write(patch, "recipe/patches/" + patch.name)
         archive.writestr("build-info.json", json.dumps(info, indent=2) + "\n")
         dependencies(archive, info.get("Deps", []), source, env)
     destination.mkdir(parents=True, exist_ok=True)
-    import shutil
     shutil.move(str(work / name), str(destination / name))
 
 

@@ -1,0 +1,6 @@
+horcrux carries its upstream MIT license. The upstream source files
+pkg/shamir/shamir.go and pkg/shamir/tables.go credit HashiCorp Vault's
+Shamir implementation. The Vault source and its Mozilla Public License 2.0
+are available at https://github.com/hashicorp/vault/tree/v1.0.0/shamir
+and https://github.com/hashicorp/vault/blob/v1.0.0/LICENSE.
+The corresponding horcrux sources are included in source/upstream.tar.gz.

@@ -566,7 +566,14 @@
       "horcrux_0.2_Darwin_x86_64.tar.gz"
     ],
     "package": ".",
-    "symbols": []
+    "symbols": [],
+    "additional_mac_checks": [
+      {
+        "file": "horcrux_0.2_Darwin_32-bit.tar.gz",
+        "sha256": "72d7f1a507a7c46ec77eabb0008d22ee8b6a92cdc314ec7e9d8cd3f80f983c70",
+        "arch": "i386"
+      }
+    ]
   },
   {
     "id": "git-wt",

@@ -7,3 +7,45 @@ index 0000000..3d1923d
 +module github.com/jesseduffield/horcrux
 +
 +go 1.20
+diff --git a/main.go b/main.go
+index 74b7f39..3d69e9c 100644
+--- a/main.go
++++ b/main.go
+@@ -26,9 +26,8 @@ func main() {
+ 	if len(os.Args) < 2 {
+ 		usage()
+ 	}
+-	switch os.Args[len(os.Args)-2] {
+-
+-	case "bind":
++	switch {
++	case os.Args[1] == "bind" && len(os.Args) <= 3:
+ 		var dir string
+ 		if len(os.Args) == 2 {
+ 			dir = "."
+@@ -38,10 +37,7 @@ func main() {
+ 		if err := bind(dir); err != nil {
+ 			log.Fatal(err)
+ 		}
+-	case "split":
+-		if len(os.Args) == 2 {
+-			usage()
+-		}
++	case len(os.Args) >= 3 && os.Args[len(os.Args)-2] == "split":
+ 		path := os.Args[len(os.Args)-1]
+ 		if err := split(path); err != nil {
+ 			log.Fatal(err)
+@@ -210,11 +206,11 @@ func bind(dir string) error {
+ 	horcruxFiles := []*os.File{}
+ 
+ 	for _, filename := range filenames {
+-		file, err := os.Open(filename)
+-		defer file.Close()
++		file, err := os.Open(filepath.Join(dir, filename))
+ 		if err != nil {
+ 			return err
+ 		}
++		defer file.Close()
+ 
+ 		scanner := bufio.NewScanner(file)
+ 		header := &horcruxHeader{}
