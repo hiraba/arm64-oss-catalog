@@ -1,29 +1,56 @@
 name: Native developer tools
 on:
   push:
-    branches: [ports/native-tools-december]
-    paths: ['developer-tools/*.py', 'developer-tools/projects.json', 'cli-tools/build.py', '.github/workflows/developer-tools.yml']
+    branches: [ports/native-tools-december, ports/files-utilities-december]
+    paths: ['file-tools/*.py', 'file-tools/projects.json', 'developer-tools/*.py', 'developer-tools/projects.json', 'cli-tools/build.py', '.github/workflows/developer-tools.yml']
   workflow_dispatch:
     inputs:
+      catalog:
+        description: Catalog group to build or verify
+        type: choice
+        options: [developer-tools, file-tools]
+        default: developer-tools
       tag:
         description: Existing release tag for download-only tests
         required: false
 permissions:
   contents: read
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+      catalog: ${{ steps.targets.outputs.catalog }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: targets
+        env:
+          CATALOG: ${{ inputs.catalog || (github.ref_name == 'ports/files-utilities-december' && 'file-tools' || 'developer-tools') }}
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          group = os.environ["CATALOG"]
+          projects = json.loads((Path(group) / "projects.json").read_text())
+          targets = [{"project": p["id"], "os": "windows-11-arm"} for p in projects]
+          targets.extend({"project": p["id"], "os": "macos-15"} for p in projects
+                         if p["mac_arch"] in {"x86_64", "no-release-asset"})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("matrix=" + json.dumps({"include": targets}), file=out)
+              print("catalog=" + group, file=out)
+          PYTHON
   native:
+    needs: plan
     name: ${{ matrix.project }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix:
-        project: [b3sum, git-absorb, stylua, fselect, topgrade, presenterm, numbat, cargo-insta, vivid, sk]
-        os: [windows-11-arm]
-        include:
-          - {project: b3sum, os: macos-15}
-          - {project: git-absorb, os: macos-15}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
+      CATALOG: ${{ needs.plan.outputs.catalog }}
       PROJECT: ${{ matrix.project }}
       TAG: ${{ inputs.tag }}
       PLATFORM: ${{ matrix.os == 'macos-15' && 'macos' || 'windows' }}
@@ -40,7 +67,7 @@ jobs:
         if: inputs.tag == ''
         run: |
           rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
-          python3 cli-tools/build.py --catalog developer-tools "$PROJECT" dist
+          python3 cli-tools/build.py --catalog "$CATALOG" "$PROJECT" dist
       - name: Download public package and verify SHA-256
         if: inputs.tag != ''
         env:

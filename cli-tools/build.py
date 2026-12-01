@@ -61,9 +61,13 @@ def build(project, out, catalog):
         with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=6, strict_timestamps=False) as z:
             z.write(exe, exe.name)
             z.write(upstream, "source/upstream.tar.gz", zipfile.ZIP_STORED)
-            for p in src.glob("LICENSE*"):
-                if p.is_file():
-                    z.write(p, "licenses/" + p.name)
+            for notice in sorted(src.iterdir()):
+                if not notice.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "UNLICENSE")):
+                    continue
+                paths = sorted(notice.rglob("*")) if notice.is_dir() else [notice]
+                for path in paths:
+                    if path.is_file():
+                        z.write(path, "licenses/" + path.relative_to(src).as_posix())
             z.write(Path(__file__), "recipe/build.py")
             for fname in ("check.py", "projects.json"):
                 z.write(catalog / fname, "recipe/" + fname)

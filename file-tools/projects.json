@@ -1,0 +1,262 @@
+[
+  {
+    "id": "eza",
+    "repository": "eza-community/eza",
+    "tag": "v0.23.5",
+    "commit": "98442ab17c2c3738701b62a7e060b1431ae2d6ea",
+    "stars": 24162,
+    "license": "EUPL-1.2",
+    "upstream_windows": [
+      {
+        "asset": "eza.exe_x86_64-pc-windows-gnu.tar.gz",
+        "sha256": "bbef561f5cfc8e778649b65e69c9c6e4c836c0fbe83ee3d0a5128091d797ed8a",
+        "executables": {
+          "./eza.exe": "0x8664"
+        }
+      },
+      {
+        "asset": "eza.exe_x86_64-pc-windows-gnu.zip",
+        "sha256": "c830638c844a5b89d39ba662b5549903a71fa539018e813880f5b8afa77bac2e",
+        "executables": {
+          "eza.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_arch": "no-release-asset",
+    "cargo_args": [
+      "--features",
+      "vendored-libgit2"
+    ]
+  },
+  {
+    "id": "lsd",
+    "repository": "lsd-rs/lsd",
+    "tag": "v1.2.0",
+    "commit": "d5a4e1cb80626d5ec94b237f6b77f7280d0f2fc9",
+    "stars": 16362,
+    "license": "Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "lsd-v1.2.0-i686-pc-windows-gnu.zip",
+        "sha256": "8d6ca4740a9b173e8f3001975fd831c985fbd1fcf691a404b9b29cf6bb8b191c",
+        "executables": {
+          "lsd-v1.2.0-i686-pc-windows-gnu/lsd.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "lsd-v1.2.0-i686-pc-windows-msvc.zip",
+        "sha256": "f7462f5963cfda1d1ff83ca3685e3f662fcbf275da9104b6f9508dfe9d084d80",
+        "executables": {
+          "lsd-v1.2.0-i686-pc-windows-msvc/lsd.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "lsd-v1.2.0-x86_64-pc-windows-gnu.zip",
+        "sha256": "f0b83b42d6e9a92a1da6dfc61c46a862574c9cadcb035b0493ae48479bdaa6bb",
+        "executables": {
+          "lsd-v1.2.0-x86_64-pc-windows-gnu/lsd.exe": "0x8664"
+        }
+      },
+      {
+        "asset": "lsd-v1.2.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "a65b9f457153934a7ce1f7e0fe1c4922a95bb2822222126e4fbaa6ee9c0d78e5",
+        "executables": {
+          "lsd-v1.2.0-x86_64-pc-windows-msvc/lsd.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "lsd-v1.2.0-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "9e34a5d392ff913302098aad0543dafa1883c531eaf229b82f086c3fca675e3e",
+    "cargo_args": [
+      "--features",
+      "git2/vendored-libgit2"
+    ]
+  },
+  {
+    "id": "onefetch",
+    "repository": "o2sh/onefetch",
+    "tag": "3.3.0",
+    "commit": "8b63584a505a3225ff85dc7144c910eb48f5c12a",
+    "stars": 12092,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "onefetch-setup.exe",
+        "sha256": "8db6d91c72106ba833d2d5303262bc683affe6cac7b1bb7d5f01eb0ebfa07027",
+        "executables": {
+          "onefetch-setup.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "onefetch-win.tar.gz",
+        "sha256": "3b900747d75195fbfdc04cdd6c8f858d72918c67cba178526f26d68ab69f9653",
+        "executables": {
+          "./onefetch.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "onefetch-mac.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "ce507fcd2ca993c73acc247a0acc831924b55cd8d9e20efca0e2ba7fad962620"
+  },
+  {
+    "id": "miniserve",
+    "repository": "svenstaro/miniserve",
+    "tag": "v0.35.0",
+    "commit": "2cd9c495ef25f2fcef505615f603e9de8f981915",
+    "stars": 8190,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "miniserve-0.35.0-i686-pc-windows-msvc.exe",
+        "sha256": "e27b65b8b03558efe18ab4484b24a862a6e5ba7ed22c32c730565d4f2647c284",
+        "executables": {
+          "miniserve-0.35.0-i686-pc-windows-msvc.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "miniserve-0.35.0-x86_64-pc-windows-msvc.exe",
+        "sha256": "3229e75b40b3870382d23c9a0ecec880b9bd5f6e49160ce602bb15d00f275b6a",
+        "executables": {
+          "miniserve-0.35.0-x86_64-pc-windows-msvc.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "miniserve-0.35.0-aarch64-apple-darwin",
+    "mac_arch": "arm64",
+    "mac_sha256": "8e8dc916b1dc3bc2a46bf5a44308caf7db153e6940db178668929e1de40d1fbb"
+  },
+  {
+    "id": "genact",
+    "repository": "svenstaro/genact",
+    "tag": "v1.6.0",
+    "commit": "ad54eba035dcc6569333a0ad93c2486cfc2ed55a",
+    "stars": 12254,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "genact-1.6.0-x86_64-pc-windows-msvc.exe",
+        "sha256": "3cb0c7059786e8110d837675f0ec9a2178609c56f3b1aa1d2b773f8cb9bcfb61",
+        "executables": {
+          "genact-1.6.0-x86_64-pc-windows-msvc.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "genact-1.6.0-x86_64-apple-darwin",
+    "mac_arch": "x86_64",
+    "mac_sha256": "4b02f8f2d7383d41a07aa96b9c48ee6556fa61f5f457c90ee5980ebcee8686c6"
+  },
+  {
+    "id": "cargo-generate",
+    "repository": "cargo-generate/cargo-generate",
+    "tag": "v0.26.0",
+    "commit": "9f97c8b61dcd0c81e8bb1389db09cd9d3df8d0fc",
+    "stars": 2494,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "cargo-generate-v0.26.0-x86_64-pc-windows-msvc.tar.gz",
+        "sha256": "4ac7ebfcd6fdfbd1cb671af793b90c022b8da19d5fe49ed1c539e640c2eb881e",
+        "executables": {
+          "cargo-generate.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "cargo-generate-v0.26.0-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "1bec95b01ac7a5d43d2a8ece6d5a88e1ccb4066584ac9a59ff613a66364b2fe6"
+  },
+  {
+    "id": "erd",
+    "repository": "solidiquis/erdtree",
+    "tag": "v3.1.2",
+    "commit": "2b1db8bcc843c3fa8b634df86f94716c75ca470a",
+    "stars": 2604,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "erd-v3.1.2-x86_64-pc-windows-msvc.exe",
+        "sha256": "df359e20e5a38384c27b98667d780c5bd5ab1ce4bac739a5fa9c5ed25511a0a1",
+        "executables": {
+          "erd-v3.1.2-x86_64-pc-windows-msvc.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "erd-v3.1.2-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "58cda585024b437550eafec1a5c7fbdbc917153e3b2f09571637f941a48d265f"
+  },
+  {
+    "id": "diskus",
+    "repository": "sharkdp/diskus",
+    "tag": "v0.9.0",
+    "commit": "d8a77db0f693ec32007cf337572b559cbbff50fe",
+    "stars": 1269,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "diskus-v0.9.0-i686-pc-windows-msvc.zip",
+        "sha256": "e6013f4f57139872c9e2656b03c3ddbd39cf711a4128475112bd1b8328372137",
+        "executables": {
+          "diskus-v0.9.0-i686-pc-windows-msvc/diskus.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "diskus-v0.9.0-x86_64-pc-windows-gnu.zip",
+        "sha256": "80f116817cb30c7f748424b605a2990471afb2fef06b0cce91468c6182f6d69c",
+        "executables": {
+          "diskus-v0.9.0-x86_64-pc-windows-gnu/diskus.exe": "0x8664"
+        }
+      },
+      {
+        "asset": "diskus-v0.9.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "61f595b5b360e6689eee3a1913ecd1e7d266afceed0a6ad792d7df75c8bf3fde",
+        "executables": {
+          "diskus-v0.9.0-x86_64-pc-windows-msvc/diskus.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "diskus-v0.9.0-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "85d5b4f79c0986e1c25ce35b4df5376c9d4a40ce178b94f7a4962ed629999a7a"
+  },
+  {
+    "id": "fclones",
+    "repository": "pkolaczk/fclones",
+    "tag": "v0.35.0",
+    "commit": "a74f90d293e05856d19a4c0ac2b29b46ef16cf23",
+    "stars": 3023,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "fclones-0.35.0-windows-x86_64.zip",
+        "sha256": "cbbc14167d93d3c550af5e38b617437b9c89b8eb3a5aaf8903a9ea6e5b551424",
+        "executables": {
+          "fclones.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_arch": "no-release-asset"
+  },
+  {
+    "id": "hck",
+    "repository": "sstadick/hck",
+    "tag": "v0.11.6",
+    "commit": "e343425ecd8bada3a423139c305563a8d408c303",
+    "stars": 746,
+    "license": "Unlicense OR MIT",
+    "upstream_windows": [
+      {
+        "asset": "hck-windows-amd64.exe",
+        "sha256": "0d35101f8d05bf7e7d35baee1ad7187e872f4529b23d7e6a7fae71450729c548",
+        "executables": {
+          "hck-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "hck-macos-amd64",
+    "mac_arch": "arm64",
+    "mac_sha256": "c3d12b7271264dfbb707ee13536c280e463dec3419172eaeba319399979b0c59"
+  }
+]
