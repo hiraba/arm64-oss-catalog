@@ -1,0 +1,103 @@
+name: Native Go utilities
+on:
+  push:
+    branches: [ports/go-utilities-december]
+    paths: ['go-tools/**', '.github/workflows/go-tools.yml']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag for download-only verification
+        required: false
+      projects:
+        description: Space-separated project IDs (empty selects all)
+        required: false
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - id: targets
+        env:
+          PROJECTS: ${{ inputs.projects }}
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          projects = json.loads(Path("go-tools/projects.json").read_text())
+          selector = re.search(r"^Build projects: (.+)$", os.environ["MESSAGE"], re.M)
+          selected = set((os.environ["PROJECTS"] or (selector[1] if selector else "")).split())
+          assert selected <= {p["id"] for p in projects}
+          matrix = []
+          for p in projects:
+              if selected and p["id"] not in selected:
+                  continue
+              for runner in ["windows-11-arm"] + (["macos-15"] if p["mac_arch"] == "x86_64" else []):
+                  matrix.append({"project":p["id"], "os":runner})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("matrix=" + json.dumps({"include": matrix}), file=f)
+          PY
+  native:
+    needs: plan
+    name: ${{ matrix.project }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PROJECT: ${{ matrix.project }}
+      PLATFORM: ${{ matrix.os == 'macos-15' && 'macos' || 'windows' }}
+      TAG: ${{ inputs.tag }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Build and package
+        if: inputs.tag == ''
+        run: python3 go-tools/build.py "$PROJECT" dist
+      - name: Verify release asset digest
+        if: inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="$PROJECT-$PLATFORM-arm64.zip"
+          gh release download "$TAG" -p "$name" -p SHA256SUMS -D dist
+          cd dist
+          python3 - "$name" <<'PY'
+          import hashlib, pathlib, sys
+          name = sys.argv[1]
+          with open(name, "rb") as f:
+              digest = hashlib.file_digest(f, "sha256").hexdigest()
+          assert f"{digest}  {name}" in pathlib.Path("SHA256SUMS").read_text().splitlines()
+          PY
+      - name: Exercise extracted executable on native hardware
+        run: |
+          mkdir unpacked
+          if [[ "$PLATFORM" == "macos" ]]; then
+            unzip -q "dist/$PROJECT-$PLATFORM-arm64.zip" -d unpacked
+          else
+            python3 -m zipfile -e "dist/$PROJECT-$PLATFORM-arm64.zip" unpacked
+          fi
+          python3 unpacked/recipe/check.py "$PROJECT" unpacked
+      - if: inputs.tag == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.project }}-${{ env.PLATFORM }}-arm64
+          path: dist/*.zip
+          compression-level: 0
+          if-no-files-found: error
