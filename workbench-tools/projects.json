@@ -1,0 +1,1285 @@
+[
+  {
+    "id": "aws-iam-authenticator",
+    "repository": "kubernetes-sigs/aws-iam-authenticator",
+    "tag": "v0.7.24",
+    "commit": "5936370cd39540319ebb2cd9b02d4f59ba8694d3",
+    "license": "Apache-2.0",
+    "stars": 2339,
+    "windows_assets": [
+      {
+        "file": "aws-iam-authenticator_0.7.24_windows_amd64.exe",
+        "sha256": "eb35cf2c8d87a1dce3ee3de49c84c4ac26b5d8c930e20eaf812f62800da955fa",
+        "executables": {
+          "aws-iam-authenticator_0.7.24_windows_amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "aws-iam-authenticator_0.7.24_darwin_amd64",
+      "aws-iam-authenticator_0.7.24_darwin_arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "aws-iam-authenticator_0.7.24_darwin_arm64",
+        "sha256": "cd17cb33b1412c7178c204a4d7a8de5badeb2b1a8281c67887b6ca697904bffe",
+        "executables": {
+          "aws-iam-authenticator_0.7.24_darwin_arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/aws-iam-authenticator",
+    "symbols": [
+      "sigs.k8s.io/aws-iam-authenticator/pkg.Version=0.7.24",
+      "sigs.k8s.io/aws-iam-authenticator/pkg.CommitID=5936370cd39540319ebb2cd9b02d4f59ba8694d3"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "certigo",
+    "repository": "square/certigo",
+    "tag": "v1.18.2",
+    "commit": "21cfe18d4f83ce169318c6cf2ffaf79a89c5a029",
+    "license": "Apache-2.0",
+    "stars": 1041,
+    "windows_assets": [
+      {
+        "file": "certigo-windows-amd64",
+        "sha256": "c02066065601b659af0158f35d13249050f7339f0078045f665f805f2251e860",
+        "executables": {
+          "certigo-windows-amd64": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "certigo-darwin-amd64",
+      "certigo-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "certigo-darwin-arm64",
+        "sha256": "3320d76b67b93f2c097dbd3017609c32d00924d87e498eee0ee7f96819455868",
+        "executables": {
+          "certigo-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "certstrap",
+    "repository": "square/certstrap",
+    "tag": "v1.4.1",
+    "commit": "b875b84c446539b2bd6fdf66db459afe0f7f649b",
+    "license": "Apache-2.0",
+    "stars": 2463,
+    "windows_assets": [
+      {
+        "file": "certstrap-windows-amd64",
+        "sha256": "1cc5e68cfa638c19c9370550d95c06ec198fd4016dd9975448a37d3425ce01d7",
+        "executables": {
+          "certstrap-windows-amd64": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "certstrap-darwin-amd64",
+      "certstrap-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "certstrap-darwin-arm64",
+        "sha256": "e1056157a8aa7ef009dbefc97be01b874b627c0b918da2bd9c797f7eb51b7aa7",
+        "executables": {
+          "certstrap-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "cfv",
+    "repository": "Boeing/config-file-validator",
+    "tag": "v3.0.0",
+    "commit": "1da3277e2c7786bab0808c560556b5f1772f9d46",
+    "license": "Apache-2.0",
+    "stars": 518,
+    "windows_assets": [
+      {
+        "file": "cfv-3.0.0-windows-386.zip",
+        "sha256": "1c1d8c8600b89526ab028ab6707183a5d9a34181354857dcd0dcd13c4ca3cd08",
+        "executables": {
+          "cfv.exe": "0x14c"
+        }
+      },
+      {
+        "file": "cfv-3.0.0-windows-amd64.zip",
+        "sha256": "283d45c22a0fcaf3ae4c4340405329a25e5256834dd1babd8c329f1df96271d3",
+        "executables": {
+          "cfv.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "cfv-3.0.0-darwin-amd64.tar.gz",
+      "cfv-3.0.0-darwin-arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "cfv-3.0.0-darwin-arm64.tar.gz",
+        "sha256": "7deddf7bee262e541a5c72b701696003b765f81d61897c614c8d7e69f409d5a1",
+        "executables": {
+          "cfv": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/cfv",
+    "symbols": [
+      "github.com/Boeing/config-file-validator/v3.version=v3.0.0"
+    ],
+    "tags": [
+      "netgo"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "cheat",
+    "repository": "cheat/cheat",
+    "tag": "5.1.0",
+    "commit": "e2aa2d3611a02593a71cbf645050424228c0e8b0",
+    "license": "MIT",
+    "stars": 13515,
+    "windows_assets": [
+      {
+        "file": "cheat-windows-amd64.exe.zip",
+        "sha256": "a7fbdb2c02d575c2d75aa350ac25006699586edccbfce2304a01b5f518e06b80",
+        "executables": {
+          "cheat-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "cheat-darwin-amd64.gz",
+      "cheat-darwin-arm64.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "cheat-darwin-arm64.gz",
+        "sha256": "4fcc9ef5b2b3ae31d3f9c77dc6492a4336592c34c60d8a20814fb6155642b37c",
+        "executables": {
+          "cheat-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/cheat",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "coredns",
+    "repository": "coredns/coredns",
+    "tag": "v1.15.0",
+    "commit": "a6fde3fe339c6ec848447e11cc9796be8c97b4e0",
+    "license": "Apache-2.0",
+    "stars": 14473,
+    "windows_assets": [
+      {
+        "file": "coredns_1.15.0_windows_amd64.tgz",
+        "sha256": "94d21843a17d13d32e8eb122b4410ef5c68c549a623cf9340896759252f940bd",
+        "executables": {
+          "coredns.exe": "0x8664"
+        }
+      },
+      {
+        "file": "coredns_1.15.0_windows_amd64.zip",
+        "sha256": "873a0a73edba0930c05ec58f4c62cf1e6d19a4564a38e7914bd305e15912f52b",
+        "executables": {
+          "coredns.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "coredns_1.15.0_darwin_amd64.tgz",
+      "coredns_1.15.0_darwin_arm64.tgz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "coredns_1.15.0_darwin_arm64.tgz",
+        "sha256": "fd2836620676aa0c86f003e4ac7eebe0caa89eba6b0ca9ee82242ec39237eb4c",
+        "executables": {
+          "coredns": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "github.com/coredns/coredns/coremain.GitCommit=a6fde3f"
+    ],
+    "tags": [
+      "grpcnotrace"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "ctop",
+    "repository": "bcicen/ctop",
+    "tag": "v0.7.7",
+    "commit": "11a1cb10f416b4ca5e36c22c1acc2d11dbb24fb4",
+    "license": "MIT",
+    "stars": 17860,
+    "windows_assets": [
+      {
+        "file": "ctop-0.7.7-windows-amd64",
+        "sha256": "77a980cbd716e63fc6b3ca9ec8c78d5e602c3d02e88d4a7613033dd4caeda5a7",
+        "executables": {
+          "ctop-0.7.7-windows-amd64": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "ctop-0.7.7-darwin-amd64"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "ctop-0.7.7-darwin-amd64",
+        "sha256": "1f83852ec37fbe3ba12364c64fd070ac3b7ea233c61e81cd076d54f0a2c932bf",
+        "executables": {
+          "ctop-0.7.7-darwin-amd64": "x86_64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.version=0.7.7",
+      "main.build=11a1cb1"
+    ],
+    "tags": [
+      "release"
+    ],
+    "native_tests": {
+      "package": "./widgets",
+      "pattern": "^TestSplitLineLongerThanLimit$"
+    },
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "datree",
+    "repository": "datreeio/datree",
+    "tag": "1.9.19",
+    "commit": "68a198dac92546b384e2a6146d39fa9f1a1bfc80",
+    "license": "Apache-2.0",
+    "stars": 6326,
+    "windows_assets": [
+      {
+        "file": "datree-cli_1.9.19_windows_386.zip",
+        "sha256": "c9c63b79c5fb77cdef27199a448835e26b3345160c1e002b8af9dc560755b925",
+        "executables": {
+          "datree.exe": "0x14c"
+        }
+      },
+      {
+        "file": "datree-cli_1.9.19_windows_x86_64.zip",
+        "sha256": "5c108942b18dc097e53173d289317eaf26c25fd683d054e2b34c54c5d5a738eb",
+        "executables": {
+          "datree.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "datree-cli_1.9.19_Darwin_arm64.zip",
+      "datree-cli_1.9.19_Darwin_x86_64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "datree-cli_1.9.19_Darwin_arm64.zip",
+        "sha256": "209e3ffcecdab838b9ba9caff6f6a210bd6568ee6aff494142d748cd526c74cc",
+        "executables": {
+          "datree": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "github.com/datreeio/datree/cmd.CliVersion=1.9.19"
+    ],
+    "tags": [
+      "main"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "ethr",
+    "repository": "microsoft/ethr",
+    "tag": "v1.0.0",
+    "commit": "aa636603a7179e83d5a3dca7083ff8dd01e2c2a8",
+    "license": "MIT",
+    "stars": 5873,
+    "windows_assets": [
+      {
+        "file": "ethr_windows.zip",
+        "sha256": "a3fa54c49e67b920ee0ac158f59f48cd18b93b2c5f8e829c52d8ce2bcc803b70",
+        "executables": {
+          "ethr.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "ethr_osx.zip"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "ethr_osx.zip",
+        "sha256": "debbaf0dc4437d9d14f9de613abe58ca4074814f1f77345697e924bd29e9a47f",
+        "executables": {
+          "ethr": "x86_64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "f2",
+    "repository": "ayoisaiah/f2",
+    "tag": "v2.2.2",
+    "commit": "2253e0ae76ff03a0c278e0aa00a87a0bb60aef3b",
+    "license": "MIT",
+    "stars": 2459,
+    "windows_assets": [
+      {
+        "file": "f2_2.2.2_windows_386.zip",
+        "sha256": "f34478584a1a143ab0feb76255acb72b381c269d94148dc721341261f0692a49",
+        "executables": {
+          "f2.exe": "0x14c"
+        }
+      },
+      {
+        "file": "f2_2.2.2_windows_amd64.zip",
+        "sha256": "64eba7ddbadeca9cd5657b344058311f3c42d342c5e88f93a68d8f07fb8d0a53",
+        "executables": {
+          "f2.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "f2_2.2.2_darwin_amd64.tar.gz",
+      "f2_2.2.2_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "f2_2.2.2_darwin_arm64.tar.gz",
+        "sha256": "18d7cf76719b335b1b12ec7605b89637d6d832ec196beca9a0436e270252dd8c",
+        "executables": {
+          "f2": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/f2",
+    "symbols": [
+      "github.com/ayoisaiah/f2/v2/app.VersionString=v2.2.2"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "geoipupdate",
+    "repository": "maxmind/geoipupdate",
+    "tag": "v8.0.0",
+    "commit": "07618e0e7cacbe7aaebbc26cafb54c2a9f2f3bc3",
+    "license": "Apache-2.0",
+    "stars": 992,
+    "windows_assets": [
+      {
+        "file": "geoipupdate_8.0.0_windows_386.zip",
+        "sha256": "952c549c3c2944a40f6e69465e075d6f14d2a5b910c0ccec45d05ba32a3a09a3",
+        "executables": {
+          "geoipupdate_8.0.0_windows_386/geoipupdate.exe": "0x14c"
+        }
+      },
+      {
+        "file": "geoipupdate_8.0.0_windows_amd64.zip",
+        "sha256": "1aadec5283389670729b1332ca938e3cf12a1413853c30a2193cfe9d3fc8bbea",
+        "executables": {
+          "geoipupdate_8.0.0_windows_amd64/geoipupdate.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "geoipupdate_8.0.0_darwin_amd64.tar.gz",
+      "geoipupdate_8.0.0_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "geoipupdate_8.0.0_darwin_arm64.tar.gz",
+        "sha256": "d01ba239b3cc23c83959a0f7d791db3654a29b0041d6124d3e070c0ce46b1570",
+        "executables": {
+          "geoipupdate_8.0.0_darwin_arm64/geoipupdate": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/geoipupdate",
+    "symbols": [
+      "main.version=8.0.0",
+      "main.commit=07618e0e7cacbe7aaebbc26cafb54c2a9f2f3bc3"
+    ],
+    "native_tests": {
+      "package": "./internal/geoipupdate",
+      "pattern": "^TestSetConfigFromFile$"
+    },
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "ghz",
+    "repository": "bojand/ghz",
+    "tag": "v0.121.0",
+    "commit": "b7ca8f5fad40d3da97092a8886e4a4f636712069",
+    "license": "Apache-2.0",
+    "stars": 3361,
+    "windows_assets": [
+      {
+        "file": "ghz-windows-x86_64.zip",
+        "sha256": "80329e20b6fe6ccf1cda7c6fe454b2611d12298d6056d067f2229b57d8b151ca",
+        "executables": {
+          "ghz-web.exe": "0x8664",
+          "ghz.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "ghz-darwin-arm64.tar.gz",
+      "ghz-darwin-x86_64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "ghz-darwin-arm64.tar.gz",
+        "sha256": "7fb423cacf60f581b0f0f88f9360e1ad73af514251cf3b32ca2b9d390a7bfb94",
+        "executables": {
+          "ghz": "arm64",
+          "ghz-web": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/ghz",
+    "symbols": [
+      "main.version=v0.121.0",
+      "main.commit=b7ca8f5fad40d3da97092a8886e4a4f636712069"
+    ],
+    "native_tests": {
+      "package": "./protodesc",
+      "pattern": "^TestParseServiceMethod$"
+    },
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "git-sizer",
+    "repository": "github/git-sizer",
+    "tag": "v1.6.0",
+    "commit": "420f73b250a640f6eeb10de62b90834c99f9ef66",
+    "license": "MIT",
+    "stars": 4110,
+    "windows_assets": [
+      {
+        "file": "git-sizer-1.6.0-windows-386.zip",
+        "sha256": "b6f487496e2a955c24f3798f60fdc2fee9c1f3c60e50df1328b1769c5be3c023",
+        "executables": {
+          "git-sizer.exe": "0x14c"
+        }
+      },
+      {
+        "file": "git-sizer-1.6.0-windows-amd64.zip",
+        "sha256": "f730701270ef9a16cc9f3bd27074f80e517d10e88f50493f643abad8415352c0",
+        "executables": {
+          "git-sizer.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "git-sizer-1.6.0-darwin-amd64.zip",
+      "git-sizer-1.6.0-darwin-arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "git-sizer-1.6.0-darwin-arm64.zip",
+        "sha256": "837fdc7ca1a710619fb3f3b927c2b14d97ef04839d1ac7ea09f78933b97fc455",
+        "executables": {
+          "git-sizer": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.ReleaseVersion=1.6.0"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "gitomatic",
+    "repository": "muesli/gitomatic",
+    "tag": "v0.2",
+    "commit": "1ea5b7cd31f1100247be18a41ba16019e984cad6",
+    "license": "MIT",
+    "stars": 1030,
+    "windows_assets": [
+      {
+        "file": "gitomatic_0.2_Windows_i386.tar.gz",
+        "sha256": "7e52d14819cf2ac72f02120e04ba93276f7e7649ae95d13b24fa540557619e99",
+        "executables": {
+          "gitomatic.exe": "0x14c"
+        }
+      },
+      {
+        "file": "gitomatic_0.2_Windows_x86_64.tar.gz",
+        "sha256": "21fa09906fa38dd50267d541c53588110c0c9d7d7dfba62a386172a01a410e91",
+        "executables": {
+          "gitomatic.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "gitomatic_0.2_Darwin_x86_64.tar.gz"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "gitomatic_0.2_Darwin_x86_64.tar.gz",
+        "sha256": "3eb249e4641aa0f63d3dfa1b1acc7b54ec33697009deaf66cb32426d043471b6",
+        "executables": {
+          "gitomatic": "x86_64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "gotify-cli",
+    "repository": "gotify/cli",
+    "tag": "v2.4.0",
+    "commit": "1a3712544653db1ca4d12bb52779be80ea152c79",
+    "license": "MIT",
+    "stars": 600,
+    "windows_assets": [
+      {
+        "file": "gotify-cli-windows-386.exe",
+        "sha256": "a485243a5460794da748ba6cde4a5b7d279585ddf760298d1a742d90bbbe657f",
+        "executables": {
+          "gotify-cli-windows-386.exe": "0x14c"
+        }
+      },
+      {
+        "file": "gotify-cli-windows-amd64.exe",
+        "sha256": "42b6c44b04cc98146c7a897a153d70a83cc2cedbcc24dcf264219b32a8a6437c",
+        "executables": {
+          "gotify-cli-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "gotify-cli-darwin-amd64",
+      "gotify-cli-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "gotify-cli-darwin-arm64",
+        "sha256": "0c617505ee7c47962525439263fb40c5ed5c81d0541521a293484bf0690fecc9",
+        "executables": {
+          "gotify-cli-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.Version=2.4.0",
+      "main.Commit=1a3712544653db1ca4d12bb52779be80ea152c79"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "kapp",
+    "repository": "carvel-dev/kapp",
+    "tag": "v0.66.2",
+    "commit": "a68752f699de6e8535adfc585bb4a28babc800cd",
+    "license": "Apache-2.0",
+    "stars": 1103,
+    "windows_assets": [
+      {
+        "file": "kapp-windows-amd64.exe",
+        "sha256": "13e430858479a68bee76bae1edc1049431b2ef200f20a8917bd62173d0875608",
+        "executables": {
+          "kapp-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kapp-darwin-amd64",
+      "kapp-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kapp-darwin-arm64",
+        "sha256": "80fedd817c6df60253ba73b1f3d15a87daba5d401113cd74b2332899036a5a93",
+        "executables": {
+          "kapp-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/kapp",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "kubent",
+    "repository": "doitintl/kube-no-trouble",
+    "tag": "0.7.3",
+    "commit": "57480c07b3f91238f12a35d0ec88d9368aae99aa",
+    "license": "MIT",
+    "stars": 3701,
+    "windows_assets": [
+      {
+        "file": "kubent-0.7.3-windows-amd64.tar.gz",
+        "sha256": "c248d1287f28b25bd9dfac7173b01e77ae31d608c3b1ce0fd90856b5c82d1a64",
+        "executables": {
+          "kubent.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kubent-0.7.3-darwin-amd64.tar.gz",
+      "kubent-0.7.3-darwin-arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kubent-0.7.3-darwin-arm64.tar.gz",
+        "sha256": "23d5ae5b7ecb46e870be555d87f1a7792a8d170a8fe488da63a5a31fcca5b176",
+        "executables": {
+          "kubent": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/kubent",
+    "symbols": [
+      "main.version=0.7.3",
+      "main.gitSha=57480c07b3f91238f12a35d0ec88d9368aae99aa"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "ls-lint",
+    "repository": "loeffel-io/ls-lint",
+    "tag": "v2.3.2",
+    "commit": "e6e66f1ef43a60602f6040d8a791b8b97fc941b5",
+    "license": "MIT",
+    "stars": 2435,
+    "windows_assets": [
+      {
+        "file": "ls-lint-windows-amd64.exe",
+        "sha256": "933553d0e359a202a4b44163872fd8b3fdba93f9b17a9be3dc632055f9840b6a",
+        "executables": {
+          "ls-lint-windows-amd64.exe": "0x8664"
+        }
+      },
+      {
+        "file": "ls-lint-windows-amd64.tar.gz",
+        "sha256": "cf47265d3abaefcc351b4692bdcb52b5ad911083ea384da1de59e1070206af0c",
+        "executables": {
+          "ls-lint-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "ls-lint-darwin-amd64",
+      "ls-lint-darwin-amd64.tar.gz",
+      "ls-lint-darwin-arm64",
+      "ls-lint-darwin-arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "ls-lint-darwin-arm64",
+        "sha256": "8ab48bd06886bb0b293d166f3f6cde17f3a5e07b6039bbb935c4e50a07cec727",
+        "executables": {
+          "ls-lint-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/ls_lint",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "mob",
+    "repository": "remotemobprogramming/mob",
+    "tag": "5.4.4",
+    "commit": "60bd61480173130a9287a6fb520dcd85a939325c",
+    "license": "MIT",
+    "stars": 1800,
+    "windows_assets": [
+      {
+        "file": "mob_5.4.4_windows_amd64.tar.gz",
+        "sha256": "8dc9069eea24edac9576cd37cd249d2e2c88e3f6f91bed0a8565f65211276387",
+        "executables": {
+          "mob.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "mob_5.4.4_darwin_universal.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "mob_5.4.4_darwin_universal.tar.gz",
+        "sha256": "1a6d2b27af22e1ea964854b48bf1e7c388c32f5808d092bfe6f1225f0333df75",
+        "executables": {
+          "mob": "x86_64 arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "opa",
+    "repository": "open-policy-agent/opa",
+    "tag": "v1.23.0",
+    "commit": "7c0ba9de299900febb624e46c8255fdf97847b12",
+    "license": "Apache-2.0",
+    "stars": 12554,
+    "windows_assets": [
+      {
+        "file": "opa_windows_amd64.exe",
+        "sha256": "ceac79fc9f9ee73a27429e8f291f8841d6638768db2e93be2bab277f5fdfaf1c",
+        "executables": {
+          "opa_windows_amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "opa_darwin_amd64",
+      "opa_darwin_arm64",
+      "opa_darwin_arm64_static"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "opa_darwin_arm64",
+        "sha256": "d20ed65d9aefffa419eb59a270f95f00104d98177649c292eb2761eaa1e03651",
+        "executables": {
+          "opa_darwin_arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "tags": [
+      "opa_wasm"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "pack",
+    "repository": "buildpacks/pack",
+    "tag": "v0.40.11",
+    "commit": "523c9ce6249428ab28a8192620d63060bbbfb651",
+    "license": "Apache-2.0",
+    "stars": 3033,
+    "windows_assets": [
+      {
+        "file": "pack-v0.40.11-windows.zip",
+        "sha256": "548774ada1cc3ae9ceda091bb517e5097bca6dc75f0e5053cfc199d8adbb3969",
+        "executables": {
+          "pack.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pack-v0.40.11-macos-arm64.tgz",
+      "pack-v0.40.11-macos.tgz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "pack-v0.40.11-macos-arm64.tgz",
+        "sha256": "a950e7d6915a21f47d8464a291f62e8915bd647242316d5503e53f6f09d90399",
+        "executables": {
+          "pack": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "pdfcpu",
+    "repository": "pdfcpu/pdfcpu",
+    "tag": "v0.16.4",
+    "commit": "0f5ac76def20e130ab8ffbf39d378613ff71ff91",
+    "license": "Apache-2.0",
+    "stars": 8928,
+    "windows_assets": [
+      {
+        "file": "pdfcpu_0.16.4_Windows_i386.zip",
+        "sha256": "65c6881d7a03978d15ba9321ece8cb4114784d30c1a3ce3627a1670c7ba5aef0",
+        "executables": {
+          "pdfcpu_0.16.4_Windows_i386/pdfcpu.exe": "0x14c"
+        }
+      },
+      {
+        "file": "pdfcpu_0.16.4_Windows_x86_64.zip",
+        "sha256": "faf6c51d6f54d96a8c1ad5beee02143460b8ae97bd9630cbab1a253adaa43558",
+        "executables": {
+          "pdfcpu_0.16.4_Windows_x86_64/pdfcpu.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pdfcpu_0.16.4_Darwin_arm64.tar.xz",
+      "pdfcpu_0.16.4_Darwin_x86_64.tar.xz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "pdfcpu_0.16.4_Darwin_arm64.tar.xz",
+        "sha256": "1e6232848fcb3d13060e3e8f5d95c4fdd6334cd66a7a547f5f451ca6dc5459d0",
+        "executables": {
+          "pdfcpu_0.16.4_Darwin_arm64/pdfcpu": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/pdfcpu",
+    "symbols": [
+      "main.version=0.16.4",
+      "github.com/pdfcpu/pdfcpu/pkg/pdfcpu/model.VersionStr=0.16.4",
+      "main.commit=0f5ac76d"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "pgroll",
+    "repository": "xataio/pgroll",
+    "tag": "v0.16.3",
+    "commit": "777a5350e09012b29d26b9611122046d8a96fc1c",
+    "license": "Apache-2.0",
+    "stars": 6635,
+    "windows_assets": [
+      {
+        "file": "pgroll.win.amd64.exe",
+        "sha256": "691911916079f9c4343a2b8d107639949cc1de218d6907aeec900811bb48a47a",
+        "executables": {
+          "pgroll.win.amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pgroll.macos.amd64",
+      "pgroll.macos.arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "pgroll.macos.arm64",
+        "sha256": "43dfe63f05c74b98a83077bea466238371ad0a245e4081d30ed78760227cd8b4",
+        "executables": {
+          "pgroll.macos.arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "github.com/xataio/pgroll/cmd.Version=0.16.3"
+    ],
+    "tags": [
+      "netgo",
+      "osusergo"
+    ],
+    "cgo": true,
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "pgstream",
+    "repository": "xataio/pgstream",
+    "tag": "v1.6.0",
+    "commit": "97d7ab464f0accf6cf1373b3c3f7b328debae4b9",
+    "license": "Apache-2.0",
+    "stars": 1218,
+    "windows_assets": [
+      {
+        "file": "pgstream.win.amd64.exe",
+        "sha256": "fc00b0fc1168c6800f23c8a301cb829db887faf42ce61f74b08fa99da80a91ab",
+        "executables": {
+          "pgstream.win.amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pgstream.macos.amd64",
+      "pgstream.macos.arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "pgstream.macos.arm64",
+        "sha256": "8fe840c9923a12b713b8574303bafcfe52c5ad05dcd15960c633b7e34cb99073",
+        "executables": {
+          "pgstream.macos.arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "github.com/xataio/pgstream/cmd.Version=1.6.0"
+    ],
+    "native_tests": {
+      "package": "./pkg/transformers",
+      "pattern": "^TestMaskingTransformer_Transform$"
+    },
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "rain",
+    "repository": "aws-cloudformation/rain",
+    "tag": "v1.24.4",
+    "commit": "9b5ed0947472ec1d18e1cb79aa63fb78afe1c2df",
+    "license": "Apache-2.0",
+    "stars": 949,
+    "windows_assets": [
+      {
+        "file": "rain-v1.24.4_windows-amd64-nocgo.zip",
+        "sha256": "9684d53a610581fb75841084222f46300444dea268ffb33729b0764bbb9458ad",
+        "executables": {
+          "rain-v1.24.4_windows-amd64-nocgo/rain.exe": "0x8664"
+        }
+      },
+      {
+        "file": "rain-v1.24.4_windows-amd64.zip",
+        "sha256": "13c9af5739917dfb62f49d796f254d2864bd9c1200ab3b3811907f926b76a1db",
+        "executables": {
+          "rain-v1.24.4_windows-amd64/rain.exe": "0x8664"
+        }
+      },
+      {
+        "file": "rain-v1.24.4_windows-i386-nocgo.zip",
+        "sha256": "fe762ca698c976a50b9c0b2a46181e6f2770953c1d3aa12db697326d84dffc4b",
+        "executables": {
+          "rain-v1.24.4_windows-i386-nocgo/rain.exe": "0x14c"
+        }
+      },
+      {
+        "file": "rain-v1.24.4_windows-i386.zip",
+        "sha256": "097c464a295611f8db398c1c27cde621d5ce3da741c171ecfbc468279a88626e",
+        "executables": {
+          "rain-v1.24.4_windows-i386/rain.exe": "0x14c"
+        }
+      }
+    ],
+    "mac_assets": [
+      "rain-v1.24.4_darwin-amd64-nocgo.zip",
+      "rain-v1.24.4_darwin-amd64.zip",
+      "rain-v1.24.4_darwin-arm64-nocgo.zip",
+      "rain-v1.24.4_darwin-arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "rain-v1.24.4_darwin-arm64-nocgo.zip",
+        "sha256": "729589321b14289018559da9d6325028706a70005c6a4f83a0943d3d26a0311c",
+        "executables": {
+          "rain-v1.24.4_darwin-arm64-nocgo/rain": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/rain",
+    "symbols": [],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "tflint",
+    "repository": "terraform-linters/tflint",
+    "tag": "v0.66.0",
+    "commit": "682cb3563394ecef93f0974fc19588ba3a1afcdb",
+    "license": "MPL-2.0",
+    "stars": 5868,
+    "windows_assets": [
+      {
+        "file": "tflint_windows_386.zip",
+        "sha256": "0ffffe98b8ff1b093822f724617abc30be247f205ecb38f94e6799f829518727",
+        "executables": {
+          "tflint.exe": "0x14c"
+        }
+      },
+      {
+        "file": "tflint_windows_amd64.zip",
+        "sha256": "e3acd1d89c735ce6e09108c9277f26076ebeb385c1f77a73c1cbf1826ed626a7",
+        "executables": {
+          "tflint.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "tflint_darwin_amd64.zip",
+      "tflint_darwin_arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "tflint_darwin_arm64.zip",
+        "sha256": "859b26af07ead7e65cee7eec9d050b2e2571dc28395b7a39191cae088cd67803",
+        "executables": {
+          "tflint": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.version=0.66.0",
+      "main.commit=682cb3563394ecef93f0974fc19588ba3a1afcdb"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "tfswitch",
+    "repository": "warrensbox/terraform-switcher",
+    "tag": "v1.20.0",
+    "commit": "7f8cf2c8c1e995d3793eab4da120264981695192",
+    "license": "MIT",
+    "stars": 1487,
+    "windows_assets": [
+      {
+        "file": "terraform-switcher_v1.20.0_windows_386.zip",
+        "sha256": "ed18a90c40df2384290ba5099e0a6fc20463f71fb25496378863edfc3bcf3992",
+        "executables": {
+          "tfswitch.exe": "0x14c"
+        }
+      },
+      {
+        "file": "terraform-switcher_v1.20.0_windows_amd64.zip",
+        "sha256": "93c096b0653435de0ca2df670684e8451d8641ee79c2182629e89c69ac403cde",
+        "executables": {
+          "tfswitch.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "terraform-switcher_v1.20.0_darwin_amd64.tar.gz",
+      "terraform-switcher_v1.20.0_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "terraform-switcher_v1.20.0_darwin_arm64.tar.gz",
+        "sha256": "20c69987dd2aa7d201d54af4a8eb2526074cc2873ed96fdacf1b01431b5e3da0",
+        "executables": {
+          "tfswitch": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.version=v1.20.0"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "velero",
+    "repository": "velero-io/velero",
+    "tag": "v1.19.0",
+    "commit": "037f46918b63b9d4141e4051a22380802c2d615a",
+    "license": "Apache-2.0",
+    "stars": 10393,
+    "windows_assets": [
+      {
+        "file": "velero-v1.19.0-windows-amd64.tar.gz",
+        "sha256": "998a41ea4bd3b731e919e21d20752c3d3549e1cd345e2164a5338aeac598485e",
+        "executables": {
+          "velero-v1.19.0-windows-amd64/velero.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "velero-v1.19.0-darwin-amd64.tar.gz",
+      "velero-v1.19.0-darwin-arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "velero-v1.19.0-darwin-arm64.tar.gz",
+        "sha256": "fb76e79df2baa07b8094454383e0ffd96215ca9faa93cd3486e4ee8d83c0f052",
+        "executables": {
+          "velero-v1.19.0-darwin-arm64/velero": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/velero",
+    "symbols": [
+      "github.com/velero-io/velero/pkg/buildinfo.Version=v1.19.0",
+      "github.com/velero-io/velero/pkg/buildinfo.GitSHA=037f46918b63b9d4141e4051a22380802c2d615a",
+      "github.com/velero-io/velero/pkg/buildinfo.GitTreeState=clean",
+      "github.com/velero-io/velero/pkg/buildinfo.ImageRegistry=velero"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "wuzz",
+    "repository": "asciimoo/wuzz",
+    "tag": "v0.5.0",
+    "commit": "0935ebdf55d223abbf0fd10cb8f0f9c0a323ccb7",
+    "license": "AGPL-3.0",
+    "stars": 10758,
+    "windows_assets": [
+      {
+        "file": "wuzz_windows_386.exe",
+        "sha256": "72c63bf9b80bc1af1fb7c9dbccfe7c7f83f3aa7a87c645e65f04bf5801c30804",
+        "executables": {
+          "wuzz_windows_386.exe": "0x14c"
+        }
+      },
+      {
+        "file": "wuzz_windows_amd64.exe",
+        "sha256": "c23d9fa911eef513d7cdda239f3c79bed0a263d4c206250786aa8e00983691bd",
+        "executables": {
+          "wuzz_windows_amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "wuzz_darwin_amd64"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "wuzz_darwin_amd64",
+        "sha256": "5df1316fa65964d86a1ff6a4f0b8907dd3197b8ef6ebd08f090dd113ab281f75",
+        "executables": {
+          "wuzz_darwin_amd64": "x86_64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "native_tests": {
+      "package": "./formatter",
+      "pattern": "^TestFormat$"
+    },
+    "platforms": [
+      "windows"
+    ]
+  },
+  {
+    "id": "xq",
+    "repository": "sibprogrammer/xq",
+    "tag": "v1.5.1",
+    "commit": "9803fc9565174eacc844319409688172ce1412aa",
+    "license": "MIT",
+    "stars": 1165,
+    "windows_assets": [
+      {
+        "file": "xq_1.5.1_windows_amd64.zip",
+        "sha256": "52ba9baba2bb74ea7711232419b2185cd046c8482a8e31c7f3cf942db4f94121",
+        "executables": {
+          "xq.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "xq_1.5.1_darwin_amd64.tar.gz",
+      "xq_1.5.1_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "xq_1.5.1_darwin_arm64.tar.gz",
+        "sha256": "855af44281b8892d237c3860b4e387c0f6ef20f4ff2e0d3fb8a7b81008408ac4",
+        "executables": {
+          "xq": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.version=1.5.1",
+      "main.commit=9803fc9565174eacc844319409688172ce1412aa"
+    ],
+    "platforms": [
+      "windows"
+    ]
+  }
+]
