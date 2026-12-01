@@ -66,11 +66,18 @@ def check(project, exe, work):
             query = bytes.fromhex("cafe01000001000000000000") + b"\x07catalog\x04test\x00\x00\x01\x00\x01"
             with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as client:
                 client.settimeout(0.5)
-                for _ in range(20):
+                deadline = time.monotonic() + 30
+                while time.monotonic() < deadline:
+                    if proc.poll() is not None:
+                        raise RuntimeError(f"CoreDNS exited during startup: {proc.returncode}")
                     client.sendto(query, ("127.0.0.1", port))
                     try:
                         reply = client.recv(4096)
-                    except (TimeoutError, ConnectionResetError):
+                    except TimeoutError:
+                        continue
+                    except ConnectionResetError:
+                        # Windows reports an ICMP port-unreachable immediately during startup.
+                        time.sleep(0.2)
                         continue
                     assert reply[:2] == query[:2] and reply.endswith(socket.inet_aton("192.0.2.17"))
                     break
