@@ -1,0 +1,1189 @@
+[
+  {
+    "id": "chamber",
+    "repository": "segmentio/chamber",
+    "tag": "v3.1.5",
+    "commit": "5f93f5f357740686db56a037935b4dfd9805ca57",
+    "license": "MIT",
+    "stars": 2614,
+    "windows_assets": [
+      {
+        "file": "chamber-v3.1.5-windows-amd64.exe",
+        "sha256": "763ba7755347900b8f415062fa328cea593bfb9c82a08852d5aace05d58b970f",
+        "executables": {
+          "chamber-v3.1.5-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "chamber-v3.1.5-darwin-amd64",
+      "chamber-v3.1.5-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "chamber-v3.1.5-darwin-arm64",
+        "sha256": "76f892e355c53dfc61a5b507f14df23410a11cea57e5932e4a0205fe15f89636",
+        "executables": {
+          "chamber-v3.1.5-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": []
+  },
+  {
+    "id": "container-structure-test",
+    "repository": "GoogleContainerTools/container-structure-test",
+    "tag": "v1.22.1",
+    "commit": "1e1bb81e5272bf616f3ee87d5e085e2f90d94917",
+    "license": "Apache-2.0",
+    "stars": 2504,
+    "windows_assets": [
+      {
+        "file": "container-structure-test-windows-amd64.exe",
+        "sha256": "91d30f3cea928024663b04de9e66ef4d0fc17b2e5d00fdee268b1fe5daac1260",
+        "executables": {
+          "container-structure-test-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "container-structure-test-darwin-amd64",
+      "container-structure-test-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "container-structure-test-darwin-arm64",
+        "sha256": "ba00172029ecec3afda7fd93a5eee7cdaef710196df7103689da3386eba56b0a",
+        "executables": {
+          "container-structure-test-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/container-structure-test",
+    "symbols": [
+      "github.com/GoogleContainerTools/container-structure-test/pkg/version.version=1.22.1",
+      "github.com/GoogleContainerTools/container-structure-test/pkg/version.buildDate=2025-12-16T21:27:13Z",
+      "github.com/GoogleContainerTools/container-structure-test/pkg/version.builtBy=goreleaser",
+      "github.com/GoogleContainerTools/container-structure-test/pkg/version.commit=1e1bb81e5272bf616f3ee87d5e085e2f90d94917"
+    ]
+  },
+  {
+    "id": "dbmate",
+    "repository": "amacneil/dbmate",
+    "tag": "v2.38.2",
+    "commit": "b68b1109abfc196e8d34f636bc75b946083043a4",
+    "license": "MIT",
+    "stars": 7577,
+    "windows_assets": [
+      {
+        "file": "dbmate-windows-amd64.exe",
+        "sha256": "d4caa0b63ab6a54a381eb2789f8bb438bab8c1a6f63b1a6572b5a6f324d234d6",
+        "executables": {
+          "dbmate-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "dbmate-macos-amd64",
+      "dbmate-macos-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "dbmate-macos-arm64",
+        "sha256": "3cbd137e01bd068e9f0183a2da951cedfae6dbad0387f45d56a626abf4bb237a",
+        "executables": {
+          "dbmate-macos-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [],
+    "cgo": true,
+    "tags": [
+      "sqlite_omit_load_extension",
+      "sqlite_fts5",
+      "sqlite_json"
+    ]
+  },
+  {
+    "id": "deck",
+    "repository": "k1LoW/deck",
+    "tag": "v1.24.5",
+    "commit": "134c6eb775eda3c98e38e2df4b2b9459539c13e4",
+    "license": "MIT",
+    "stars": 1248,
+    "windows_assets": [
+      {
+        "file": "deck_v1.24.5_windows_amd64.tar.gz",
+        "sha256": "a9fc8f3ebcd22a3e3f4afe49502e7604f65fa2753a0a90cfc140eb6a22d2bdcf",
+        "executables": {
+          "deck.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "deck_v1.24.5_darwin_amd64.zip",
+      "deck_v1.24.5_darwin_arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "deck_v1.24.5_darwin_arm64.zip",
+        "sha256": "b5f381a5c89558f9c5d5ac19091fad305c4540b94139338db11a27919194aacc",
+        "executables": {
+          "deck": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/deck",
+    "symbols": [],
+    "native_tests": {
+      "package": "./md",
+      "pattern": "^(TestParse|TestFrontmatter|TestCRLFSupport)$"
+    }
+  },
+  {
+    "id": "devd",
+    "repository": "cortesi/devd",
+    "tag": "v0.9",
+    "commit": "689756b32ac190d75ab64d799c7428939504647a",
+    "license": "MIT",
+    "stars": 3472,
+    "windows_assets": [
+      {
+        "file": "devd-0.9-windows32.zip",
+        "sha256": "d2241c27f1a23829bdf068ddaf30dda74d7d763c6782d67067fcb6b39f524d37",
+        "executables": {
+          "devd-0.9-windows32/devd.exe": "0x14c"
+        }
+      },
+      {
+        "file": "devd-0.9-windows64.zip",
+        "sha256": "650575ac95228dd62fd3bb8a42d640daa476c23ae3bc58ac1ba8931e26096aa2",
+        "executables": {
+          "devd-0.9-windows64/devd.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "devd-0.9-osx64.tgz"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "devd-0.9-osx64.tgz",
+        "sha256": "20c3e2093eb4182c9c874b2f1ab9d00f76c40ff9e9f5ee3ebb5601b83bf6ea9e",
+        "executables": {
+          "devd-0.9-osx64/devd": "x86_64"
+        }
+      }
+    ],
+    "package": "./cmd/devd",
+    "gopath_module": "github.com/cortesi/devd",
+    "symbols": [],
+    "tags": [
+      "kqueue"
+    ],
+    "darwin_unix_module": {
+      "path": "golang.org/x/sys",
+      "version": "v0.30.0",
+      "sum": "h1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc="
+    }
+  },
+  {
+    "id": "gotestfmt",
+    "repository": "GoTestTools/gotestfmt",
+    "tag": "v2.5.0",
+    "commit": "4c97682ab858d6bbd26fc020e255cb339c9c8119",
+    "license": "Unlicense",
+    "stars": 594,
+    "windows_assets": [
+      {
+        "file": "gotestfmt_2.5.0_windows_386.zip",
+        "sha256": "38e76d3c83eb6aba707ad74a55f8a541b56a2e5ea35896b59a7792a2f57e9cbb",
+        "executables": {
+          "gotestfmt.exe": "0x14c"
+        }
+      },
+      {
+        "file": "gotestfmt_2.5.0_windows_amd64.zip",
+        "sha256": "44ea3a318c90e89a32f9e92348f8398f793eb13328056e14e991cb9353b4ffd4",
+        "executables": {
+          "gotestfmt.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "gotestfmt_2.5.0_darwin_amd64.tar.gz",
+      "gotestfmt_2.5.0_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "gotestfmt_2.5.0_darwin_arm64.tar.gz",
+        "sha256": "7fdd242fe1fffcd3782893a2e44fe938b02ffb4fc560f8c2bbb544e5b542fda3",
+        "executables": {
+          "gotestfmt": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/gotestfmt",
+    "symbols": []
+  },
+  {
+    "id": "grpcui",
+    "repository": "fullstorydev/grpcui",
+    "tag": "v1.5.4",
+    "commit": "7db831d182462b04dd9661940b325489dde7aea2",
+    "license": "MIT",
+    "stars": 5936,
+    "windows_assets": [
+      {
+        "file": "grpcui_1.5.4_windows_x86_32.zip",
+        "sha256": "1dd4c583262fda252d634f70637a96634156a4d5c6195a044e98a0baf5ed9eaa",
+        "executables": {
+          "grpcui.exe": "0x14c"
+        }
+      },
+      {
+        "file": "grpcui_1.5.4_windows_x86_64.zip",
+        "sha256": "24defc5a97266759239f0672090540a6b6963fce5f21ec450f27d165dc652ab8",
+        "executables": {
+          "grpcui.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "grpcui_1.5.4_osx_arm64.tar.gz",
+      "grpcui_1.5.4_osx_x86_64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "grpcui_1.5.4_osx_arm64.tar.gz",
+        "sha256": "ca66b65aa4e4df03b7cbbb299dbae55f368c9f301b74c52cbafdbf861dce5aed",
+        "executables": {
+          "grpcui": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/grpcui",
+    "symbols": []
+  },
+  {
+    "id": "helm-unittest",
+    "repository": "helm-unittest/helm-unittest",
+    "tag": "v1.3.0",
+    "commit": "54dc6c670c07d347ac9bdfa5043be5697285de09",
+    "license": "MIT",
+    "stars": 1414,
+    "windows_assets": [
+      {
+        "file": "helm-unittest-windows-amd64-1.3.0.tgz",
+        "sha256": "b43031bb8b8b4c61b9845ff9375e495ac42588c6afce4585eb7954df92da82bc",
+        "executables": {
+          "untt-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "helm-unittest-macos-amd64-1.3.0.tgz",
+      "helm-unittest-macos-arm64-1.3.0.tgz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "helm-unittest-macos-arm64-1.3.0.tgz",
+        "sha256": "8935d30523bcfe29775ea0a42aa2a3947cc409a5a9037a92b2aaaa2430bfd5c4",
+        "executables": {
+          "untt-macos-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/helm-unittest",
+    "symbols": [
+      "github.com/helm-unittest/helm-unittest/internal/build.version=1.3.0"
+    ]
+  },
+  {
+    "id": "jb",
+    "repository": "jsonnet-bundler/jsonnet-bundler",
+    "tag": "v0.6.0",
+    "commit": "ddded59c7066658f3d5abc7fcfc6be2220c92cad",
+    "license": "Apache-2.0",
+    "stars": 582,
+    "windows_assets": [
+      {
+        "file": "jb-windows-amd64.exe",
+        "sha256": "6af1455edfc92db1ace049e251df50ac04fcde497df3b98e716caf2652555984",
+        "executables": {
+          "jb-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "jb-darwin-amd64",
+      "jb-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "jb-darwin-arm64",
+        "sha256": "5757d499f84123d8af0148030cf9c9c3921f96ea7b314d7b267ee1e5c338f181",
+        "executables": {
+          "jb-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/jb",
+    "symbols": [
+      "main.Version=v0.6.0"
+    ]
+  },
+  {
+    "id": "kind",
+    "repository": "kubernetes-sigs/kind",
+    "tag": "v0.33.0",
+    "commit": "407a9675e6d9af1200b5f57f9ca52ec6cdacce74",
+    "license": "Apache-2.0",
+    "stars": 15661,
+    "windows_assets": [
+      {
+        "file": "kind-windows-amd64",
+        "sha256": "4b22adaa135368c5a465d56bbd8e520cbea87272a06ca00b6078e7b81515c9fc",
+        "executables": {
+          "kind-windows-amd64": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kind-darwin-amd64",
+      "kind-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kind-darwin-arm64",
+        "sha256": "0c8c7dbe5e23594a198b786c4bc13dacc101fa6196b0cb0b23a1ca44e61f4b4f",
+        "executables": {
+          "kind-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": []
+  },
+  {
+    "id": "kompose",
+    "repository": "kubernetes/kompose",
+    "tag": "v1.39.0",
+    "commit": "f90c0f540a858977af465b2ddea5d0126eb875c4",
+    "license": "Apache-2.0",
+    "stars": 10650,
+    "windows_assets": [
+      {
+        "file": "kompose-windows-amd64.exe",
+        "sha256": "663ae6648256b0f58120ed5a2b810c6739a2b068e68d813b2a7fbc82341a7730",
+        "executables": {
+          "kompose-windows-amd64.exe": "0x8664"
+        }
+      },
+      {
+        "file": "kompose-windows-amd64.exe.tar.gz",
+        "sha256": "3ad8c29fb565c725c594500783051a0d347738347c57b3dcee334dd7c0b15001",
+        "executables": {
+          "kompose-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kompose-darwin-amd64",
+      "kompose-darwin-amd64.tar.gz",
+      "kompose-darwin-arm64",
+      "kompose-darwin-arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kompose-darwin-arm64",
+        "sha256": "bdbb2e97ef23e4cf835dfe7278f5c61e5201b4bcfbfba51620e765cd23edb4d7",
+        "executables": {
+          "kompose-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "github.com/kubernetes/kompose/pkg/version.GITCOMMIT=f90c0f540"
+    ]
+  },
+  {
+    "id": "krew",
+    "repository": "kubernetes-sigs/krew",
+    "tag": "v0.5.0",
+    "commit": "8a4a6fffb08d2ee04b4b013253160a50ed22139c",
+    "license": "Apache-2.0",
+    "stars": 7055,
+    "windows_assets": [
+      {
+        "file": "krew-windows_amd64.tar.gz",
+        "sha256": "1fbbb665b61d8a42246818eca47b160f1eab20fe9a3673974d1f28a73bcaddf7",
+        "executables": {
+          "./krew-windows_amd64.exe": "0x8664"
+        }
+      },
+      {
+        "file": "krew.exe",
+        "sha256": "a5cb2f630e6a8e0b8ff238dc77e7288864bb3089783962ec8b08c80f38ca6a91",
+        "executables": {
+          "krew.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "krew-darwin_amd64.tar.gz",
+      "krew-darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "krew-darwin_arm64.tar.gz",
+        "sha256": "cd6e58b4e954e301abd19001d772846997216d696bcaa58f0bcf04708339ece3",
+        "executables": {
+          "./krew-darwin_arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/krew",
+    "symbols": [
+      "sigs.k8s.io/krew/internal/version.gitCommit=8a4a6ff",
+      "sigs.k8s.io/krew/internal/version.gitTag=v0.5.0"
+    ]
+  },
+  {
+    "id": "kubectl-foreach",
+    "repository": "ahmetb/kubectl-foreach",
+    "tag": "v0.3.0",
+    "commit": "5a2ed58f2cc0dcaf11b2304d0e0fca826788187b",
+    "license": "Apache-2.0",
+    "stars": 493,
+    "windows_assets": [
+      {
+        "file": "kubectl-foreach_v0.3.0_windows_amd64.tar.gz",
+        "sha256": "3a3fa8367f366656299f3d74700705efae4d52077ebad9fc18b7ab3b9deffb60",
+        "executables": {
+          "kubectl-foreach.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kubectl-foreach_v0.3.0_darwin_amd64.tar.gz",
+      "kubectl-foreach_v0.3.0_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kubectl-foreach_v0.3.0_darwin_arm64.tar.gz",
+        "sha256": "fec92eafce5354992d1084a341a07005809408d09265e8054af978c4ce2a39fd",
+        "executables": {
+          "kubectl-foreach": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.version=0.3.0",
+      "main.commit=5a2ed58f2cc0dcaf11b2304d0e0fca826788187b",
+      "main.date=2024-02-08T23:21:05Z",
+      "main.builtBy=goreleaser"
+    ]
+  },
+  {
+    "id": "kubectl-tree",
+    "repository": "ahmetb/kubectl-tree",
+    "tag": "v0.6.0",
+    "commit": "07c5f1241c0af99171cd3d3ff5ec0f109f37058f",
+    "license": "Apache-2.0",
+    "stars": 3450,
+    "windows_assets": [
+      {
+        "file": "kubectl-tree_v0.6.0_windows_amd64.tar.gz",
+        "sha256": "e069f1b5542e4372cdf819b1c8960eb3889dcca635953a57a9d51e953bf9dcb1",
+        "executables": {
+          "kubectl-tree.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kubectl-tree_v0.6.0_darwin_amd64.tar.gz",
+      "kubectl-tree_v0.6.0_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kubectl-tree_v0.6.0_darwin_arm64.tar.gz",
+        "sha256": "748bfab7e212dfe244c13a643cfc627ce54968bdf81af22b851fb1068f32cf9f",
+        "executables": {
+          "kubectl-tree": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/kubectl-tree",
+    "symbols": [
+      "main.version=0.6.0",
+      "main.commit=07c5f1241c0af99171cd3d3ff5ec0f109f37058f",
+      "main.date=2026-03-24T21:29:24Z",
+      "main.builtBy=goreleaser"
+    ]
+  },
+  {
+    "id": "kubeseal",
+    "repository": "bitnami/sealed-secrets",
+    "tag": "v0.41.2",
+    "commit": "51799eb6dd970239e356c1ccffd354fe74408700",
+    "license": "Apache-2.0",
+    "stars": 9365,
+    "windows_assets": [
+      {
+        "file": "kubeseal-0.41.2-windows-amd64.tar.gz",
+        "sha256": "024375f645364b45fd543468885ed2b589fd3d04c721026e136605cebce58a3c",
+        "executables": {
+          "kubeseal.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kubeseal-0.41.2-darwin-amd64.tar.gz",
+      "kubeseal-0.41.2-darwin-arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "kubeseal-0.41.2-darwin-arm64.tar.gz",
+        "sha256": "4f9ce57bb69c419f1a94e88e0d2d5755b395f7926e34d99bf91bc8e084e27ae4",
+        "executables": {
+          "kubeseal": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/kubeseal",
+    "symbols": [
+      "main.VERSION=0.41.2"
+    ]
+  },
+  {
+    "id": "kubeval",
+    "repository": "instrumenta/kubeval",
+    "tag": "v0.16.1",
+    "commit": "f5dba6b486fa18b9179b91e15eb6f2b0f7a5a69e",
+    "license": "NOASSERTION",
+    "stars": 3231,
+    "windows_assets": [
+      {
+        "file": "kubeval-windows-386.zip",
+        "sha256": "b30ed790e464642af5435c69934034077a6a3319f11de31c9682898c1895d877",
+        "executables": {
+          "kubeval.exe": "0x14c"
+        }
+      },
+      {
+        "file": "kubeval-windows-amd64.zip",
+        "sha256": "3732bd6874f5f508a2f2faa2e47d117562195a94bf2dd20c22036968f26e416a",
+        "executables": {
+          "kubeval.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "kubeval-darwin-amd64.tar.gz"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "kubeval-darwin-amd64.tar.gz",
+        "sha256": "c79a91f2e6638463881a8189e0628ebd583a5e2912e6f411897e3cea567125e7",
+        "executables": {
+          "kubeval": "x86_64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": []
+  },
+  {
+    "id": "melt",
+    "repository": "charmbracelet/melt",
+    "tag": "v0.6.2",
+    "commit": "4d0ac4b6139921eda7a893d00638a957cdab044b",
+    "license": "MIT",
+    "stars": 734,
+    "windows_assets": [
+      {
+        "file": "melt_0.6.2_Windows_i386.zip",
+        "sha256": "919e300c05be9190692d17e17891b7137ada65be1127b238d7016256fa53e27c",
+        "executables": {
+          "melt_0.6.2_Windows_i386/melt.exe": "0x14c"
+        }
+      },
+      {
+        "file": "melt_0.6.2_Windows_x86_64.zip",
+        "sha256": "26eeae944b9e50b1487fc2c7d86a6aaf57109346072d1574fcf2295fc9f4dd91",
+        "executables": {
+          "melt_0.6.2_Windows_x86_64/melt.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "melt_0.6.2_Darwin_arm64.tar.gz",
+      "melt_0.6.2_Darwin_x86_64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "melt_0.6.2_Darwin_arm64.tar.gz",
+        "sha256": "64a35de143145d4ffd5b21804a5d64a1a677db9ddf2539cdc29a5e2cff9d027d",
+        "executables": {
+          "melt_0.6.2_Darwin_arm64/melt": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/melt",
+    "symbols": [
+      "main.Version=v0.6.2",
+      "main.CommitSHA=4d0ac4b6139921eda7a893d00638a957cdab044b",
+      "main.CommitDate=2024-08-06T19:18:46Z"
+    ]
+  },
+  {
+    "id": "modd",
+    "repository": "cortesi/modd",
+    "tag": "v0.8",
+    "commit": "b0c08baa4ed03a83ba48050774df55f00bef00cb",
+    "license": "MIT",
+    "stars": 2969,
+    "windows_assets": [
+      {
+        "file": "modd-0.8-windows32.zip",
+        "sha256": "80898898b5d28bc1de528c57eec1929b2fa08e637ef45df0f6f442509c53c7fb",
+        "executables": {
+          "modd-0.8-windows32/modd.exe": "0x14c"
+        }
+      },
+      {
+        "file": "modd-0.8-windows64.zip",
+        "sha256": "ff14568d36baa9e83eaa19ca8d42dede97a43f3c9f82146e290d432329c6ef02",
+        "executables": {
+          "modd-0.8-windows64/modd.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "modd-0.8-osx64.tgz"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "modd-0.8-osx64.tgz",
+        "sha256": "e94b29730e99b4fec645178b6155716faa6ecbea845f8c26784f08cf717bf359",
+        "executables": {
+          "modd-0.8-osx64/modd": "x86_64"
+        }
+      }
+    ],
+    "package": "./cmd/modd",
+    "gopath_module": "github.com/cortesi/modd",
+    "symbols": [],
+    "tags": [
+      "kqueue"
+    ],
+    "darwin_unix_module": {
+      "path": "golang.org/x/sys",
+      "version": "v0.30.0",
+      "sum": "h1:QjkSwP/36a20jFYWkSue1YwXzLmsV5Gfq7Eiy72C1uc="
+    }
+  },
+  {
+    "id": "polaris",
+    "repository": "FairwindsOps/polaris",
+    "tag": "v10.2.7",
+    "commit": "3aa5859048d9e535db9d9ae393593bf4bb4101e1",
+    "license": "Apache-2.0",
+    "stars": 3403,
+    "windows_assets": [
+      {
+        "file": "polaris_10.2.7_windows_amd64.tar.gz",
+        "sha256": "61b05d1c5c3be48f9e73fda52f7beaddb4d23f9f9aa11e877d6ffd281d95700c",
+        "executables": {
+          "polaris.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "polaris_10.2.7_darwin_amd64.tar.gz",
+      "polaris_10.2.7_darwin_arm64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "polaris_10.2.7_darwin_arm64.tar.gz",
+        "sha256": "f528fc33ee94e40382837f983c218a985ba94955ca0453fc72c38ffc0c9cb445",
+        "executables": {
+          "polaris": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.Version=10.2.7",
+      "main.Commit=3aa5859048d9e535db9d9ae393593bf4bb4101e1"
+    ]
+  },
+  {
+    "id": "pop",
+    "repository": "charmbracelet/pop",
+    "tag": "v0.5.0",
+    "commit": "cc5a0a73fb7f0841ad49394c7edf14e08e99efd2",
+    "license": "MIT",
+    "stars": 2936,
+    "windows_assets": [
+      {
+        "file": "pop_0.5.0_Windows_i386.zip",
+        "sha256": "468ae20b88fd590f08d3b3995152aa463b5561079f8787951773d4c779ffe36a",
+        "executables": {
+          "pop_0.5.0_Windows_i386/pop.exe": "0x14c"
+        }
+      },
+      {
+        "file": "pop_0.5.0_Windows_x86_64.zip",
+        "sha256": "5ef4ac43bb8b0ef256500dbce2d62ed79094742ec1d772a8d1f569c06b2e488e",
+        "executables": {
+          "pop_0.5.0_Windows_x86_64/pop.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pop_0.5.0_Darwin_arm64.tar.gz",
+      "pop_0.5.0_Darwin_x86_64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "pop_0.5.0_Darwin_arm64.tar.gz",
+        "sha256": "2a0e8cdc70c51e8e49af54e5e1a366b654376f7f673e2804f1c35ac0b31231ad",
+        "executables": {
+          "pop_0.5.0_Darwin_arm64/pop": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "main.Version=v0.5.0",
+      "main.CommitSHA=cc5a0a73fb7f0841ad49394c7edf14e08e99efd2",
+      "main.CommitDate=2026-08-20T12:22:54Z"
+    ]
+  },
+  {
+    "id": "pt",
+    "repository": "monochromegane/the_platinum_searcher",
+    "tag": "v2.2.0",
+    "commit": "ad20073a3cb5bb354a1fde44ffe5aa331982cbd1",
+    "license": "MIT",
+    "stars": 2818,
+    "windows_assets": [
+      {
+        "file": "pt_windows_386.zip",
+        "sha256": "d32ebffe0c2cf142351b6037e73e0bde18044f9c77960c7b55076e45dc80929d",
+        "executables": {
+          "pt.exe": "0x14c"
+        }
+      },
+      {
+        "file": "pt_windows_amd64.zip",
+        "sha256": "7fa5aab0462a63cc1a746af3f07f1d03bf6521e23f8b2d149fc5af7b4e00596c",
+        "executables": {
+          "pt.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pt_darwin_386.zip",
+      "pt_darwin_amd64.zip"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "pt_darwin_386.zip",
+        "sha256": "e739100fce87903809892a4423a026d606e9ebdf012953ba0caa3fe032844be7",
+        "executables": {
+          "pt_darwin_386/pt": "i386"
+        }
+      },
+      {
+        "file": "pt_darwin_amd64.zip",
+        "sha256": "77f2c1b88b13b9e99246df6b119f35b58d617f28344a340d6897c36c9d23af75",
+        "executables": {
+          "pt_darwin_amd64/pt": "x86_64"
+        }
+      }
+    ],
+    "package": "./cmd/pt",
+    "symbols": []
+  },
+  {
+    "id": "pup",
+    "repository": "ericchiang/pup",
+    "tag": "v0.4.0",
+    "commit": "fb09a23cce6c8ed60ba9b85035e3e27adff96aa3",
+    "license": "MIT",
+    "stars": 8428,
+    "windows_assets": [
+      {
+        "file": "pup_v0.4.0_windows_386.zip",
+        "sha256": "01acae220b69fb1ba8477d0e7f4d7669ef5de147966dc819cf75a845af74c5f3",
+        "executables": {
+          "pup.exe": "0x14c"
+        }
+      },
+      {
+        "file": "pup_v0.4.0_windows_amd64.zip",
+        "sha256": "6755cbd43e94eaf173689e93e914c7056a2249c2977e5b90024fb397f9b45ba4",
+        "executables": {
+          "pup.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "pup_v0.4.0_darwin_386.zip",
+      "pup_v0.4.0_darwin_amd64.zip"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "pup_v0.4.0_darwin_386.zip",
+        "sha256": "75c27caa0008a9cc639beb7506077ad9f32facbffcc4e815e999eaf9588a527e",
+        "executables": {
+          "pup": "i386"
+        }
+      },
+      {
+        "file": "pup_v0.4.0_darwin_amd64.zip",
+        "sha256": "c539a697efee2f8e56614a54cb3b215338e00de1f6a7c2fa93144ab6e1db8ebe",
+        "executables": {
+          "pup": "x86_64"
+        }
+      }
+    ],
+    "package": ".",
+    "gopath_module": "github.com/ericchiang/pup",
+    "symbols": []
+  },
+  {
+    "id": "runn",
+    "repository": "k1LoW/runn",
+    "tag": "v1.11.2",
+    "commit": "3c44ca762c908ef355203ea846fd796988a7f9ff",
+    "license": "MIT",
+    "stars": 656,
+    "windows_assets": [
+      {
+        "file": "runn_v1.11.2_windows_amd64.tar.gz",
+        "sha256": "301ad773ba2827fee718b3f8985fe850c4f22c4352069b6c9bca6b2fa3fb4276",
+        "executables": {
+          "runn.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "runn_v1.11.2_darwin_amd64.zip",
+      "runn_v1.11.2_darwin_arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "runn_v1.11.2_darwin_arm64.zip",
+        "sha256": "066f4d8486f583bafcc1409dba0e6fe2d09181ae39cc3c7580420d0d63a90e2c",
+        "executables": {
+          "runn": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/runn",
+    "symbols": [
+      "github.com/k1LoW/runn.version=1.11.2",
+      "github.com/k1LoW/runn.commit=3c44ca762c908ef355203ea846fd796988a7f9ff",
+      "github.com/k1LoW/runn.date=2026-11-18T02:47:15Z",
+      "github.com/k1LoW/runn/version.Version=1.11.2"
+    ]
+  },
+  {
+    "id": "s",
+    "repository": "zquestz/s",
+    "tag": "v0.8.1",
+    "commit": "ea8866813a89732e3c880613e5b7a3a2e83f7140",
+    "license": "MIT",
+    "stars": 2621,
+    "windows_assets": [
+      {
+        "file": "s-windows_386.zip",
+        "sha256": "5f97a4f8ea949474d180e150fdfcee28be727d40d9c1e9e809bfeabf592f8dfc",
+        "executables": {
+          "s-windows_386/s.exe": "0x14c"
+        }
+      },
+      {
+        "file": "s-windows_amd64.zip",
+        "sha256": "3135ca568023e31e678a489d1e48fa99bbe8261ff13b0a51553e44250a8621a0",
+        "executables": {
+          "s-windows_amd64/s.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "s-darwin_amd64.zip",
+      "s-darwin_arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "s-darwin_arm64.zip",
+        "sha256": "b458886d3841a574cb50bad90b368f80ecd1c0214607e900516bf56de5ddce21",
+        "executables": {
+          "s-darwin_arm64/s": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": []
+  },
+  {
+    "id": "soft",
+    "repository": "charmbracelet/soft-serve",
+    "tag": "v0.12.4",
+    "commit": "52ba4c852667ff464675b0876fcb1ca2da257dce",
+    "license": "MIT",
+    "stars": 7267,
+    "windows_assets": [
+      {
+        "file": "soft-serve_0.12.4_Windows_x86_64.zip",
+        "sha256": "120af747596a55b241cd1fbff5923d913c578b1e39720a0cb894908c9ff72ee3",
+        "executables": {
+          "soft-serve_0.12.4_Windows_x86_64/soft.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "soft-serve_0.12.4_Darwin_arm64.tar.gz",
+      "soft-serve_0.12.4_Darwin_x86_64.tar.gz"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "soft-serve_0.12.4_Darwin_arm64.tar.gz",
+        "sha256": "563a59bc8df53c0bfee712713a1a88c11cc9e6cad7973e1361afb9deb35af7b3",
+        "executables": {
+          "soft-serve_0.12.4_Darwin_arm64/soft": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/soft",
+    "symbols": [
+      "main.Version=v0.12.4",
+      "main.CommitSHA=52ba4c852667ff464675b0876fcb1ca2da257dce",
+      "main.CommitDate=2026-10-23T06:56:02Z"
+    ]
+  },
+  {
+    "id": "tbls",
+    "repository": "k1LoW/tbls",
+    "tag": "v1.97.0",
+    "commit": "234f8bd646966f9013fda2b308e1a71be48457bc",
+    "license": "MIT",
+    "stars": 4412,
+    "windows_assets": [
+      {
+        "file": "tbls_v1.97.0_windows_amd64.zip",
+        "sha256": "7b7a270bf5517f0d436ce483d497374a6dc64a716e7ec9a30b2241facde0d02c",
+        "executables": {
+          "tbls.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "tbls_v1.97.0_darwin_amd64.zip",
+      "tbls_v1.97.0_darwin_arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "tbls_v1.97.0_darwin_arm64.zip",
+        "sha256": "b070982d474e84421a2046f45ab67541a0a6df209b2253a7a8f5a6b4b80ad8b9",
+        "executables": {
+          "tbls": "arm64"
+        }
+      }
+    ],
+    "package": ".",
+    "symbols": [
+      "github.com/k1LoW/tbls.version=1.97.0",
+      "github.com/k1LoW/tbls.commit=234f8bd646966f9013fda2b308e1a71be48457bc",
+      "github.com/k1LoW/tbls.date=2026-11-19T17:10:20Z",
+      "github.com/k1LoW/tbls/version.Version=1.97.0"
+    ],
+    "cgo": true
+  },
+  {
+    "id": "tile38-server",
+    "repository": "tidwall/tile38",
+    "tag": "1.38.0",
+    "commit": "e6e0c39b5e7be578cc1aafd17751fe81c286e8b1",
+    "license": "MIT",
+    "stars": 9760,
+    "windows_assets": [
+      {
+        "file": "tile38-1.38.0-windows-amd64.zip",
+        "sha256": "6af1a56291a2ca29ffed6c33362b505768bfa084e187fa4e25d18da789b35e29",
+        "executables": {
+          "tile38-1.38.0-windows-amd64/tile38-cli.exe": "0x8664",
+          "tile38-1.38.0-windows-amd64/tile38-benchmark.exe": "0x8664",
+          "tile38-1.38.0-windows-amd64/tile38-server.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "tile38-1.38.0-darwin-amd64.zip"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "tile38-1.38.0-darwin-amd64.zip",
+        "sha256": "2d888c0e8cda85c1e5d51b38c89ed958c501014aece3a529a644aa1577796ce7",
+        "executables": {
+          "tile38-1.38.0-darwin-amd64/tile38-cli": "x86_64",
+          "tile38-1.38.0-darwin-amd64/tile38-benchmark": "x86_64",
+          "tile38-1.38.0-darwin-amd64/tile38-server": "x86_64"
+        }
+      }
+    ],
+    "package": "./cmd/tile38-server",
+    "symbols": [
+      "github.com/tidwall/tile38/core.Version=1.38.0",
+      "github.com/tidwall/tile38/core.GitSHA=e6e0c39b",
+      "github.com/tidwall/tile38/core.BuildTime=2026-06-08T19:03:19-0700"
+    ]
+  },
+  {
+    "id": "tk",
+    "repository": "grafana/tanka",
+    "tag": "v0.40.2",
+    "commit": "5f013dd40ac287ab6d6977442af63ddae1d02198",
+    "license": "Apache-2.0",
+    "stars": 2695,
+    "windows_assets": [
+      {
+        "file": "tk-windows-amd64.exe",
+        "sha256": "3dbac7f9378f1e7ddabac357a2e61f189185919bb98f9e144f82b9fb70f7350b",
+        "executables": {
+          "tk-windows-amd64.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "tk-darwin-amd64",
+      "tk-darwin-arm64"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "tk-darwin-arm64",
+        "sha256": "b595cab95aba98167d26a5d14328504b48da5fa217906e794ea678acfbf3abaf",
+        "executables": {
+          "tk-darwin-arm64": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/tk",
+    "symbols": [
+      "github.com/grafana/tanka/pkg/tanka.CurrentVersion=v0.40.2"
+    ]
+  },
+  {
+    "id": "trdsql",
+    "repository": "noborus/trdsql",
+    "tag": "v1.2.3",
+    "commit": "d02cd91adc553408935605f09217b5ade48f766d",
+    "license": "MIT",
+    "stars": 2174,
+    "windows_assets": [
+      {
+        "file": "trdsql_v1.2.3_windows_386.zip",
+        "sha256": "fc161d5ee5da87adf11ac2d62be8af830ad288b0c5122f0680def8c05768cbf5",
+        "executables": {
+          "trdsql_v1.2.3_windows_386/trdsql.exe": "0x14c"
+        }
+      },
+      {
+        "file": "trdsql_v1.2.3_windows_amd64.zip",
+        "sha256": "03d6aa5a593511e8c0a75eb235a161aa8305f5ab2b1b1ac039ed800cab27d823",
+        "executables": {
+          "trdsql_v1.2.3_windows_amd64/trdsql.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "trdsql_v1.2.3_darwin_amd64.zip",
+      "trdsql_v1.2.3_darwin_arm64.zip"
+    ],
+    "mac_arch": "arm64",
+    "mac_checks": [
+      {
+        "file": "trdsql_v1.2.3_darwin_arm64.zip",
+        "sha256": "47dae0df39a41738cedaf29f035c93e1b719b8f72baad7c64ba7d16a167aeb80",
+        "executables": {
+          "trdsql_v1.2.3_darwin_arm64/trdsql": "arm64"
+        }
+      }
+    ],
+    "package": "./cmd/trdsql",
+    "symbols": [
+      "github.com/noborus/trdsql.Version=v1.2.3"
+    ]
+  },
+  {
+    "id": "triangle",
+    "repository": "esimov/triangle",
+    "tag": "v2.0.0",
+    "commit": "ccd9d6caf8f65e391553009ae8a21abe7b858ba2",
+    "license": "MIT",
+    "stars": 2070,
+    "windows_assets": [
+      {
+        "file": "triangle-2.0.0-windows-amd64.zip",
+        "sha256": "baffcabb7acbfb3e1f05557528868e9b399d798cd103cec0fe46a398af54a056",
+        "executables": {
+          "triangle-2.0.0-windows-amd64/triangle.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_assets": [
+      "triangle-2.0.0-darwin-amd64.zip"
+    ],
+    "mac_arch": "x86_64",
+    "mac_checks": [
+      {
+        "file": "triangle-2.0.0-darwin-amd64.zip",
+        "sha256": "a0ee5100ba5e01b35b53779f7bceba34d5ba17d777041e6ff053929b94ea140f",
+        "executables": {
+          "triangle-2.0.0-darwin-amd64/triangle": "x86_64"
+        }
+      }
+    ],
+    "package": "./cmd/triangle",
+    "symbols": [
+      "main.version=v2.0.0"
+    ]
+  }
+]

@@ -44,7 +44,7 @@ def dependencies(archive, modules, source, env):
     archive.writestr("source/modules.json", json.dumps(index, indent=2) + "\n")
 
 
-def build(project, destination, work):
+def build(project, destination, work, recipe=HERE):
     target = {"Windows": "windows", "Darwin": "darwin"}[platform.system()]
     if platform.machine().lower() not in {"arm64", "aarch64"}:
         raise RuntimeError("Use an ARM64 host")
@@ -53,21 +53,49 @@ def build(project, destination, work):
                GOTOOLCHAIN="local", GIT_LFS_SKIP_SMUDGE="1", GOWORK="off")
     if output("go", "env", "GOVERSION", env=env) != GO:
         raise RuntimeError(f"Install {GO}")
+    if project.get("cgo"):
+        env["CGO_ENABLED"] = "1"
+        if target == "windows":
+            env.setdefault("CC", "aarch64-w64-mingw32-clang")
     source = work / "upstream"
+    legacy = project.get("gopath_module")
+    if legacy:
+        env.update(GOPATH=str(work / "gopath"), GO111MODULE="off")
+        source = work / "gopath" / "src" / legacy
+        source.parent.mkdir(parents=True)
     subprocess.run(["git", "-c", "core.longpaths=true", "-c", "core.autocrlf=false", "clone",
                     "--quiet", "--depth=1", "--branch", project["tag"],
                     "https://github.com/" + project["repository"] + ".git", source], check=True, env=env)
     if output("git", "rev-parse", "HEAD", cwd=source) != project["commit"]:
         raise ValueError("Upstream tag commit changed")
-    patch = HERE / "patches" / (project["id"] + ".patch")
+    patch = recipe / "patches" / (project["id"] + ".patch")
     if patch.exists():
         subprocess.run(["git", "apply", "--ignore-space-change", patch], cwd=source, check=True)
+    overlay = None
+    if target == "darwin" and project.get("darwin_unix_module"):
+        # The bundled pre-module x/sys uses Darwin trampolines removed by modern Go.
+        module = project["darwin_unix_module"]
+        download_env = dict(env, GO111MODULE="on")
+        overlay = json.loads(output("go", "mod", "download", "-json", module["path"] + "@" + module["version"],
+                                    cwd=work, env=download_env))
+        if overlay["Sum"] != module["sum"]:
+            raise ValueError("Darwin system-call module checksum mismatch")
+        unix = source / "vendor/golang.org/x/sys/unix"
+        shutil.rmtree(unix)
+        shutil.copytree(Path(overlay["Dir"]) / "unix", unix)
     exe = work / (project["id"] + (".exe" if target == "windows" else ""))
     flags = "-s -w" + "".join(f" -X '{symbol}'" for symbol in project["symbols"])
     args = ["go", "build", "-mod=readonly", "-trimpath", "-ldflags", flags, "-o", str(exe)]
     if project["id"] in {"freeze", "vhs"}:
         # Their Git LFS assets are documentation and test images.
         args.append("-buildvcs=false")
+    if legacy:
+        args.remove("-mod=readonly")
+    if project.get("tags"):
+        args.extend(["-tags", ",".join(project["tags"])])
+    if project.get("native_tests"):
+        subprocess.run(["go", "test", "-mod=readonly", "-run", project["native_tests"]["pattern"],
+                        project["native_tests"]["package"]], cwd=source, check=True, env=env)
     subprocess.run(args + [project["package"]], cwd=source, check=True, env=env)
     info = json.loads(output("go", "version", "-m", "-json", exe, env=env))
     settings = {s["Key"]: s["Value"] for s in info["Settings"]}
@@ -78,14 +106,17 @@ def build(project, destination, work):
     name = f"{project['id']}-{label}-arm64.zip"
     with zipfile.ZipFile(work / name, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=4) as archive:
         archive.write(exe, exe.name)
+        if overlay:
+            archive.write(overlay["Zip"], "source/darwin-x-sys.zip", compress_type=zipfile.ZIP_STORED)
         archive.write(sources, "source/upstream.tar.gz", compress_type=zipfile.ZIP_STORED)
         for path in source.iterdir():
             if path.is_file() and path.name.lower().startswith(("license", "copying", "notice", "authors", "copyright")):
                 archive.write(path, "licenses/" + path.name)
         archive.write(Path(output("go", "env", "GOROOT", env=env)) / "LICENSE", "licenses/Go-LICENSE")
-        for filename in ("build.py", "check.py", "projects.json", "README.md"):
-            archive.write(HERE / filename, "recipe/" + filename)
-        notices = HERE / "notices" / project["id"]
+        archive.write(Path(__file__), "recipe/build.py")
+        for filename in ("check.py", "projects.json", "README.md"):
+            archive.write(recipe / filename, "recipe/" + filename)
+        notices = recipe / "notices" / project["id"]
         if notices.is_dir():
             for notice in sorted(notices.iterdir()):
                 archive.write(notice, "licenses/" + notice.name)
@@ -102,7 +133,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project")
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--catalog", type=Path, default=HERE, help="directory containing projects.json and check.py")
     args = parser.parse_args()
-    catalog = {p["id"]: p for p in json.loads((HERE / "projects.json").read_text("utf-8"))}
+    recipe = args.catalog.resolve()
+    catalog = {p["id"]: p for p in json.loads((recipe / "projects.json").read_text("utf-8"))}
     with tempfile.TemporaryDirectory() as temp:
-        build(catalog[args.project], args.destination.resolve(), Path(temp).resolve())
+        build(catalog[args.project], args.destination.resolve(), Path(temp).resolve(), recipe)
