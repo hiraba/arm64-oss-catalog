@@ -1,0 +1,51 @@
+diff --git a/server.go b/server.go
+index 90734d0..3814071 100644
+--- a/server.go
++++ b/server.go
+@@ -106,7 +106,7 @@ func manage() {
+ 		case "quit":
+ 			if len(connList) == 0 {
+ 				gQuitChan <- struct{}{}
+-				gListener.Close()
++				closeForShutdown(cmd.c)
+ 				close(cmd.done)
+ 				return
+ 			}
+@@ -116,7 +116,7 @@ func manage() {
+ 				fmt.Fprintln(c, "echo server is quitting...")
+ 				c.Close()
+ 			}
+-			gListener.Close()
++			closeForShutdown(cmd.c)
+ 			close(cmd.done)
+ 			return
+ 		}
+@@ -126,6 +126,15 @@ func manage() {
+ 	}
+ }
+ 
++// Complete the remote response before closing the listener lets serve return.
++func closeForShutdown(c net.Conn) {
++	if unix, ok := c.(*net.UnixConn); ok {
++		unix.CloseWrite()
++	}
++	c.Close()
++	gListener.Close()
++}
++
+ func listen(l net.Listener) {
+ 	for {
+ 		c, err := l.Accept()
+@@ -216,10 +225,10 @@ Loop:
+ 			}
+ 			send(srvCmd{op: "query", id: id, msg: rest2, c: c})
+ 		case "quit":
+-			send(srvCmd{op: "quit"})
++			send(srvCmd{op: "quit", c: c})
+ 			break Loop
+ 		case "quit!":
+-			send(srvCmd{op: "quit!"})
++			send(srvCmd{op: "quit!", c: c})
+ 			break Loop
+ 		default:
+ 			echoerrf(c, "listen: unexpected command: %s", word)

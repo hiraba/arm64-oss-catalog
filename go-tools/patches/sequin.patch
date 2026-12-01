@@ -1,0 +1,23 @@
+diff --git a/main.go b/main.go
+index fdc6bd0..3aa1757 100644
+--- a/main.go
++++ b/main.go
+@@ -12,6 +12,7 @@ import (
+ 	"github.com/charmbracelet/lipgloss/v2"
+ 	"github.com/charmbracelet/x/ansi"
+ 	"github.com/charmbracelet/x/ansi/parser"
++	"github.com/charmbracelet/x/term"
+ 	"github.com/spf13/cobra"
+ )
+ 
+@@ -70,7 +71,9 @@ func process(w *colorprofile.Writer, in []byte) error {
+ 	case "ansi", "carlos", "secret_carlos", "matchy":
+ 		t = base16Theme(false)
+ 	default:
+-		hasDarkBG := lipgloss.HasDarkBackground(os.Stdin, os.Stdout)
++		// Piped input cannot answer a terminal background-color query.
++		hasDarkBG := term.IsTerminal(os.Stdin.Fd()) && term.IsTerminal(os.Stdout.Fd()) &&
++			lipgloss.HasDarkBackground(os.Stdin, os.Stdout)
+ 		t = charmTheme(hasDarkBG)
+ 	}
+ 
