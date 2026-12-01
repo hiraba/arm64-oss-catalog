@@ -253,14 +253,16 @@ func main() {
         report=json.loads((work/"audit.json").read_text())
         assert "catalog" in json.dumps(report) and "Results" in report
     elif name in {"tbls","dbmate"}:
+        (work/"database").mkdir()
+        db=work/"database/catalog.sqlite3"
         if name=="dbmate":
             put("db/migrations/20260101000000_add.sql","-- migrate:up\nCREATE TABLE catalog_item(id integer);\n-- migrate:down\nDROP TABLE catalog_item;\n")
-            env["DATABASE_URL"]="sqlite:catalog.sqlite3"
+            env["DATABASE_URL"]="sqlite:database/catalog.sqlite3"
             run("--no-dump-schema","up")
         else:
-            with closing(sqlite3.connect(work/"catalog.sqlite3")) as c, c:c.execute("CREATE TABLE catalog_item(id integer)")
-            assert "catalog_item" in run("ls","--dsn","sqlite://catalog.sqlite3")
-        with closing(sqlite3.connect(work/"catalog.sqlite3")) as c, c:
+            with closing(sqlite3.connect(db)) as c, c:c.execute("CREATE TABLE catalog_item(id integer)")
+            assert "catalog_item" in run("ls","--dsn","sqlite://database/catalog.sqlite3")
+        with closing(sqlite3.connect(db)) as c, c:
             assert c.execute("SELECT count(*) FROM sqlite_master WHERE name='catalog_item'").fetchone()==(1,)
     elif name=="trdsql":
         put("sales.csv","v\n17\n25\n")
