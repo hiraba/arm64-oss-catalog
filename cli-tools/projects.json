@@ -1,0 +1,187 @@
+[
+  {
+    "id": "choose",
+    "repository": "theryangeary/choose",
+    "tag": "v1.3.7",
+    "commit": "c0e9622436dfbeb5ae21438466b60c25692f808a",
+    "stars": 2293,
+    "license": "GPL-3.0-or-later",
+    "upstream_windows": [
+      {
+        "asset": "choose-x86_64-pc-windows-gnu",
+        "machine": "0x8664",
+        "sha256": "9233beade020c3e74854911a15aa973f7dc9f4253abe8856b8c273579a555903"
+      },
+      {
+        "asset": "choose-x86_64-pc-windows-gnu.exe",
+        "machine": "0x8664",
+        "sha256": "9233beade020c3e74854911a15aa973f7dc9f4253abe8856b8c273579a555903"
+      }
+    ],
+    "macos_arm64": "choose-aarch64-apple-darwin"
+  },
+  {
+    "id": "zola",
+    "repository": "getzola/zola",
+    "tag": "v0.23.6",
+    "commit": "1969d846a7ca7536dc547da500bcf9be9c631f40",
+    "stars": 17631,
+    "license": "EUPL-1.2",
+    "upstream_windows": [
+      {
+        "asset": "zola-v0.23.6-x86_64-pc-windows-msvc.zip",
+        "machine": "0x8664",
+        "sha256": "79179284f816febc281adbedb27189806cf22f83e8be4d0fca6835fbeeb09587"
+      }
+    ],
+    "macos_arm64": "zola-v0.23.6-aarch64-apple-darwin.tar.gz"
+  },
+  {
+    "id": "mdbook",
+    "repository": "rust-lang/mdBook",
+    "tag": "v0.5.4",
+    "commit": "2ea30c00f00647d2b3f4c0f79b3e0e1eabc0b66d",
+    "stars": 22339,
+    "license": "MPL-2.0",
+    "upstream_windows": [
+      {
+        "asset": "mdbook-v0.5.4-x86_64-pc-windows-msvc.zip",
+        "machine": "0x8664",
+        "sha256": "8a6b2421aa522de06d746871d2b8fff9c8d71773467e310a4516d2566e7f2de4"
+      }
+    ],
+    "macos_arm64": "mdbook-v0.5.4-aarch64-apple-darwin.tar.gz"
+  },
+  {
+    "id": "hexyl",
+    "repository": "sharkdp/hexyl",
+    "tag": "v0.17.0",
+    "commit": "8eb6d4771ce1ec7af65d06bd335457783b77d557",
+    "stars": 10372,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "hexyl-v0.17.0-i686-pc-windows-msvc.zip",
+        "machine": "0x14c",
+        "sha256": "04b8a089024ba6e3fdfaafb6704d99cba5ef165027e78dd6c68e7a221490b747"
+      },
+      {
+        "asset": "hexyl-v0.17.0-x86_64-pc-windows-msvc.zip",
+        "machine": "0x8664",
+        "sha256": "ab5c3442cff63f585553d4fce330eaa1ef1bd2584643f1a0e29ab7c13fc9566d"
+      }
+    ],
+    "macos_arm64": "hexyl-v0.17.0-aarch64-apple-darwin.tar.gz"
+  },
+  {
+    "id": "pastel",
+    "repository": "sharkdp/pastel",
+    "tag": "v0.12.0",
+    "commit": "5e9f9c01fe167f59ecc0888975c7ddc095816ca2",
+    "stars": 6621,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "pastel-v0.12.0-i686-pc-windows-msvc.zip",
+        "machine": "0x14c",
+        "sha256": "d61f2d78b28f1a4237e45e9ee1284909f7d833cfb081f0c1815dc963ac916b25"
+      },
+      {
+        "asset": "pastel-v0.12.0-x86_64-pc-windows-gnu.zip",
+        "machine": "0x8664",
+        "sha256": "11897f155324a3a474ee825a6375e746969c6f89799efb01bf71c023abf9acde"
+      },
+      {
+        "asset": "pastel-v0.12.0-x86_64-pc-windows-msvc.zip",
+        "machine": "0x8664",
+        "sha256": "51e914b0308b089f032c481e786d67a9f11d8857f4ffe99405f3452e77582393"
+      }
+    ],
+    "macos_arm64": "pastel-v0.12.0-aarch64-apple-darwin.tar.gz"
+  },
+  {
+    "id": "xh",
+    "repository": "ducaale/xh",
+    "tag": "v0.26.3",
+    "commit": "319d39c2561d2a8697acb3eb9800abcc33bbad98",
+    "stars": 8267,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "xh-v0.26.3-x86_64-pc-windows-msvc.zip",
+        "machine": "0x8664",
+        "sha256": "23d92fd78ff6a93c4e1c4de3a6b614bb8a31999acb441793630bcc37f9cd6c45"
+      }
+    ],
+    "macos_arm64": "xh-v0.26.3-aarch64-apple-darwin.tar.gz"
+  },
+  {
+    "id": "procs",
+    "repository": "dalance/procs",
+    "tag": "v0.14.12",
+    "commit": "8ad5da5ef0c33a7c9dbe30625548469f88e824d8",
+    "stars": 6290,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "procs-v0.14.12-x86_64-windows.zip",
+        "machine": "0x8664",
+        "sha256": "4928c399ae78ee82f99139a5629077b8d90a58599d834584dd4e613cb60c83d0"
+      }
+    ],
+    "macos_arm64": "procs-v0.14.12-aarch64-mac.zip"
+  },
+  {
+    "id": "sd",
+    "repository": "chmln/sd",
+    "tag": "v1.1.0",
+    "commit": "4a7b216552d64134c0fa17a59b9d557d89019f0f",
+    "stars": 7498,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "sd-v1.1.0-x86_64-pc-windows-gnu.zip",
+        "machine": "0x8664",
+        "sha256": "c460cd35514d1877ff7116034567c95c92b62f9f662f53a34bb02f96edf0483c"
+      },
+      {
+        "asset": "sd-v1.1.0-x86_64-pc-windows-msvc.zip",
+        "machine": "0x8664",
+        "sha256": "59837c2e7c911099aca1cc46b663bcdc5a949fd3e9fbbaf34fc73e5d5d71007c"
+      }
+    ],
+    "macos_arm64": "sd-v1.1.0-aarch64-apple-darwin.tar.gz"
+  },
+  {
+    "id": "viu",
+    "repository": "atanunq/viu",
+    "tag": "v1.6.1",
+    "commit": "5733be5f8b18c54495123725e7f13cc5ec23ee68",
+    "stars": 3318,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "viu-x86_64-pc-windows-msvc.exe",
+        "machine": "0x8664",
+        "sha256": "f2d16bbe088b205985a49d4f7e4860c74818d41a93a294ba1cb67d4879d55b43"
+      }
+    ],
+    "macos_arm64": "viu-aarch64-apple-darwin"
+  },
+  {
+    "id": "agg",
+    "repository": "asciinema/agg",
+    "tag": "v1.9.0",
+    "commit": "26ca84c02523973198fca28533369edcfc7ed929",
+    "stars": 1756,
+    "license": "GPL-3.0-or-later",
+    "upstream_windows": [
+      {
+        "asset": "agg-x86_64-pc-windows-msvc.exe",
+        "machine": "0x8664",
+        "sha256": "810baf5506e74ca65d8ed85be3db58791086c8b7b0a17c9018d7fede473f0055"
+      }
+    ],
+    "macos_arm64": "agg-aarch64-apple-darwin"
+  }
+]
