@@ -2,7 +2,7 @@
 
 [日本語](#日本語)
 
-Download and extract the Windows ZIP for the command you need. For example, run `.\hexyl.exe --plain .\sample.bin` in PowerShell to display a file in hexadecimal. Each command runs natively on Windows 11 ARM64. The Mac links go to the upstream Apple Silicon binaries. [Release and SHA-256 checksums](https://github.com/hiraba/arm64-oss-catalog/releases/tag/windows-cli-arm64-2026.12.1)
+Download and extract the Windows ZIP for the command you need. For example, run `.\hexyl.exe --plain .\sample.bin` in PowerShell to display a file in hexadecimal. Each command runs natively on Windows 11 ARM64. The Mac links go to the upstream Apple Silicon binaries. For standalone Mac downloads such as choose, viu and agg, grant execute permission with `chmod +x <filename>` before running them. [Release and SHA-256 checksums](https://github.com/hiraba/arm64-oss-catalog/releases/tag/windows-cli-arm64-2026.12.1)
 
 | Use | Project and upstream release | Download | Operation tested |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Each Windows ZIP includes the executable, upstream source, sources and notices f
 
 ## 日本語
 
-必要なツールのWindows用ZIPを展開して使います。たとえばPowerShellで `.\hexyl.exe --plain .\sample.bin` を実行すると、ファイルの内容を16進数で表示できます。Windows版はWindows 11 ARM64上でネイティブ動作します。Macのリンク先は各プロジェクトが配布しているApple Silicon公式版です。[リリースとSHA-256一覧](https://github.com/hiraba/arm64-oss-catalog/releases/tag/windows-cli-arm64-2026.12.1)
+必要なツールのWindows用ZIPを展開して使います。たとえばPowerShellで `.\hexyl.exe --plain .\sample.bin` を実行すると、ファイルの内容を16進数で表示できます。Windows版はWindows 11 ARM64上でネイティブ動作します。Macのリンク先は各プロジェクトが配布しているApple Silicon公式版です。choose、viu、aggなど単体ファイルの場合は `chmod +x ファイル名` で実行権限を付けてください。[リリースとSHA-256一覧](https://github.com/hiraba/arm64-oss-catalog/releases/tag/windows-cli-arm64-2026.12.1)
 
 | 用途 | プロジェクト・公式リリース | ダウンロード | 動作試験 |
 | --- | --- | --- | --- |

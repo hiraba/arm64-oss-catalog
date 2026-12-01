@@ -25,7 +25,7 @@ def build(name, out):
     if os.name != "nt" or platform.machine().lower() not in {"arm64", "aarch64"}:
         raise RuntimeError("Use a native Windows ARM64 build host")
     out.mkdir(exist_ok=True, parents=True)
-    with tempfile.TemporaryDirectory() as temporary:
+    with tempfile.TemporaryDirectory() as temporary, tempfile.TemporaryDirectory(dir=out) as staging:
         root = Path(temporary)
         src = root / "src"
         run("git", "-c", "core.longpaths=true", "clone", "--quiet", "--depth=1", "--branch",
@@ -54,7 +54,8 @@ def build(name, out):
         locked = {f"{p['name']}-{p['version']}": p["checksum"]
                   for p in tomllib.loads((src / "Cargo.lock").read_text(encoding="utf-8"))["package"]
                   if "checksum" in p}
-        with zipfile.ZipFile(out / f"{name}-windows-arm64.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        package = Path(staging) / f"{name}-windows-arm64.zip"
+        with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=6, strict_timestamps=False) as z:
             z.write(exe, exe.name)
             z.write(upstream, "source/upstream.tar.gz", zipfile.ZIP_STORED)
             for p in src.glob("LICENSE*"):
@@ -96,6 +97,7 @@ ZIPを展開し、PowerShellで `./{name}.exe --help` を実行してくださ�
 ネット接続を用意し、build.pyを実行してください。元のソースと、使用した依存ライブラリの
 ソース・著作権表示をsource/に、上流のライセンスをlicenses/に収録しています。
 """)
+        package.replace(out / package.name)
 
 
 if __name__ == "__main__":
