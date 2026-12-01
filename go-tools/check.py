@@ -39,13 +39,23 @@ def check(name, exe, work):
                APPDATA=str(work), LOCALAPPDATA=str(work), TERM="xterm", NO_COLOR="1", GOWORK="off",
                GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0",
                GOPROXY="off", GOTOOLCHAIN="local", SKATE_STORE=str(work / "store"))
+    # Windows resolves known folders relative to the active profile.
+    if os.name == "nt":
+        for key, subdir in [("APPDATA", "Roaming"), ("LOCALAPPDATA", "Local")]:
+            folder = work / "AppData" / subdir
+            folder.mkdir(parents=True, exist_ok=True)
+            env[key] = str(folder)
+        if name != "lf":
+            scratch = work / "temp"
+            scratch.mkdir()
+            env.update(TEMP=str(scratch), TMP=str(scratch))
     def run(*args, stdin="", tool=exe, status=0):
         result = subprocess.run([str(tool), *map(str, args)], cwd=work, env=env, input=stdin,
                                 creationflags=subprocess.CREATE_NEW_CONSOLE if name == "peco" and os.name == "nt" else 0,
                                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=150)
         if result.returncode != status:
             raise RuntimeError(f"{args}: exit {result.returncode}: {result.stdout} {result.stderr}")
-        return result.stdout
+        return result.stdout + (result.stderr if status else "")
 
     def put(file, contents):
         (work / file).write_text(contents, encoding="utf-8")
@@ -56,7 +66,7 @@ def check(name, exe, work):
             "commit", "--allow-empty", "-qm", "fixture", tool="git")
         if name == "hub":
             run("remote", "add", "origin", "https://github.com/example/catalog.git", tool="git")
-            assert run("browse", "-u").strip().rstrip("/") == "https://github.com/example/catalog"
+            assert run("browse", "-u", "--", "issues").strip() == "https://github.com/example/catalog/issues"
         elif name == "bit":
             assert run("rev-parse", "HEAD").strip() == run("rev-parse", "HEAD", tool="git").strip()
         else:
@@ -70,8 +80,7 @@ def check(name, exe, work):
     elif name == "gum":
         assert run("join", "--horizontal", "left", "right").strip() == "leftright"
     elif name == "freeze":
-        put("sample.go", "package main\nfunc main() {}\n")
-        run("--language", "go", "sample.go", "-o", "code.svg")
+        run("--language", "go", "-o", "code.svg", stdin="package main\nfunc main() {}\n")
         svg = ET.parse(work / "code.svg").getroot()
         assert svg.tag.endswith("}svg") and svg.get("width") and len(svg) > 0
     elif name == "goawk":
@@ -93,7 +102,8 @@ def check(name, exe, work):
             assert "func (m *MockReader) Read() int" in mock and "EXPECT()" in mock
         else:
             put("demo.go", "package demo\nfunc unused() {}\n")
-            assert "U1000" in run("-checks=U1000", "./...", status=1)
+            diagnostic = run("-checks=U1000", "./...", status=1)
+            assert "U1000" in diagnostic, diagnostic
             put("demo.go", "package demo\nfunc Answer() int { return 42 }\n")
             run("-checks=U1000", "./...")
     elif name in {"jp", "jj", "dasel"}:
@@ -131,7 +141,7 @@ def check(name, exe, work):
         assert len(parts) == 3
         parts[0].unlink()
         (work / "sample.bin").unlink()
-        run("bind")
+        run("bind", ".")
         assert (work / "sample.bin").read_bytes() == payload
     elif name == "go-junit-report":
         root = ET.fromstring(run(stdin="=== RUN   TestCatalog\n--- PASS: TestCatalog (0.00s)\nPASS\nok  \texample.com/demo\t0.001s\n"))
