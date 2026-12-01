@@ -40,6 +40,9 @@ def build(project, out, catalog):
         command = ["cargo", "build", "--locked", "--release", "--target", target, "--bin", name, *flags]
         env = dict(os.environ, CARGO_TARGET_DIR=str(target_dir),
                    CARGO_TARGET_AARCH64_PC_WINDOWS_MSVC_RUSTFLAGS="-C target-feature=+crt-static")
+        if toolchain := project.get("rust_toolchain"):
+            run("rustup", "toolchain", "install", toolchain, "--profile", "minimal")
+            env["RUSTUP_TOOLCHAIN"] = toolchain
         with subprocess.Popen([*command, "--message-format=json-render-diagnostics"], cwd=build_dir,
                               env=env, stdout=subprocess.PIPE, encoding="utf-8") as proc:
             crates = set()
@@ -61,9 +64,13 @@ def build(project, out, catalog):
         with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED, compresslevel=6, strict_timestamps=False) as z:
             z.write(exe, exe.name)
             z.write(upstream, "source/upstream.tar.gz", zipfile.ZIP_STORED)
-            for p in src.glob("LICENSE*"):
-                if p.is_file():
-                    z.write(p, "licenses/" + p.name)
+            for notice in sorted(src.iterdir()):
+                if not notice.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "UNLICENSE")):
+                    continue
+                paths = sorted(notice.rglob("*")) if notice.is_dir() else [notice]
+                for path in paths:
+                    if path.is_file():
+                        z.write(path, "licenses/" + path.relative_to(src).as_posix())
             z.write(Path(__file__), "recipe/build.py")
             for fname in ("check.py", "projects.json"):
                 z.write(catalog / fname, "recipe/" + fname)
@@ -82,7 +89,7 @@ def build(project, out, catalog):
                     if notice.is_file() and notice.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT", "UNLICENSE")):
                         z.write(notice, f"licenses/crates/{crate.name}/{notice.name}")
             z.writestr("licenses/dependencies.json", json.dumps(dependencies, indent=2) + "\n")
-            info = run("rustc", "-vV").decode().strip() + "\n" + run("cargo", "-V").decode().strip()
+            info = run("rustc", "-vV", env=env).decode().strip() + "\n" + run("cargo", "-V", env=env).decode().strip()
             z.writestr("BUILD.txt", info + "\n" + " ".join(command) + "\n")
             z.writestr("README.md", f"""# {name} {project['tag']} for {os_label} ARM64
 
