@@ -1,0 +1,258 @@
+[
+  {
+    "id": "b3sum",
+    "repository": "BLAKE3-team/BLAKE3",
+    "tag": "1.8.9",
+    "commit": "3d2992d47ca48a023da9f20dd458d1dadc3ab895",
+    "stars": 6537,
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception",
+    "upstream_windows": [
+      {
+        "asset": "b3sum_windows_x64_bin.exe",
+        "sha256": "0c38bcc3dd1ead6a421bec85718216c542bd347c22bd00dde9972760f84ab9d1",
+        "executables": {
+          "b3sum_windows_x64_bin.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "b3sum_macos_x64_bin",
+    "mac_arch": "x86_64",
+    "mac_sha256": "a6a64a363a3cf2e772d9eed547ff9abdca280da8c81a662a6f4b2add61486b5d",
+    "source_dir": "b3sum",
+    "lockfile": "b3sum/Cargo.lock"
+  },
+  {
+    "id": "git-absorb",
+    "repository": "tummychow/git-absorb",
+    "tag": "0.9.0",
+    "commit": "debdcd28d9db2ac6b36205bda307b6693a6a91e7",
+    "stars": 5773,
+    "license": "BSD-3-Clause",
+    "upstream_windows": [
+      {
+        "asset": "git-absorb-0.9.0-x86_64-pc-windows-gnu.zip",
+        "sha256": "39ac387080c459990dc6d0e440c525fd4fc61ece2aa8fb621fc5b0e0904316da",
+        "executables": {
+          "git-absorb-0.9.0-x86_64-pc-windows-gnu/git-absorb.exe": "0x8664"
+        }
+      },
+      {
+        "asset": "git-absorb-0.9.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "3fcf1d9b4f42017dbffe90539c6be5ac415e9b119552c5ae5cdbb034d36aab87",
+        "executables": {
+          "git-absorb-0.9.0-x86_64-pc-windows-msvc/git-absorb.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "git-absorb-0.9.0-x86_64-apple-darwin.tar.gz",
+    "mac_arch": "x86_64",
+    "mac_sha256": "1df9ad9206b2a2f0ce312a89188f80d3bace8471ca2799533beec6d83371f760",
+    "cargo_args": [
+      "--features",
+      "git2/vendored-libgit2"
+    ]
+  },
+  {
+    "id": "stylua",
+    "repository": "JohnnyMorganz/StyLua",
+    "tag": "v2.6.0",
+    "commit": "56f9630407f6bf6ee524fb1d7fe71f005a570478",
+    "stars": 2360,
+    "license": "MPL-2.0",
+    "upstream_windows": [
+      {
+        "asset": "stylua-windows-x86_64.zip",
+        "sha256": "fd13b4014e3b779c244bbc03f2c282e357f15bc526de6a6fa5ecbc447538313c",
+        "executables": {
+          "stylua.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "stylua-macos-aarch64.zip",
+    "mac_arch": "arm64",
+    "mac_sha256": "dab9b66d340ca5ffc8225211f1dcf89b84783e09b8cbec8c518497eba81f3c42",
+    "cargo_args": [
+      "--features",
+      "lua52,lua53,lua54,luau,luajit,cfxlua"
+    ]
+  },
+  {
+    "id": "fselect",
+    "repository": "jhspetersson/fselect",
+    "tag": "0.10.5",
+    "commit": "b6241e093298a0a7ca4e97de5daee9ccacdd496c",
+    "stars": 4482,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "fselect-x86_64-win.zip",
+        "sha256": "b63aa782084074a3957da195985ce2964d66326d45aab7e22875d83da745478e",
+        "executables": {
+          "fselect.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "fselect-aarch64-mac.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "499d75e104b8f42f1d6b734a1e276ad1ccddb7744e1e6d879a9a207d7af8b06a",
+    "cargo_args": [
+      "--features",
+      "git,git2/vendored-libgit2"
+    ]
+  },
+  {
+    "id": "topgrade",
+    "repository": "topgrade-rs/topgrade",
+    "tag": "v17.17.0",
+    "commit": "e8fbc3b95dbf58ef62788503f265b600ac84522c",
+    "stars": 4858,
+    "license": "GPL-3.0-or-later",
+    "upstream_windows": [
+      {
+        "asset": "topgrade-v17.17.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "a411c6267f7bab1d012051594c2bc169a0ba797dcb6236caebdead3e520e030c",
+        "executables": {
+          "topgrade.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "topgrade-v17.17.0-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "8954d5ab7f559420be7cf4c6b4f10145abdb84e16d47d0379d42aa9c89de592b"
+  },
+  {
+    "id": "presenterm",
+    "repository": "mfontanini/presenterm",
+    "tag": "v0.16.1",
+    "commit": "ef7825617737b0679932a9d8ce9459128372ddfe",
+    "stars": 9006,
+    "license": "BSD-2-Clause",
+    "upstream_windows": [
+      {
+        "asset": "presenterm-0.16.1-i686-pc-windows-msvc.zip",
+        "sha256": "7460daa070bf1cf74aae1cdf1aa2661ea3f31ec90b8014ff4ff3fee8573ec06f",
+        "executables": {
+          "presenterm-0.16.1/presenterm.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "presenterm-0.16.1-x86_64-pc-windows-msvc.zip",
+        "sha256": "301bc9111db499cb79fb305048b1aad56d3fe91b2c713396fed60ec0c1d2c90c",
+        "executables": {
+          "presenterm-0.16.1/presenterm.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "presenterm-0.16.1-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "56f8b25c24f9c37b06ac4b3004a2c70a2c03d81ddf7a8aa8766ae8997eeb4573"
+  },
+  {
+    "id": "numbat",
+    "repository": "sharkdp/numbat",
+    "tag": "v1.24.0",
+    "commit": "79046422203060e296da41c8c762c506200d2c93",
+    "stars": 2855,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "numbat-v1.24.0-i686-pc-windows-msvc.zip",
+        "sha256": "4da4f091500d4c2d11b6e8174cdf2605257274944ed0b25ce98ed59f65a52ae5",
+        "executables": {
+          "numbat-v1.24.0-i686-pc-windows-msvc/numbat.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "numbat-v1.24.0-x86_64-pc-windows-msvc.zip",
+        "sha256": "450027111a5df0dd3ee4ce97a557c4847fc76b05851fccb9e26e875433084049",
+        "executables": {
+          "numbat-v1.24.0-x86_64-pc-windows-msvc/numbat.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "numbat-v1.24.0-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "947e0d6e2dbff56a3d6c85282787b62013502a6d35d317d919e09f620433d177",
+    "source_dir": "numbat-cli"
+  },
+  {
+    "id": "cargo-insta",
+    "repository": "mitsuhiko/insta",
+    "tag": "1.49.0",
+    "commit": "5df39ceafc8a47f82ec9953aaba12072d316adc8",
+    "stars": 2992,
+    "license": "Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "cargo-insta-x86_64-pc-windows-msvc.zip",
+        "sha256": "bf6374b054f596d75b5bb203010394a340cdb44d4150cd03560564fbc35d8156",
+        "executables": {
+          "cargo-insta.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "cargo-insta-aarch64-apple-darwin.tar.xz",
+    "mac_arch": "arm64",
+    "mac_sha256": "e596702d36313dbbc2f168ca9db447a9e259e666cd9cae9ab94eb712ca1d89e5",
+    "source_dir": "cargo-insta"
+  },
+  {
+    "id": "vivid",
+    "repository": "sharkdp/vivid",
+    "tag": "v0.11.1",
+    "commit": "367d242252d07b306a354813767ee05946b3a55e",
+    "stars": 2292,
+    "license": "MIT OR Apache-2.0",
+    "upstream_windows": [
+      {
+        "asset": "vivid-v0.11.1-i686-pc-windows-msvc.zip",
+        "sha256": "0ad28a3305d604f706f68e95f1e2345bf2e4e135008d26dc3aafa99035c97102",
+        "executables": {
+          "vivid-v0.11.1-i686-pc-windows-msvc/vivid.exe": "0x14c"
+        }
+      },
+      {
+        "asset": "vivid-v0.11.1-x86_64-pc-windows-gnu.zip",
+        "sha256": "759ccc28a7361c63e59ac28a8df91b45f97866809af46a2d743abd85515c11b8",
+        "executables": {
+          "vivid-v0.11.1-x86_64-pc-windows-gnu/vivid.exe": "0x8664"
+        }
+      },
+      {
+        "asset": "vivid-v0.11.1-x86_64-pc-windows-msvc.zip",
+        "sha256": "2bc2700c9cae57c43c6abbb1063e755977972b81e8eb34f266750aabd02a9cf1",
+        "executables": {
+          "vivid-v0.11.1-x86_64-pc-windows-msvc/vivid.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "vivid-v0.11.1-aarch64-apple-darwin.tar.gz",
+    "mac_arch": "arm64",
+    "mac_sha256": "82b23caf7c2fd0adeead0df197c76d5d997c57887a6265e7e63e729daec18570"
+  },
+  {
+    "id": "sk",
+    "repository": "skim-rs/skim",
+    "tag": "v5.9.0",
+    "commit": "fe2bfbed9f85712e31d4fd5fedb6f15a81bb1a57",
+    "stars": 7026,
+    "license": "MIT",
+    "upstream_windows": [
+      {
+        "asset": "skim-x86_64-pc-windows-msvc.msi",
+        "sha256": "64c9910f9b632ca4e6fb5074fbcabf932200eb9f04e54359e1f31abde54c2429",
+        "installer": "MSI Template x64;1033"
+      },
+      {
+        "asset": "skim-x86_64-pc-windows-msvc.zip",
+        "sha256": "12ffcb2568b070d3337aeb00c9eafb84fab63b76f00dc709ab9e0079ee1e1e27",
+        "executables": {
+          "sk.exe": "0x8664"
+        }
+      }
+    ],
+    "mac_asset": "skim-aarch64-apple-darwin.tar.xz",
+    "mac_arch": "arm64",
+    "mac_sha256": "9fe50c046ca23def3fb6b6d01cf60cc2c4aa24752936f5745899c61c324b6b26"
+  }
+]

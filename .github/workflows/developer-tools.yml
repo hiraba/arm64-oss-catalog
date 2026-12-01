@@ -1,0 +1,73 @@
+name: Native developer tools
+on:
+  push:
+    branches: [ports/native-tools-december]
+    paths: ['developer-tools/*.py', 'developer-tools/projects.json', 'cli-tools/build.py', '.github/workflows/developer-tools.yml']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag for download-only tests
+        required: false
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.project }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [b3sum, git-absorb, stylua, fselect, topgrade, presenterm, numbat, cargo-insta, vivid, sk]
+        os: [windows-11-arm]
+        include:
+          - {project: b3sum, os: macos-15}
+          - {project: git-absorb, os: macos-15}
+    env:
+      PROJECT: ${{ matrix.project }}
+      TAG: ${{ inputs.tag }}
+      PLATFORM: ${{ matrix.os == 'macos-15' && 'macos' || 'windows' }}
+      RUSTUP_TOOLCHAIN: ${{ matrix.os == 'macos-15' && '1.99.1-aarch64-apple-darwin' || '1.99.1-aarch64-pc-windows-msvc' }}
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build from the pinned upstream source
+        if: inputs.tag == ''
+        run: |
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+          python3 cli-tools/build.py --catalog developer-tools "$PROJECT" dist
+      - name: Download public package and verify SHA-256
+        if: inputs.tag != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name="$PROJECT-$PLATFORM-arm64.zip"
+          gh release download "$TAG" -p "$name" -p SHA256SUMS -D dist
+          cd dist
+          python3 - "$name" <<'PY'
+          import hashlib, pathlib, sys
+          name = sys.argv[1]
+          digest = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
+          assert f"{digest}  {name}" in pathlib.Path("SHA256SUMS").read_text().splitlines()
+          PY
+      - name: Run the functional test from the extracted ZIP
+        run: |
+          mkdir unpacked
+          if [[ "$PLATFORM" == "macos" ]]; then
+            unzip -q "dist/$PROJECT-$PLATFORM-arm64.zip" -d unpacked
+          else
+            python3 -m zipfile -e "dist/$PROJECT-$PLATFORM-arm64.zip" unpacked
+          fi
+          python3 unpacked/recipe/check.py "$PROJECT" unpacked
+      - if: inputs.tag == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.project }}-${{ env.PLATFORM }}-arm64
+          path: dist/*.zip
+          compression-level: 0
+          if-no-files-found: error
