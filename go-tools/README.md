@@ -70,7 +70,7 @@ Each ZIP includes the executable, pinned upstream source, sources and licenses f
 
 ### Port changes
 
-hub updates `golang.org/x/sys` for the Windows ARM64 system-call definitions. horcrux gains a Go module and restores its documented `bind` and directory forms. sequin skips terminal background detection when input or output is redirected. Other tools use the pinned upstream code and the ARM64 build recipe.
+hub updates `golang.org/x/sys` for the Windows ARM64 system-call definitions. horcrux gains a Go module and restores its documented `bind` and directory forms. sequin skips terminal background detection when input or output is redirected. lf closes the IPC response before exiting, so remote shutdown completes cleanly on Windows. Other tools use the pinned upstream code and the ARM64 build recipe.
 
 ### Build and test
 
@@ -151,7 +151,7 @@ ZIPには実行ファイル、固定した上流ソース、リンクしたGoモ
 
 ### 移植時の変更
 
-hubはWindows ARM64のシステムコール定義を含む版に `golang.org/x/sys` を更新しました。horcruxにはGoモジュールを追加し、上流READMEにある `bind` とディレクトリ指定による復元を修正しました。sequinは入出力が端末以外の場合に端末背景色の問い合わせを省きます。ほかのツールは固定した上流ソースをARM64向けにビルドします。
+hubはWindows ARM64のシステムコール定義を含む版に `golang.org/x/sys` を更新しました。horcruxにはGoモジュールを追加し、上流READMEにある `bind` とディレクトリ指定による復元を修正しました。sequinは入出力が端末以外の場合に端末背景色の問い合わせを省きます。lfは終了前にIPCの応答を閉じ、Windowsでリモート終了を正常に完了できるようにしました。ほかのツールは固定した上流ソースをARM64向けにビルドします。
 
 ### ビルドと試験
 
