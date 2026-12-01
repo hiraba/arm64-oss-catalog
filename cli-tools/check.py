@@ -1,4 +1,4 @@
-"""Check the packaged architecture and exercise an installed command on Windows ARM64."""
+"""Check the packaged architecture and exercise an installed command on a native ARM64 host."""
 import argparse
 import functools
 import http.server
@@ -8,6 +8,7 @@ from pathlib import Path
 import platform
 import re
 import struct
+import sys
 import subprocess
 import tempfile
 import threading
@@ -15,8 +16,11 @@ import zlib
 
 
 def check_arch(exe):
+    if sys.platform == "darwin" and platform.machine() == "arm64":
+        subprocess.run(["lipo", exe, "-verify_arch", "arm64"], check=True)
+        return
     if os.name != "nt" or platform.machine().lower() not in {"arm64", "aarch64"}:
-        raise RuntimeError("Run the acceptance check on Windows ARM64")
+        raise RuntimeError("Run the acceptance check on native Windows ARM64 or Apple Silicon")
     with exe.open("rb") as f:
         assert f.read(2) == b"MZ"
         f.seek(60)
@@ -35,7 +39,7 @@ def png(pixel):
 
 
 def check(name, directory):
-    exe = (directory / (name + ".exe")).resolve()
+    exe = (directory / (name + (".exe" if os.name == "nt" else ""))).resolve()
     check_arch(exe)
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp) / "作業 folder"
@@ -87,8 +91,13 @@ def check(name, directory):
                     server.shutdown()
                     thread.join()
         elif name == "procs":
-            rows = json.loads(run("--json", str(os.getpid())))
-            assert any(str(os.getpid()) == str(value) for row in rows for value in row.values()), rows
+            with subprocess.Popen([sys.executable, "-c", "import sys; sys.stdin.read()"],
+                                  stdin=subprocess.PIPE) as child:
+                try:
+                    rows = json.loads(run("--json", str(child.pid)))
+                    assert any(str(row["PID"]) == str(child.pid) for row in rows), rows
+                finally:
+                    child.communicate(input=b"", timeout=10)
         elif name == "viu":
             outputs = []
             for label, color in (("red", b"\xff\0\0"), ("blue", b"\0\0\xff")):
@@ -97,14 +106,14 @@ def check(name, directory):
             assert all(b"\x1b[" in o for o in outputs) and outputs[0] != outputs[1], outputs
         elif name == "agg":
             write("demo.cast", '{"version":2,"width":12,"height":3}\n[0.1,"o","One"]\n[0.6,"o"," two"]\n')
-            run("--font-family", "Consolas", "demo.cast", "動画.gif")
+            run("--font-family", "Consolas" if os.name == "nt" else "Menlo", "demo.cast", "動画.gif")
             data = (root / "動画.gif").read_bytes()
             width, height = struct.unpack_from("<HH", data, 6)
             assert data.startswith(b"GIF89a") and width >= 12 and height >= 3
             assert len(re.findall(b"\x21\xf9\x04", data)) >= 2 and data.endswith(b";")
         else:
             raise ValueError(name)
-    print(f"PASS {name}: native Windows ARM64 executable and functional check")
+    print(f"PASS {name}: native ARM64 executable and functional check")
 
 
 if __name__ == "__main__":

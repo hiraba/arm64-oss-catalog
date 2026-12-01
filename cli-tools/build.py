@@ -62,12 +62,21 @@ def build(name, out):
                     z.write(p, "licenses/" + p.name)
             for fname in ("build.py", "check.py", "projects.json"):
                 z.write(HERE / fname, "recipe/" + fname)
+            dependencies = []
             for crate in sorted(crates):
                 filename = crate.name + ".crate"
                 cached = crate.parents[2] / "cache" / crate.parent.name / filename
                 if hashlib.sha256(cached.read_bytes()).hexdigest() != locked[crate.name]:
                     raise ValueError(f"Source checksum mismatch for {filename}")
                 z.write(cached, "source/crates/" + filename, zipfile.ZIP_STORED)
+                meta = tomllib.loads((crate / "Cargo.toml").read_text(encoding="utf-8"))["package"]
+                dependencies.append({"name": meta["name"], "version": meta["version"],
+                                     "license": meta.get("license") or meta.get("license-file"),
+                                     "source": "source/crates/" + filename, "sha256": locked[crate.name]})
+                for notice in sorted(crate.iterdir()):
+                    if notice.is_file() and notice.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT", "UNLICENSE")):
+                        z.write(notice, f"licenses/crates/{crate.name}/{notice.name}")
+            z.writestr("licenses/dependencies.json", json.dumps(dependencies, indent=2) + "\n")
             info = run("rustc", "-vV").decode().strip() + "\n" + run("cargo", "-V").decode().strip()
             z.writestr("BUILD.txt", info + "\n" + " ".join(command) + "\n")
             z.writestr("README.md", f"""# {name} {project['tag']} for Windows ARM64
