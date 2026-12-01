@@ -1,0 +1,64 @@
+name: Windows ARM64 CLI builds
+on:
+  push:
+    branches: [ports/windows-cli-ten]
+    paths: ['cli-tools/**', '.github/workflows/windows-cli.yml']
+  workflow_dispatch:
+    inputs:
+      projects:
+        description: Project IDs as a JSON array
+        required: true
+        default: '["choose","zola","mdbook","hexyl","pastel","xh","procs","sd","viu","agg"]'
+      tag:
+        description: Download and check an existing release
+        required: false
+permissions:
+  contents: read
+jobs:
+  windows:
+    name: ${{ matrix.project }}
+    runs-on: windows-11-arm
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(inputs.projects || '["choose","zola","mdbook","hexyl","pastel","xh","procs","sd","viu","agg"]') }}
+    env:
+      PROJECT: ${{ matrix.project }}
+      TAG: ${{ inputs.tag }}
+      RUSTUP_TOOLCHAIN: 1.99.1-aarch64-pc-windows-msvc
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - if: inputs.tag == ''
+        shell: pwsh
+        run: |
+          rustup toolchain install $env:RUSTUP_TOOLCHAIN --profile minimal
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python cli-tools/build.py $env:PROJECT dist
+      - if: inputs.tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $name = "$env:PROJECT-windows-arm64.zip"
+          gh release download $env:TAG --pattern $name --pattern SHA256SUMS --dir dist
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $hash = (Get-FileHash "dist/$name").Hash.ToLowerInvariant()
+          if (-not ((Get-Content dist/SHA256SUMS) -ccontains "$hash  $name")) { throw "SHA256 mismatch" }
+      - name: Exercise the executable extracted from the ZIP
+        shell: pwsh
+        run: |
+          mkdir unpacked
+          tar -xf "dist/$env:PROJECT-windows-arm64.zip" -C unpacked
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python cli-tools/check.py $env:PROJECT unpacked
+      - if: inputs.tag == ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ matrix.project }}-windows-arm64
+          path: dist/*.zip
+          compression-level: 0
+          if-no-files-found: error
